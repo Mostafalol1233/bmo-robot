@@ -8,6 +8,7 @@ import { SiDiscord, SiWhatsapp, SiFacebook, SiYoutube, SiX, SiLinkedin } from 'r
 
 import { getFsStrings, stripEmojis, getCharExtra } from '@/lib/fs-i18n';
 import { WIKI_CHARACTERS } from '@/lib/wiki-content';
+import { WIKI_EPISODES } from '@/lib/wiki-episodes';
 import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY } from '@/lib/bmo-voice';
 import { PREMIUM_GAMES } from '@/lib/premium-games';
 
@@ -411,14 +412,16 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
 
   // Wiki slugs for the free Adventure Time Wiki portraits (English mode)
   const wikiSlugFor = (characterKey: string | null): string => {
-    const k = (characterKey || '').toLowerCase();
+    const k = (characterKey || '').toLowerCase().trim();
     if (k === 'princess bubblegum' || k === 'princess-bubblegum' || k === 'princessbubblegum' || k === 'bubblegum') return 'bubblegum';
     if (k === 'ice king' || k === 'ice-king') return 'ice-king';
     if (k === 'lumpy space princess' || k === 'lsp') return 'lsp';
     if (k === 'flame princess' || k === 'flame-princess') return 'flame-princess';
     if (k === 'lady rainicorn' || k === 'rainicorn') return 'rainicorn';
     if (k === 'lemongrab' || k === 'lemon grab') return 'lemongrab';
-    if (['finn', 'jake', 'marceline', 'bmo'].includes(k)) return k;
+    if ((WIKI_CHARACTERS as any)[k]) return k;
+    const normalized = k.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if ((WIKI_CHARACTERS as any)[normalized]) return normalized;
     return '';
   };
 
@@ -429,10 +432,10 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   const getCharacterMainImage = (characterKey: string | null): string => {
     if (!characterKey) return '';
     const slug = wikiSlugFor(characterKey);
-    const wikiMain = WIKI_CHARACTERS[slug]?.main;
+    const wikiMain = (WIKI_CHARACTERS as any)[slug]?.main;
     // English always uses wiki portraits; Arabic keeps local ones,
     // except wiki-only characters which have no local pictures.
-    if (wikiMain && (language !== 'ar' || WIKI_ONLY.includes(slug))) return wikiMain;
+    if (wikiMain && (language !== 'ar' || WIKI_ONLY.includes(slug) || !['finn','jake','bubblegum','marceline','bmo'].includes(slug))) return wikiMain;
     switch (characterKey.toLowerCase()) {
       case 'finn': return finnMainImg;
       case 'jake': return jakeMainImg;
@@ -441,7 +444,7 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
       case 'princessbubblegum': return princessBubblegumMainImg;
       case 'marceline': return marcelineMainImg;
       case 'bmo': return bmoMainImg;
-      default: return '';
+      default: return wikiMain || '';
     }
   };
 
@@ -803,7 +806,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
       case 'flame-princess': return t('characters.flamePrincess.name');
       case 'rainicorn': return t('characters.ladyRainicorn.name');
       case 'lemongrab': return t('characters.lemongrab.name');
-      default: return slug;
+      default: return (WIKI_CHARACTERS as any)[wikiSlugFor(slug)]?.title || (WIKI_CHARACTERS as any)[slug]?.title || slug;
     }
   };
   
@@ -826,7 +829,10 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
       case 'princess bubblegum': return t('characters.princessBubblegum.description');
       case 'marceline': return t('characters.marceline.description');
       case 'bmo': return t('characters.bmo.description');
-      default: return '';
+      default: {
+        const wikiExtract = (WIKI_CHARACTERS as any)[wikiSlugFor(slug)]?.extract || (WIKI_CHARACTERS as any)[slug]?.extract;
+        return wikiExtract || '';
+      }
     }
   };
   
@@ -1045,11 +1051,12 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             const name = getCharacterName(selectedCharacterInfo);
             const description = stripEmojis(getCharacterDescription(selectedCharacterInfo));
             const CharacterIcon = characterInfo[selectedCharacterInfo as CharacterSlug]?.icon ?? TbFolderOpen;
-            // Wiki gallery first (English), then local pictures
-            const wiki = language === 'ar' ? null : WIKI_CHARACTERS[wikiSlugFor(selectedCharacterInfo)];
+            // Wiki gallery first (English or when no local pictures), then local pictures
+            const localImages = (characterImages as any)[selectedCharacterInfo] ?? [];
+            const wiki = (language === 'ar' && localImages.length > 0) ? null : (WIKI_CHARACTERS as any)[wikiSlugFor(selectedCharacterInfo)];
             const galleryImages: string[] = [
               ...(wiki?.gallery ?? []),
-              ...(characterImages[selectedCharacterInfo] ?? []),
+              ...localImages,
             ];
             const extra = getCharExtra(selectedCharacterInfo, language);
 
@@ -1300,45 +1307,89 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
       'rainicorn': '/games/rainicorn.jpg',
       'lemongrab': '/games/lemongrab.png',
     };
+    const chars = Object.keys(WIKI_CHARACTERS) as string[];
+    const seasons = Array.from(new Set(WIKI_EPISODES.map(e => e.season))).sort((a,b)=>a-b);
     return (
       <div className="p-4 h-full bg-white overflow-y-auto custom-scrollbar">
         <div className="bg-[#2f4a2d] rounded-lg px-4 py-3 flex items-center gap-3 mb-4">
           <TbFolderOpen size={22} className="text-[#f2c94c]" />
           <h3 className="text-xl font-black text-[#f5e9c8]">Wiki</h3>
-          <span className="text-[#f2c94c] text-sm font-bold">· {Object.keys(WIKI_CHARACTERS).length} characters · organized</span>
+          <span className="text-[#f2c94c] text-sm font-bold">{chars.length} characters / {WIKI_EPISODES.length} episodes</span>
         </div>
         <p className="mb-4 text-[#2c4229] font-bold text-sm">
-          {language === 'ar' ? 'كل شخصيات وقت المغامرة — صور وفيديوهات وبيانات منظمة في مجلدات' : 'Every Adventure Time character — images, videos and data in organized folders'}
+          {language === 'ar' ? 'موسوعة وقت المغامرة: شخصيات وحلقات ومعلومات وصور وروابط المصدر.' : 'Adventure Time encyclopedia: characters, episode guide, images, and source links.'}
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {(Object.keys(WIKI_CHARACTERS) as CharacterSlug[]).map((slug) => {
-            const name = getCharacterName(slug);
-            const wiki = WIKI_CHARACTERS[slug];
-            const count = wiki?.gallery.length ?? 0;
-            const icon = wikiIcons[slug] || '/icons/folder_01.png';
+
+        <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3 mt-2">
+          <TbFolderOpen size={18} className="text-[#f2c94c]" />
+          <h4 className="text-lg font-black text-[#f5e9c8]">Characters</h4>
+          <span className="text-[#f2c94c] text-xs font-bold">{chars.length}</span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+          {chars.map((slug) => {
+            const name = getCharacterName(slug as any) || (WIKI_CHARACTERS as any)[slug]?.title || slug;
+            const wiki = (WIKI_CHARACTERS as any)[slug];
+            const count = wiki?.gallery?.length ?? 0;
+            const icon = wikiIcons[slug] || wiki?.main || '/icons/folder_01.png';
             return (
               <button
                 key={slug}
                 onClick={() => {
-                  void playCharacterRealVoice(slug);
-                  setSelectedCharacterInfo(slug);
+                  void playCharacterRealVoice(slug as any);
+                  setSelectedCharacterInfo(slug as any);
                   setCurrentView('information');
                   setCurrentPath(`C:\\Portfolio\\Wiki\\${name}\\`);
                 }}
                 className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow hover:shadow-lg transition-all text-start bg-[#eef2d8] hover:bg-white min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
                 data-testid={`wiki-folder-${slug}`}
               >
-                <div className="aspect-square bg-[#cfdcb2] flex items-center justify-center p-3">
+                <div className="aspect-square bg-[#cfdcb2] flex items-center justify-center p-3 overflow-hidden">
                   <img src={icon} alt={name} className="w-full h-full object-contain" loading="lazy" decoding="async" />
                 </div>
                 <div className="px-3 py-2">
                   <div className="font-black text-[#223c27] truncate">{name}</div>
-                  <div className="text-xs font-bold text-[#5c7355]">{count} images · wiki/{slug}/</div>
+                  <div className="text-xs font-bold text-[#5c7355]">{count} images / source wiki</div>
                 </div>
               </button>
             );
           })}
-          {/* Videos organized inside wiki */}
+        </div>
+
+        <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
+          <TbBook size={18} className="text-[#f2c94c]" />
+          <h4 className="text-lg font-black text-[#f5e9c8]">Episode Guide</h4>
+          <span className="text-[#f2c94c] text-xs font-bold">{WIKI_EPISODES.length} episodes / {seasons.length} seasons</span>
+        </div>
+        <div className="space-y-4 mb-8">
+          {seasons.map((season) => {
+            const eps = WIKI_EPISODES.filter(e => e.season === season);
+            return (
+              <details key={season} className="rounded-lg border-2 border-[#3c5a37] bg-[#eef2d8] overflow-hidden" open={season === 1}>
+                <summary className="cursor-pointer px-4 py-3 font-black text-[#223c27] bg-[#dfe8c8] hover:bg-[#d2dfb3]">
+                  Season {season} <span className="text-[#5c7355] text-sm font-bold">({eps.length} episodes)</span>
+                </summary>
+                <div className="divide-y divide-[#c9d8ae]">
+                  {eps.map((ep) => (
+                    <div key={`${ep.season}-${ep.episodeOverall}-${ep.title}`} className="px-4 py-3">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}{ep.episodeOverall ? ` / #${ep.episodeOverall}` : ''}</span>
+                        <span className="font-black text-[#223c27]">{ep.title}</span>
+                        {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
+                      </div>
+                      {ep.summary ? <p className="mt-1 text-sm text-[#2c4229] leading-relaxed">{ep.summary}</p> : <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available in local data yet.</p>}
+                    </div>
+                  ))}
+                </div>
+              </details>
+            );
+          })}
+        </div>
+
+        <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
+          <TbMovie size={18} className="text-[#f2c94c]" />
+          <h4 className="text-lg font-black text-[#f5e9c8]">Videos</h4>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           <button
             onClick={() => { setCurrentView('videos'); setCurrentPath('C:\\Portfolio\\Wiki\\Videos\\'); }}
             className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow hover:shadow-lg transition-all text-start bg-[#eef2d8] hover:bg-white min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
@@ -1349,7 +1400,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             </div>
             <div className="px-3 py-2">
               <div className="font-black text-[#223c27]">Videos</div>
-              <div className="text-xs font-bold text-[#5c7355]">{videoList.length} embeds · wiki/videos/</div>
+              <div className="text-xs font-bold text-[#5c7355]">{videoList.length} embeds / wiki/videos/</div>
             </div>
           </button>
         </div>
