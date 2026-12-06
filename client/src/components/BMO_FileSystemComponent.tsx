@@ -1979,12 +1979,12 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             <div className="relative z-10">
               {/* BMO console header */}
               <div className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-cyan-400/40 bg-black/40 px-4 py-2.5 backdrop-blur">
-                <img src="/games/bmo.jpg" alt="BMO" className="h-9 w-9 rounded-xl border-2 border-cyan-400/60 object-cover" />
-                <div className="flex-1">
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-300/80">BMO ARCADE CONSOLE</p>
-                  <p className="text-sm font-bold text-white/80">Insert a cartridge and play</p>
+                <img src="/games/bmo.jpg" alt="BMO" className="h-9 w-9 shrink-0 rounded-xl border-2 border-cyan-400/60 object-cover" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[10px] font-black uppercase tracking-[0.3em] text-cyan-300/80">BMO ARCADE CONSOLE</p>
+                  <p className="truncate text-sm font-bold text-white/80">Insert a cartridge and play</p>
                 </div>
-                <span className="rounded-full border border-cyan-400/50 bg-black/60 px-3 py-1 text-[10px] font-black text-cyan-200">
+                <span className="hidden shrink-0 rounded-full border border-cyan-400/50 bg-black/60 px-3 py-1 text-[10px] font-black text-cyan-200 sm:inline-block">
                   {VISIBLE_ARCADE_GAMES.length} GAMES
                 </span>
               </div>
