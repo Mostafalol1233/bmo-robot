@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import bmoWelcomeSound from '@assets/bmo (mp3cut.net)_1757268027014.mp3';
-import adventureBackground from '@assets/image_1757440292347.png';
+import adventureBackground from '@assets/image_1757440292347.webp';
 
 interface BMOFaceProps {
   isVisible: boolean;

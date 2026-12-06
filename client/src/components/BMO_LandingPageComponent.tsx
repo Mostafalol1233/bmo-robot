@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { speakLine } from '@/lib/bmo-voice';
-import adventureBackground from '@assets/1_1757441992148.jfif';
+import adventureBackground from '@assets/1_1757441992148.webp';
 import type { BMO3DStageHandle } from './BMO3DStage';
 
 // three.js is heavy, so the viewer loads in its own chunk while the boot
@@ -23,6 +23,33 @@ export default function BMO_LandingPageComponent({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [ready, setReady] = useState(false);
+  const [stageEnabled, setStageEnabled] = useState(false);
+  const [auto3D, setAuto3D] = useState(true);
+
+  // Paint the header/buttons first, then spend bandwidth on the three.js chunk
+  // and the GLB. Skip auto-loading on slow/save-data/reduced-motion contexts;
+  // the user can still tap to load 3D.
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection?.saveData);
+    const slow = /(^|-)2g/.test((navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType || '');
+    const smallScreen = window.matchMedia('(max-width: 640px)').matches;
+    const shouldAuto = !(reduceMotion || saveData || slow || smallScreen);
+    setAuto3D(shouldAuto);
+    if (!shouldAuto) return;
+
+    const enable = () => setStageEnabled(true);
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      const id = idleWindow.requestIdleCallback(enable, { timeout: 1800 });
+      return () => idleWindow.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(enable, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Lip-sync: the chat and voice engine announce when BMO is talking.
   useEffect(() => {
@@ -81,22 +108,46 @@ export default function BMO_LandingPageComponent({
         data-testid="bmo-landing-component"
       >
         <div className={`zip-bmo-3d-wrap ${isScreenZooming ? 'is-zooming' : ''}`}>
-          <Suspense
-            fallback={
-              <div className="bmo-3d-host">
-                <div className="bmo-3d-loading">
-                  <span className="bmo-3d-loading-bar" />
-                  <em>BOOTING BMO</em>
+          {stageEnabled ? (
+            <Suspense
+              fallback={
+                <div className="bmo-3d-host">
+                  <div className="bmo-3d-loading">
+                    <span className="bmo-3d-loading-bar" />
+                    <em>BOOTING BMO</em>
+                  </div>
                 </div>
+              }
+            >
+              <BMO3DStage
+                stageHandleRef={stageRef}
+                onSelect={onStart}
+                onReady={() => setReady(true)}
+              />
+            </Suspense>
+          ) : (
+            <button
+              type="button"
+              className="bmo-3d-host bmo-3d-placeholder"
+              onClick={() => setStageEnabled(true)}
+              aria-label="Load interactive 3D BMO"
+              data-testid="bmo-load-3d"
+            >
+              <img
+                src="/games/bmo.jpg"
+                alt="BMO"
+                className="bmo-3d-placeholder-img"
+                width={512}
+                height={512}
+                decoding="async"
+                fetchPriority="high"
+              />
+              <div className="bmo-3d-loading bmo-3d-loading--tap">
+                <span className="bmo-3d-loading-bar" />
+                <em>{auto3D ? 'BOOTING BMO' : 'TAP TO LOAD 3D BMO'}</em>
               </div>
-            }
-          >
-            <BMO3DStage
-              stageHandleRef={stageRef}
-              onSelect={onStart}
-              onReady={() => setReady(true)}
-            />
-          </Suspense>
+            </button>
+          )}
         </div>
         <span className={`zip-bmo-speaking-glow ${isSpeaking ? 'is-on' : ''}`} aria-hidden="true" />
       </div>

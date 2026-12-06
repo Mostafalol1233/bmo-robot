@@ -1,8 +1,6 @@
 import { TbAlertTriangle, TbArrowLeft, TbBlocks, TbBolt, TbBomb, TbBook, TbBrain, TbCalendar, TbCamera, TbCandy, TbChevronLeft, TbChevronRight, TbChevronUp, TbCircleDot, TbCloud, TbCoins, TbCompass, TbCrown, TbDeviceGamepad, TbDeviceGamepad2, TbDice, TbDog, TbFileCode, TbFileText, TbFlame, TbFolderOpen, TbGauge, TbGridDots, TbGuitarPick, TbHandStop, TbHeart, TbHome, TbLayoutGrid, TbMail, TbMaximize, TbMenu2, TbMessageCircle, TbMinimize, TbMoon, TbMovie, TbMusic, TbPackage, TbPalette, TbPhoto, TbPlayerPlayFilled, TbRainbow, TbRobot, TbSearch, TbSend, TbShield, TbShip, TbSnowflake, TbSpade, TbSparkles, TbStack2, TbStar, TbSwords, TbTarget, TbTool, TbTrash, TbUsers, TbVolume, TbWorld, TbX } from 'react-icons/tb';
 import type { IconType } from 'react-icons';
-import { useState, useEffect, useRef } from 'react';
-import BMOFace from './BMOFace';
-import EnhancedVideoPlayer from './EnhancedVideoPlayer';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import bmoWelcomeSound from '@assets/bmo (mp3cut.net)_1757268027014.mp3';
 import bmoCloseSound from '@assets/bmo (mp3cut.net)(1)_1757268053074.mp3';
 import { SiDiscord, SiWhatsapp, SiFacebook, SiYoutube, SiX, SiLinkedin } from 'react-icons/si';
@@ -12,15 +10,38 @@ import { getFsStrings, stripEmojis, getCharExtra } from '@/lib/fs-i18n';
 import { WIKI_CHARACTERS } from '@/lib/wiki-content';
 import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY } from '@/lib/bmo-voice';
 import { PREMIUM_GAMES } from '@/lib/premium-games';
-import SnakeGame from './SnakeGame';
-import TetrisGame from './TetrisGame';
-import RacingGame from './RacingGame';
-import BloonsTDGame from './BloonsTDGame';
-import { TicTacToeGame, MemoryGame, SimonGame, AdventureQuizGame, ConnectFourGame, WhackGame, LuckySlotsGame, BreakoutGame, LemonBreakGame, SpaceInvadersGame, JakeStretchGame, PuzzleQuestGame, BlindFinnedGame, ATRunGame, MastersOfOooGame, HeroesOfOooGame, RescOooGame, CardWarsKingdomGame, RaiderGame } from './ExtraGames';
-import BlindFinnedRealGame from './BlindFinnedRealGame';
-import MastersOfOooRealGame from './MastersOfOooRealGame';
-import RaiderRealGame from './RaiderRealGame';
-import BMOMusicPlayer from './BMOMusicPlayer';
+
+// Every playable screen is split into its own chunk. Opening the desktop no
+// longer downloads all games, the video player or the face overlay up front.
+const BMOFace = lazy(() => import('./BMOFace'));
+const EnhancedVideoPlayer = lazy(() => import('./EnhancedVideoPlayer'));
+const BMOMusicPlayer = lazy(() => import('./BMOMusicPlayer'));
+const SnakeGame = lazy(() => import('./SnakeGame'));
+const TetrisGame = lazy(() => import('./TetrisGame'));
+const RacingGame = lazy(() => import('./RacingGame'));
+const BloonsTDGame = lazy(() => import('./BloonsTDGame'));
+const TicTacToeGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.TicTacToeGame })));
+const MemoryGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.MemoryGame })));
+const SimonGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.SimonGame })));
+const AdventureQuizGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.AdventureQuizGame })));
+const ConnectFourGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.ConnectFourGame })));
+const WhackGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.WhackGame })));
+const LuckySlotsGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.LuckySlotsGame })));
+const BreakoutGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.BreakoutGame })));
+const LemonBreakGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.LemonBreakGame })));
+const SpaceInvadersGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.SpaceInvadersGame })));
+const JakeStretchGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.JakeStretchGame })));
+const PuzzleQuestGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.PuzzleQuestGame })));
+const BlindFinnedGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.BlindFinnedGame })));
+const ATRunGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.ATRunGame })));
+const MastersOfOooGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.MastersOfOooGame })));
+const HeroesOfOooGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.HeroesOfOooGame })));
+const RescOooGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.RescOooGame })));
+const CardWarsKingdomGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.CardWarsKingdomGame })));
+const RaiderGame = lazy(() => import('./ExtraGames').then((m) => ({ default: m.RaiderGame })));
+const BlindFinnedRealGame = lazy(() => import('./BlindFinnedRealGame'));
+const MastersOfOooRealGame = lazy(() => import('./MastersOfOooRealGame'));
+const RaiderRealGame = lazy(() => import('./RaiderRealGame'));
 
 // The four "premium" cards are now self-contained local games. Proxying the
 // original external game pages produced a Next.js "Application error" page
@@ -238,7 +259,14 @@ function KbhEmbedFrame({
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // Click-to-load: remote game code is heavy, so don't download it until the
+  // user actually presses PLAY. This keeps browsing the arcade fast.
+  const [started, setStarted] = useState(false);
   const playUrl = embedUrl || `https://kbhgames.com/game/${slug}/embed`;
+
+  useEffect(() => {
+    setStarted(false);
+  }, [playUrl]);
 
   useEffect(() => {
     const sync = () => setIsFullscreen(document.fullscreenElement === frameRef.current);
@@ -277,21 +305,38 @@ function KbhEmbedFrame({
       data-testid="kbh-embed-frame"
     >
       <div className="kbh-embed-stage relative w-full" style={{ paddingTop: '56.25%' }}>
-        <iframe
-          src={playUrl}
-          title={title}
-          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-          allow="autoplay; fullscreen; encrypted-media; microphone; gamepad"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          loading="lazy"
-          scrolling="no"
-        />
+        {started ? (
+          <iframe
+            src={playUrl}
+            title={title}
+            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
+            allow="autoplay; fullscreen; encrypted-media; microphone; gamepad"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            loading="eager"
+            scrolling="no"
+          />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,#24543a_0%,#0b1d12_55%,#050d08_100%)] p-6 text-center">
+            <p className="text-[11px] font-black uppercase tracking-[0.35em] text-[#98cf8d]/80">BMO ARCADE</p>
+            <p className="max-w-md font-['Press_Start_2P'] text-[13px] leading-7 text-[#e7ffd9] sm:text-[16px]">{title}</p>
+            <button
+              type="button"
+              onClick={() => setStarted(true)}
+              className="mt-2 flex min-h-[52px] items-center gap-3 rounded-full border-2 border-emerald-200/70 bg-emerald-500/20 px-8 text-[12px] font-black uppercase tracking-[0.2em] text-emerald-50 shadow-[0_0_30px_rgba(52,211,153,0.18)] transition-transform hover:scale-[1.03] hover:bg-emerald-500/30 active:translate-y-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+              data-testid="game-play"
+            >
+              <TbPlayerPlayFilled size={16} />
+              PLAY GAME
+            </button>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#98cf8d]/60">Loads the game only when you press play</p>
+          </div>
+        )}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#2f4a2d] bg-[#0b1d12] px-3 py-2 sm:px-4">
         <button
           type="button"
-          onClick={() => void toggleFullscreen()}
+          onClick={() => { if (!started) setStarted(true); void toggleFullscreen(); }}
           className="flex min-h-[42px] items-center gap-2 rounded-full border-2 border-emerald-300/60 bg-emerald-500/15 px-4 text-[10px] font-black uppercase tracking-wider text-emerald-100 transition-colors hover:bg-emerald-500/30 active:translate-y-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
           data-testid="game-fullscreen"
           aria-pressed={isFullscreen}
@@ -1142,7 +1187,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                             src={image}
                             alt={`${name} gallery image ${index + 1}`}
                             className="w-full h-full object-contain"
-                            loading="lazy"
+                            loading="lazy" decoding="async"
                             width="96"
                             height="96"
                             onError={(e) => {
@@ -1211,7 +1256,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           src={getCharacterMainImage(key)}
                           alt={name}
                           className="w-full h-full object-contain"
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           width="80"
                           height="80"
                           onError={(e) => {
@@ -1289,7 +1334,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 data-testid={`wiki-folder-${slug}`}
               >
                 <div className="aspect-square bg-[#cfdcb2] flex items-center justify-center p-3">
-                  <img src={icon} alt={name} className="w-full h-full object-contain" loading="lazy" />
+                  <img src={icon} alt={name} className="w-full h-full object-contain" loading="lazy" decoding="async" />
                 </div>
                 <div className="px-3 py-2">
                   <div className="font-black text-[#223c27] truncate">{name}</div>
@@ -1305,7 +1350,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             data-testid="wiki-folder-videos"
           >
             <div className="aspect-square bg-[#cfdcb2] flex items-center justify-center p-3">
-              <img src="/icons/folder_02.png" alt="Videos" className="w-full h-full object-contain" />
+              <img src="/icons/folder_02.png" alt="Videos" className="w-full h-full object-contain" loading="lazy" decoding="async" />
             </div>
             <div className="px-3 py-2">
               <div className="font-black text-[#223c27]">Videos</div>
@@ -1330,7 +1375,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
           >
             <span className="bmo-folder-icon relative" aria-hidden="true">
               {folder.iconSrc ? (
-                <img src={folder.iconSrc} alt="" className="w-[60px] h-[48px] object-contain" loading="lazy" />
+                <img src={folder.iconSrc} alt="" className="w-[60px] h-[48px] object-contain" loading="lazy" decoding="async" />
               ) : (
                 <>
                   <span className="bmo-folder-tab" />
@@ -1347,7 +1392,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       src={src}
                       alt=""
                       className="h-[22px] w-[22px] rounded-full border-2 border-[#223c27] bg-[#f5e9c8] object-cover"
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                     />
                   ))}
                 </span>
@@ -1429,7 +1474,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     <img
                       src={featuredVideo.thumbnail}
                       alt={featuredVideo.title}
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-3 top-3 rounded-full border border-[#f4c542]/70 bg-[#0b2a26]/90 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#f4c542]">
@@ -1494,7 +1539,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     <img
                       src={video.thumbnail}
                       alt={video.title}
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-2 top-2 rounded bg-[#0b2a26]/90 px-2 py-0.5 text-[10px] font-black text-[#f4c542]">
@@ -1571,7 +1616,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       <img
                         src={img}
                         alt={name}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="w-full h-full object-contain"
                         onError={(e) => { (e.target as HTMLImageElement).src = '/games/bmo.jpg'; }}
                       />
@@ -1631,7 +1676,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     src={imageUrl}
                     alt={`${selectedCharacter} ${index + 1}`}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </button>
               ))}
@@ -1979,7 +2024,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             <div className="relative z-10">
               {/* BMO console header */}
               <div className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-cyan-400/40 bg-black/40 px-4 py-2.5 backdrop-blur">
-                <img src="/games/bmo.jpg" alt="BMO" className="h-9 w-9 shrink-0 rounded-xl border-2 border-cyan-400/60 object-cover" />
+                <img src="/games/bmo.jpg" alt="BMO" className="h-9 w-9 shrink-0 rounded-xl border-2 border-cyan-400/60 object-cover" decoding="async" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[10px] font-black uppercase tracking-[0.3em] text-cyan-300/80">BMO ARCADE CONSOLE</p>
                   <p className="truncate text-sm font-bold text-white/80">Insert a cartridge and play</p>
@@ -2028,7 +2073,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           </span>
                           <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-lg bg-black/45">
                             {game.thumb ? (
-                              <img src={game.thumb} alt="" className="h-full w-full object-contain p-0.5" loading="lazy" />
+                              <img src={game.thumb} alt="" className="h-full w-full object-contain p-0.5" loading="lazy" decoding="async" />
                             ) : (
                               <Icon size={22} />
                             )}
@@ -2059,6 +2104,14 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       {ARCADE_GAMES.find((game) => game.id === builtInGame)?.label}
                     </span>
                   </div>
+                  <Suspense
+                    fallback={
+                      <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-cyan-400/40 bg-black/50">
+                        <div className="h-9 w-9 animate-spin rounded-full border-4 border-cyan-300/30 border-t-cyan-300" />
+                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-200">Loading game</p>
+                      </div>
+                    }
+                  >
                   {builtInGame === 'snake' && <SnakeGame onBack={() => setBuiltInGame(null)} />}
                   {builtInGame === 'tetris' && <TetrisGame onBack={() => setBuiltInGame(null)} />}
                   {builtInGame === 'racing' && <RacingGame onBack={() => setBuiltInGame(null)} />}
@@ -2094,6 +2147,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     ) : null;
                   })()}
                   {builtInGame === 'lemon' && <LemonBreakGame onBack={() => setBuiltInGame(null)} />}
+                  </Suspense>
                 </div>
               )}
 
@@ -2174,7 +2228,17 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
         return renderWikiView();
 
       case 'music':
-        return <BMOMusicPlayer />;
+        return (
+          <Suspense
+            fallback={
+              <div className="flex min-h-[240px] items-center justify-center text-[11px] font-black uppercase tracking-[0.3em] text-[#2f4a2d]">
+                Loading music
+              </div>
+            }
+          >
+            <BMOMusicPlayer />
+          </Suspense>
+        );
 
       case 'information':
         return renderInformationView();
@@ -2192,7 +2256,15 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
   if (showFace) {
     return (
       <div className="w-full h-full relative">
-        <BMOFace isVisible={showFace} onFaceComplete={handleFaceComplete} />
+        <Suspense
+          fallback={
+            <div className="flex h-full w-full items-center justify-center bg-[#0b1d12] text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">
+              BMO is waking up
+            </div>
+          }
+        >
+          <BMOFace isVisible={showFace} onFaceComplete={handleFaceComplete} />
+        </Suspense>
       </div>
     );
   }
@@ -2348,11 +2420,13 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
 
       {/* Enhanced Video Player */}
       {isVideoModalOpen && selectedVideo && (
-        <EnhancedVideoPlayer
-          isOpen={isVideoModalOpen}
-          onClose={() => setIsVideoModalOpen(false)}
-          video={selectedVideo}
-        />
+        <Suspense fallback={null}>
+          <EnhancedVideoPlayer
+            isOpen={isVideoModalOpen}
+            onClose={() => setIsVideoModalOpen(false)}
+            video={selectedVideo}
+          />
+        </Suspense>
       )}
 
       {/* Retro picture preview window */}
@@ -2380,7 +2454,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 <TbX size={20} />
               </button>
             </div>
-            <img src={previewImage} alt="preview" className="w-full max-h-[70vh] object-contain bg-black" />
+            <img src={previewImage} alt="preview" className="w-full max-h-[70vh] object-contain bg-black" decoding="async" />
           </div>
         </div>
       )}

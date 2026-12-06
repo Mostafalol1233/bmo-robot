@@ -6,7 +6,7 @@
  * API calls, cross-origin requests and range (audio/video) requests are never
  * cached so chat, vision and media streaming keep working normally.
  */
-const CACHE = 'bmo-shell-v1';
+const CACHE = 'bmo-shell-v3';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',

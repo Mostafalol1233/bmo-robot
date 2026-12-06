@@ -28,6 +28,16 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        // Long-lived vendor chunks: app code changes no longer invalidate the
+        // big React/three payloads in the browser cache.
+        manualChunks: {
+          react: ["react", "react-dom"],
+          three: ["three"],
+        },
+      },
+    },
   },
   server: {
     port: PORT,

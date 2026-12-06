@@ -67,7 +67,10 @@ export default function BMO3DStage({
           powerPreference: 'high-performance',
         });
         renderer.setClearColor(0x000000, 0);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        // Cap the render resolution: phones report DPR 3, which quadruples the
+        // fragment work for no visible gain on a small stage.
+        const isSmallScreen = window.matchMedia('(max-width: 640px)').matches;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2));
         renderer.shadowMap.enabled = false;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;

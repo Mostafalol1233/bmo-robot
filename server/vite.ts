@@ -76,7 +76,30 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use(
+    express.static(distPath, {
+      etag: true,
+      lastModified: true,
+      setHeaders(res, filePath) {
+        const normalized = filePath.split(path.sep).join("/");
+        if (
+          filePath.endsWith(".html") ||
+          normalized.endsWith("/sw.js") ||
+          normalized.endsWith("/manifest.webmanifest")
+        ) {
+          // Always revalidate the shell and the service worker itself.
+          res.setHeader("Cache-Control", "no-cache");
+          return;
+        }
+        if (normalized.includes("/assets/")) {
+          // Vite fingerprints these filenames, so they can be cached forever.
+          res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        } else {
+          res.setHeader("Cache-Control", "public, max-age=604800");
+        }
+      },
+    }),
+  );
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {

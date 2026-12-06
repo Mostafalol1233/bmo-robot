@@ -2622,3 +2622,57 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* ==========================================================================
+   Performance: calmer paint on phones and for reduced-motion users
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Decorative loops in the arcade repaint every frame; skip them on phones. */
+  .bmo-game-stage .animate-spin,
+  .bmo-game-stage .animate-bounce {
+    animation: none !important;
+  }
+
+  /* Frosted glass is expensive on mobile GPUs. */
+  .bmo-game-stage .backdrop-blur,
+  .bmo-desktop-menubar.backdrop-blur,
+  .bmo-filesystem-shell .backdrop-blur {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+/* 3D placeholder: keeps landing fast on mobile/save-data until user opts in */
+.bmo-3d-placeholder {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.bmo-3d-placeholder-img {
+  width: min(58vw, 340px);
+  max-width: 72%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 4px solid rgba(152, 207, 141, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  image-rendering: auto;
+}
+.bmo-3d-loading--tap {
+  margin-top: 14px;
+}

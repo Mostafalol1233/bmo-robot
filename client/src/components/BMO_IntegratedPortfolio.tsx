@@ -1,11 +1,14 @@
-import { useState, useRef, useEffect } from 'react';
+import { lazy, Suspense, useState, useRef, useEffect } from 'react';
 import { TbDownload } from 'react-icons/tb';
 import BMO_LandingPageComponent from './BMO_LandingPageComponent';
-import BMO_FileSystemComponent from './BMO_FileSystemComponent';
-import ChatInterface from './ChatInterface';
-import VideoPlayerModalComponent from './VideoPlayerModalComponent';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslation } from '@/contexts/TranslationContext';
+
+// Heavy screens load on demand so the 3D landing paints with a small bundle.
+const BMO_FileSystemComponent = lazy(() => import('./BMO_FileSystemComponent'));
+const ChatInterface = lazy(() => import('./ChatInterface'));
+const VideoPlayerModalComponent = lazy(() => import('./VideoPlayerModalComponent'));
+
 
 type AppSection = 'landing' | 'filesystem' | 'chat' | 'videos';
 
@@ -29,9 +32,10 @@ export default function BMO_IntegratedPortfolio() {
   const [currentSection, setCurrentSection] = useState<AppSection>('landing');
   const [isScreenZooming, setIsScreenZooming] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
-  const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
   const [chatOpen, setChatOpen] = useState(false);
   const [videosOpen, setVideosOpen] = useState(false);
+  const [chatMounted, setChatMounted] = useState(false);
+  const [videosMounted, setVideosMounted] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const bmoRef = useRef<HTMLDivElement>(null);
 
@@ -76,37 +80,10 @@ export default function BMO_IntegratedPortfolio() {
     }
   ];
 
-  // Mouse following logic for landing page
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (currentSection === 'landing' && bmoRef.current) {
-        const rect = bmoRef.current.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        
-        const mouseX = e.clientX - centerX;
-        const mouseY = e.clientY - centerY;
-        
-        // Limit eye movement range
-        const maxMovement = 6;
-        const distance = Math.sqrt(mouseX * mouseX + mouseY * mouseY);
-        const limitedDistance = Math.min(distance, maxMovement);
-        
-        const angle = Math.atan2(mouseY, mouseX);
-        const limitedX = Math.cos(angle) * limitedDistance;
-        const limitedY = Math.sin(angle) * limitedDistance;
-        
-        setEyePosition({ x: limitedX, y: limitedY });
-      }
-    };
-
-    document.addEventListener('mousemove', handleMouseMove);
-    return () => document.removeEventListener('mousemove', handleMouseMove);
-  }, [currentSection]);
-
   // Navigation functions
   const handleStartBMO = () => {
-    // Start screen zoom animation from BMO's face, then switch to filesystem
+    // Start loading the desktop immediately; the zoom animation covers it.
+    void import('./BMO_FileSystemComponent');
     setIsScreenZooming(true);
     setTimeout(() => {
       setCurrentSection('filesystem');
@@ -122,6 +99,7 @@ export default function BMO_IntegratedPortfolio() {
   };
 
   const handleOpenChat = () => {
+    setChatMounted(true);
     setChatOpen(true);
   };
 
@@ -130,6 +108,7 @@ export default function BMO_IntegratedPortfolio() {
   };
 
   const handleOpenVideos = () => {
+    setVideosMounted(true);
     setVideosOpen(true);
   };
 
@@ -158,7 +137,16 @@ export default function BMO_IntegratedPortfolio() {
                 style={{ transformOrigin: 'center center' }}
                 data-testid="bmo-filesystem-zoomed"
               >
-                <BMO_FileSystemComponent onBack={handleBackToLanding} onSmartChat={handleOpenChat} />
+                <Suspense
+                  fallback={
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#0b1d12] text-center">
+                      <div className="h-10 w-10 animate-spin rounded-full border-4 border-cyan-300/30 border-t-cyan-300" />
+                      <p className="text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">Booting BMO desktop</p>
+                    </div>
+                  }
+                >
+                  <BMO_FileSystemComponent onBack={handleBackToLanding} onSmartChat={handleOpenChat} />
+                </Suspense>
               </div>
             ) : (
               // Normal BMO body view
@@ -172,7 +160,9 @@ export default function BMO_IntegratedPortfolio() {
                   
                   {/* BMO Screen with File System */}
                   <div className="bg-gradient-to-br from-cyan-200 to-cyan-300 border-4 border-cyan-700 rounded-lg h-48 mb-6 relative overflow-hidden">
-                    <BMO_FileSystemComponent onBack={handleBackToLanding} onSmartChat={handleOpenChat} />
+                    <Suspense fallback={<div className="flex h-full items-center justify-center text-xs font-black text-cyan-900">LOADING BMO</div>}>
+                      <BMO_FileSystemComponent onBack={handleBackToLanding} onSmartChat={handleOpenChat} />
+                    </Suspense>
                   </div>
                   
                   {/* Control Buttons - Same as landing but different actions */}
@@ -288,19 +278,27 @@ export default function BMO_IntegratedPortfolio() {
         </button>
       )}
 
-      {/* Chat Modal */}
-      <ChatInterface 
-        isOpen={chatOpen}
-        onClose={handleCloseChat}
-      />
+      {/* Chat Modal (chunk loads on first open, then stays warm) */}
+      {chatMounted && (
+        <Suspense fallback={null}>
+          <ChatInterface 
+            isOpen={chatOpen}
+            onClose={handleCloseChat}
+          />
+        </Suspense>
+      )}
       
       {/* Video Player Modal */}
-      <VideoPlayerModalComponent
-        isOpen={videosOpen}
-        onClose={handleCloseVideos}
-        videos={sampleVideos}
-        initialVideoIndex={0}
-      />
+      {videosMounted && (
+        <Suspense fallback={null}>
+          <VideoPlayerModalComponent
+            isOpen={videosOpen}
+            onClose={handleCloseVideos}
+            videos={sampleVideos}
+            initialVideoIndex={0}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
