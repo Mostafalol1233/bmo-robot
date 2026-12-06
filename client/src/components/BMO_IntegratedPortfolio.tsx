@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { TbDownload } from 'react-icons/tb';
 import BMO_LandingPageComponent from './BMO_LandingPageComponent';
 import BMO_FileSystemComponent from './BMO_FileSystemComponent';
 import ChatInterface from './ChatInterface';
@@ -17,6 +18,11 @@ interface VideoItem {
   duration?: string;
 }
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
 export default function BMO_IntegratedPortfolio() {
   const { language } = useTranslation();
   // The 3D BMO is the first screen. The old CSS face intro was removed.
@@ -26,7 +32,24 @@ export default function BMO_IntegratedPortfolio() {
   const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
   const [chatOpen, setChatOpen] = useState(false);
   const [videosOpen, setVideosOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const bmoRef = useRef<HTMLDivElement>(null);
+
+  // Android/desktop Chrome fires this once the PWA is installable, which is the
+  // same package PWABuilder/Bubblewrap turn into an APK.
+  useEffect(() => {
+    const onPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
 
   // Sample videos for the video player
   const sampleVideos: VideoItem[] = [
@@ -244,6 +267,24 @@ export default function BMO_IntegratedPortfolio() {
           className="fixed bottom-3 right-3 z-[70] flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-[3px] border-[#065f57] bg-[#2dd4bf] shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300"
         >
           <img src="/games/bmo.jpg" alt="BMO" className="h-full w-full object-cover" />
+        </button>
+      )}
+
+      {/* Install as an app once the browser says the PWA is ready */}
+      {installPrompt && (
+        <button
+          type="button"
+          onClick={async () => {
+            const prompt = installPrompt;
+            setInstallPrompt(null);
+            await prompt.prompt();
+            await prompt.userChoice.catch(() => undefined);
+          }}
+          data-testid="install-app"
+          className="fixed bottom-3 left-3 z-[70] flex min-h-[44px] items-center gap-2 rounded-full border-[3px] border-[#065f57] bg-[#2dd4bf] px-4 text-[11px] font-black uppercase tracking-wider text-[#06322b] shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300"
+        >
+          <TbDownload size={16} />
+          INSTALL APP
         </button>
       )}
 
