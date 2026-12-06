@@ -254,20 +254,28 @@ export const BMO_SAYS: Record<WikiCharKey, { en: string; ar: string }> = {
 
 const CHAR_KEYS: readonly string[] = ['finn', 'jake', 'bubblegum', 'marceline', 'bmo', 'ice-king', 'lsp', 'flame-princess', 'rainicorn', 'lemongrab'];
 
-/** A character speaks: studio file first, live voice in their own voice second. */
-export async function speakCharacter(slug: string, lang: VoiceLang): Promise<void> {
-  if (!CHAR_KEYS.includes(slug)) return;
+/** A character speaks: studio file first, live voice in their own voice second.
+ * For characters without a custom line, BMO narrates the provided story text. */
+export async function speakCharacter(slug: string, lang: VoiceLang, storyText?: string): Promise<void> {
   const key = slug as WikiCharKey;
-  try {
-    const res = await fetch(`/voice/char-${key}-${lang}.mp3`, { method: 'HEAD' });
-    if (res.ok) {
-      await playUrl(`/voice/char-${key}-${lang}.mp3`);
-      return;
+  if (CHAR_KEYS.includes(slug)) {
+    try {
+      const res = await fetch(`/voice/char-${key}-${lang}.mp3`, { method: 'HEAD' });
+      if (res.ok) {
+        await playUrl(`/voice/char-${key}-${lang}.mp3`);
+        return;
+      }
+    } catch {
+      /* fall through */
     }
-  } catch {
-    /* fall through */
+    const text = storyText?.trim() || BMO_SAYS[key][lang];
+    await speakText(text, lang, storyText?.trim() ? FISH_VOICE_ID : CHAR_VOICE_IDS[key]);
+    return;
   }
-  await speakText(BMO_SAYS[key][lang], lang, CHAR_VOICE_IDS[key]);
+
+  if (storyText?.trim()) {
+    await speakText(storyText.trim(), lang, FISH_VOICE_ID);
+  }
 }
 
 export type CatchphraseId =

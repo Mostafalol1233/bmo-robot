@@ -1072,7 +1072,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 <div className="bg-[#e9efcf] p-4 sm:p-6">
                   <div className="mb-5 flex flex-wrap items-center gap-2">
                     <button
-                      onClick={() => { stopVoice(); setSelectedCharacterInfo(null); }}
+                      onClick={() => { stopVoice(); setSelectedCharacterInfo(null); setCurrentView('wiki'); setCurrentPath('C:\\Portfolio\\Wiki\\'); }}
                       className="flex items-center gap-2 text-[#2f4a2d] font-bold bg-transparent rounded-full px-4 py-2 border-2 border-[#3c5a37] min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
                       data-testid="back-to-characters"
                     >
@@ -1080,7 +1080,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       <span>{t('characters.backToGallery')}</span>
                     </button>
                     <button
-                      onClick={() => speakCharacter(wikiSlugFor(selectedCharacterInfo), language === 'ar' ? 'ar' : 'en')}
+                      onClick={() => speakCharacter(wikiSlugFor(selectedCharacterInfo), language === 'ar' ? 'ar' : 'en', description)}
                       className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] rounded-full px-5 py-2 transition-all min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
                       data-testid="button-listen-character"
                       aria-label={fs['character.listen']}
