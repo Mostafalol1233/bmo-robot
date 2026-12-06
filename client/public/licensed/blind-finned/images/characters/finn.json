@@ -1,0 +1,924 @@
+{"frames": [
+
+{
+	"filename": "Finn_Bridge0001.png",
+	"frame": {"x":302,"y":207,"w":37,"h":43},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":22,"w":37,"h":43},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0002.png",
+	"frame": {"x":707,"y":207,"w":43,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":23,"w":43,"h":41},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0003.png",
+	"frame": {"x":683,"y":59,"w":45,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":9,"w":45,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0004.png",
+	"frame": {"x":0,"y":189,"w":45,"h":61},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":45,"h":61},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0005.png",
+	"frame": {"x":936,"y":103,"w":31,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":24,"w":31,"h":41},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0006.png",
+	"frame": {"x":623,"y":192,"w":35,"h":51},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":13,"w":35,"h":51},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0007.png",
+	"frame": {"x":682,"y":114,"w":47,"h":53},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":11,"w":47,"h":53},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0008.png",
+	"frame": {"x":104,"y":189,"w":55,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":9,"w":55,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0009.png",
+	"frame": {"x":622,"y":59,"w":61,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":9,"w":61,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0010.png",
+	"frame": {"x":307,"y":55,"w":67,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":7,"w":67,"h":57},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0011.png",
+	"frame": {"x":236,"y":55,"w":71,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":7,"w":71,"h":57},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0012.png",
+	"frame": {"x":715,"y":0,"w":75,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":7,"w":75,"h":57},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0013.png",
+	"frame": {"x":561,"y":0,"w":77,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":7,"w":77,"h":57},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0014.png",
+	"frame": {"x":638,"y":0,"w":77,"h":59},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":5,"w":77,"h":59},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0015.png",
+	"frame": {"x":0,"y":128,"w":77,"h":61},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":3,"w":77,"h":61},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0016.png",
+	"frame": {"x":0,"y":0,"w":79,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":2,"w":79,"h":63},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0017.png",
+	"frame": {"x":79,"y":0,"w":83,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":7,"w":83,"h":57},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0018.png",
+	"frame": {"x":482,"y":0,"w":79,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":9,"w":79,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0019.png",
+	"frame": {"x":403,"y":0,"w":79,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":9,"w":79,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0020.png",
+	"frame": {"x":944,"y":0,"w":77,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":9,"w":77,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0021.png",
+	"frame": {"x":867,"y":0,"w":77,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":9,"w":77,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0022.png",
+	"frame": {"x":790,"y":0,"w":77,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":9,"w":77,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0023.png",
+	"frame": {"x":324,"y":0,"w":79,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":9,"w":79,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0024.png",
+	"frame": {"x":243,"y":0,"w":81,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":9,"w":81,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0025.png",
+	"frame": {"x":162,"y":0,"w":81,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":9,"w":81,"h":55},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0026.png",
+	"frame": {"x":1021,"y":0,"w":85,"h":47},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":17,"w":85,"h":47},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0027.png",
+	"frame": {"x":1021,"y":47,"w":87,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":23,"w":87,"h":41},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0028.png",
+	"frame": {"x":0,"y":63,"w":77,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":26,"y":0,"w":77,"h":65},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0029.png",
+	"frame": {"x":163,"y":55,"w":73,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":39,"y":0,"w":73,"h":65},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0030.png",
+	"frame": {"x":301,"y":112,"w":63,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":50,"y":23,"w":63,"h":41},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0031.png",
+	"frame": {"x":385,"y":211,"w":37,"h":39},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":75,"y":26,"w":37,"h":39},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Bridge0032.png",
+	"frame": {"x":422,"y":211,"w":31,"h":39},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":82,"y":25,"w":31,"h":39},
+	"sourceSize": {"w":113,"h":65}
+},
+{
+	"filename": "Finn_Death.png",
+	"frame": {"x":159,"y":220,"w":47,"h":27},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":27},
+	"sourceSize": {"w":47,"h":27}
+},
+{
+	"filename": "Finn_Fall0001.png",
+	"frame": {"x":789,"y":165,"w":34,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":38},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0002.png",
+	"frame": {"x":1070,"y":88,"w":38,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":38,"h":38},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0003.png",
+	"frame": {"x":781,"y":203,"w":42,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":42,"h":40},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0004.png",
+	"frame": {"x":681,"y":167,"w":44,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":44,"h":40},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0005.png",
+	"frame": {"x":891,"y":151,"w":46,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":46,"h":40},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0006.png",
+	"frame": {"x":891,"y":191,"w":48,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":8,"w":48,"h":40},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0007.png",
+	"frame": {"x":823,"y":171,"w":50,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":10,"w":50,"h":40},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0008.png",
+	"frame": {"x":1020,"y":88,"w":50,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":17,"w":50,"h":34},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0009.png",
+	"frame": {"x":569,"y":203,"w":54,"h":42},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":7,"w":54,"h":42},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0010.png",
+	"frame": {"x":513,"y":203,"w":56,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":56,"h":46},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0011.png",
+	"frame": {"x":729,"y":157,"w":60,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":15,"w":60,"h":38},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0012.png",
+	"frame": {"x":504,"y":117,"w":60,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":17,"w":60,"h":40},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0013.png",
+	"frame": {"x":564,"y":113,"w":58,"h":42},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":17,"w":58,"h":42},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0014.png",
+	"frame": {"x":77,"y":145,"w":58,"h":44},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":18,"w":58,"h":44},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0015.png",
+	"frame": {"x":882,"y":55,"w":56,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":18,"w":56,"h":48},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0016.png",
+	"frame": {"x":826,"y":55,"w":56,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":17,"w":56,"h":48},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0017.png",
+	"frame": {"x":385,"y":109,"w":56,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":18,"w":56,"h":48},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0018.png",
+	"frame": {"x":292,"y":153,"w":56,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":18,"w":56,"h":54},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0019.png",
+	"frame": {"x":938,"y":55,"w":60,"h":44},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":17,"w":60,"h":44},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0020.png",
+	"frame": {"x":453,"y":205,"w":60,"h":44},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":18,"w":60,"h":44},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0021.png",
+	"frame": {"x":622,"y":114,"w":60,"h":44},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":18,"w":60,"h":44},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0022.png",
+	"frame": {"x":729,"y":111,"w":60,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":17,"w":60,"h":46},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0023.png",
+	"frame": {"x":495,"y":157,"w":60,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":17,"w":60,"h":46},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Fall0024.png",
+	"frame": {"x":495,"y":157,"w":60,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":17,"w":60,"h":46},
+	"sourceSize": {"w":62,"h":72}
+},
+{
+	"filename": "Finn_Sword0001.png",
+	"frame": {"x":750,"y":195,"w":31,"h":42},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":14,"y":42,"w":31,"h":42},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0002.png",
+	"frame": {"x":937,"y":144,"w":33,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":44,"w":33,"h":40},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0003.png",
+	"frame": {"x":658,"y":207,"w":49,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":44,"w":49,"h":40},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0004.png",
+	"frame": {"x":436,"y":157,"w":59,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":36,"w":59,"h":48},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0005.png",
+	"frame": {"x":374,"y":55,"w":67,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":30,"w":67,"h":54},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0006.png",
+	"frame": {"x":561,"y":57,"w":61,"h":56},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":28,"w":61,"h":56},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0007.png",
+	"frame": {"x":212,"y":154,"w":41,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":18,"w":41,"h":66},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0008.png",
+	"frame": {"x":253,"y":148,"w":39,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":18,"w":39,"h":66},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0009.png",
+	"frame": {"x":789,"y":57,"w":37,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":16,"w":37,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0010.png",
+	"frame": {"x":348,"y":153,"w":37,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":16,"w":37,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0011.png",
+	"frame": {"x":348,"y":153,"w":37,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":16,"w":37,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0012.png",
+	"frame": {"x":348,"y":153,"w":37,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":16,"w":37,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0013.png",
+	"frame": {"x":348,"y":153,"w":37,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":16,"w":37,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0014.png",
+	"frame": {"x":126,"y":57,"w":37,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":16,"w":37,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0015.png",
+	"frame": {"x":385,"y":157,"w":51,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":30,"w":51,"h":54},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0016.png",
+	"frame": {"x":236,"y":112,"w":65,"h":36},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":48,"w":65,"h":36},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0017.png",
+	"frame": {"x":77,"y":63,"w":49,"h":82},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":0,"w":49,"h":82},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0018.png",
+	"frame": {"x":159,"y":154,"w":53,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":6,"w":53,"h":66},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0019.png",
+	"frame": {"x":504,"y":55,"w":57,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":9,"w":57,"h":62},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0020.png",
+	"frame": {"x":45,"y":189,"w":59,"h":58},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":11,"w":59,"h":58},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0021.png",
+	"frame": {"x":728,"y":57,"w":61,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":14,"w":61,"h":54},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0022.png",
+	"frame": {"x":441,"y":55,"w":63,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":16,"w":63,"h":68},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0023.png",
+	"frame": {"x":441,"y":123,"w":63,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":50,"w":63,"h":34},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0024.png",
+	"frame": {"x":596,"y":158,"w":65,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":50,"w":65,"h":34},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0025.png",
+	"frame": {"x":826,"y":137,"w":65,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":50,"w":65,"h":34},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0026.png",
+	"frame": {"x":826,"y":103,"w":65,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":50,"w":65,"h":34},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0027.png",
+	"frame": {"x":163,"y":120,"w":65,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":50,"w":65,"h":34},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0028.png",
+	"frame": {"x":253,"y":214,"w":49,"h":36},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":23,"y":45,"w":49,"h":36},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0029.png",
+	"frame": {"x":891,"y":103,"w":45,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":29,"y":35,"w":45,"h":48},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0030.png",
+	"frame": {"x":555,"y":157,"w":41,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":34,"y":37,"w":41,"h":46},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0031.png",
+	"frame": {"x":1020,"y":122,"w":41,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":43,"w":41,"h":40},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0032.png",
+	"frame": {"x":789,"y":125,"w":37,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":43,"y":43,"w":37,"h":40},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "Finn_Sword0033.png",
+	"frame": {"x":1061,"y":126,"w":33,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":44,"y":44,"w":33,"h":40},
+	"sourceSize": {"w":85,"h":84}
+},
+{
+	"filename": "gfx_FinnWalk0001.png",
+	"frame": {"x":1005,"y":175,"w":20,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":20,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0002.png",
+	"frame": {"x":985,"y":179,"w":20,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":20,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0003.png",
+	"frame": {"x":873,"y":171,"w":18,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":0,"w":18,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0004.png",
+	"frame": {"x":965,"y":184,"w":20,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":20,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0005.png",
+	"frame": {"x":1099,"y":192,"w":22,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":0,"w":22,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0006.png",
+	"frame": {"x":853,"y":211,"w":28,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":2,"w":28,"h":38},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0007.png",
+	"frame": {"x":823,"y":211,"w":30,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":30,"h":38},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0008.png",
+	"frame": {"x":1108,"y":114,"w":28,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":2,"w":28,"h":38},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0009.png",
+	"frame": {"x":1051,"y":166,"w":26,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":26,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0010.png",
+	"frame": {"x":135,"y":125,"w":24,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":24,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0011.png",
+	"frame": {"x":1099,"y":152,"w":22,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":22,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0012.png",
+	"frame": {"x":364,"y":112,"w":20,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":20,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0013.png",
+	"frame": {"x":661,"y":158,"w":20,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":20,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0014.png",
+	"frame": {"x":1077,"y":166,"w":22,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":22,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0015.png",
+	"frame": {"x":996,"y":135,"w":22,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":22,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0016.png",
+	"frame": {"x":1025,"y":162,"w":26,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0017.png",
+	"frame": {"x":970,"y":139,"w":26,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":26,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0018.png",
+	"frame": {"x":1108,"y":76,"w":28,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":28,"h":38},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0019.png",
+	"frame": {"x":1106,"y":0,"w":30,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":30,"h":38},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0020.png",
+	"frame": {"x":1108,"y":38,"w":28,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":28,"h":38},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0021.png",
+	"frame": {"x":939,"y":184,"w":26,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":26,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0022.png",
+	"frame": {"x":967,"y":99,"w":26,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0023.png",
+	"frame": {"x":998,"y":95,"w":22,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":22,"h":40},
+	"sourceSize": {"w":30,"h":40}
+},
+{
+	"filename": "gfx_FinnWalk0024.png",
+	"frame": {"x":998,"y":55,"w":22,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":22,"h":40},
+	"sourceSize": {"w":30,"h":40}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "finn.png",
+	"format": "RGBA4444",
+	"size": {"w":1136,"h":250},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:9ed162b4398e76e17fe8950ed889f2e2$"
+}
+}

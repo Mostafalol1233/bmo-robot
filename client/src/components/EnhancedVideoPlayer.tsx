@@ -1,12 +1,14 @@
+import { TbAlertTriangle, TbMaximize, TbPlayerPauseFilled, TbPlayerPlayFilled, TbPlayerSkipBackFilled, TbPlayerSkipForwardFilled, TbVolume, TbVolumeOff, TbX } from 'react-icons/tb';
 import { useState, useEffect, useRef } from 'react';
 import ReactPlayer from 'react-player';
-import { Play, Pause, Volume2, VolumeX, Maximize, X, SkipBack, SkipForward, AlertTriangle, ExternalLink } from 'lucide-react';
+
 import bmoCloseSound from '@assets/bmo (mp3cut.net)(1)_1757268053074.mp3';
 
 interface VideoItem {
   id: string;
   title: string;
-  url: string;
+  url?: string;
+  youtubeId?: string;
   youtubeUrl?: string;
   thumbnail?: string;
   duration?: string;
@@ -34,6 +36,7 @@ export default function EnhancedVideoPlayer({
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [playbackReady, setPlaybackReady] = useState(false);
+  const [activated, setActivated] = useState(false);
   const playerRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const controlsTimeoutRef = useRef<NodeJS.Timeout>();
@@ -49,6 +52,9 @@ export default function EnhancedVideoPlayer({
       setErrorMessage('');
       setIsLoading(true);
       setPlaybackReady(false);
+      setActivated(false);
+      const fallback = window.setTimeout(() => setIsLoading(false), 4000);
+      return () => window.clearTimeout(fallback);
     }
   }, [isOpen]);
 
@@ -163,15 +169,44 @@ export default function EnhancedVideoPlayer({
 
   if (!isOpen || !video) return null;
 
+  const closeWithSound = () => {
+    const audio = new Audio(bmoCloseSound);
+    audio.volume = 0.3;
+    audio.play().catch(() => {});
+    onClose();
+  };
+
   return (
-    <div 
+    <div
       ref={containerRef}
-      className={`fixed inset-0 bg-black z-50 flex items-center justify-center ${isFullscreen ? 'cursor-none' : ''}`}
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 ${isFullscreen ? 'bg-black cursor-none' : 'bg-black/85'}`}
       onMouseMove={handleMouseMove}
       data-testid="enhanced-video-player"
     >
-      {/* Enhanced Video Player */}
-      <div className="relative w-full h-full">
+      {/* Retro BMO window frame (windowed mode) */}
+      <div className={`relative bg-black overflow-hidden ${
+        isFullscreen
+          ? 'w-full h-full'
+          : 'w-[min(94vw,880px)] rounded-xl border-4 border-teal-500 shadow-[0_0_40px_rgba(45,212,191,0.35)]'
+      }`}>
+        {/* Persistent BMO title bar */}
+        {!isFullscreen && (
+          <div className="flex items-center justify-between gap-2 px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white">
+            <span className="flex items-center gap-2 font-bold text-sm truncate">
+              <span className="w-2.5 h-2.5 bg-green-300 rounded-full animate-pulse shrink-0" />
+              <span className="truncate">{video.title}</span>
+            </span>
+            <button
+              type="button"
+              onClick={closeWithSound}
+              aria-label="Close video"
+              className="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg hover:bg-teal-400/30 transition-colors"
+            >
+              <TbX size={20} />
+            </button>
+          </div>
+        )}
+        <div className={`relative ${isFullscreen ? 'w-full h-full' : 'aspect-video'}`}>
         {/* Error Fallback */}
         {hasError ? (
           <div className="absolute inset-0 bg-gradient-to-b from-gray-900 to-black flex flex-col items-center justify-center p-8 text-center">
@@ -199,24 +234,11 @@ export default function EnhancedVideoPlayer({
               </div>
             )}
             
-            <AlertTriangle size={48} className="text-yellow-400 mb-4" />
+            <TbAlertTriangle size={48} className="text-yellow-400 mb-4" />
             <h3 className="text-white text-2xl font-bold mb-2">{video.title}</h3>
             <p className="text-white/70 mb-6 max-w-md">{errorMessage}</p>
             
-            <div className="flex flex-col sm:flex-row gap-4">
-              {video.youtubeUrl && (
-                <a
-                  href={video.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition-colors"
-                  data-testid="link-youtube-fallback"
-                >
-                  <ExternalLink size={20} />
-                  Watch on YouTube
-                </a>
-              )}
-              
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={() => {
                   setHasError(false);
@@ -226,15 +248,15 @@ export default function EnhancedVideoPlayer({
                 className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg transition-colors"
                 data-testid="button-retry-video"
               >
-                <Play size={20} />
+                <TbPlayerPlayFilled size={20} />
                 Retry Video
               </button>
             </div>
           </div>
         ) : (
           <>
-            {/* Loading Spinner */}
-            {isLoading && (
+            {/* Loading Spinner - only once playback is actually requested */}
+            {isLoading && (activated || !video.youtubeId) && (
               <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
                 <div className="flex flex-col items-center space-y-4">
                   <div className="w-12 h-12 border-4 border-teal-400 border-t-transparent rounded-full animate-spin"></div>
@@ -243,67 +265,96 @@ export default function EnhancedVideoPlayer({
               </div>
             )}
 
-            <ReactPlayer
-              ref={playerRef}
-              src={video.youtubeUrl ?? video.url}
-              width="100%"
-              height="100%"
-              playing={isPlaying}
-              volume={isMuted ? 0 : volume}
-              onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
-              onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
-              onReady={() => {
-                setIsLoading(false);
-                setPlaybackReady(true);
-              }}
-              onError={(error) => {
-                console.error('Video playback error:', error);
-                setHasError(true);
-                setIsLoading(false);
-                setPlaybackReady(false);
-                setErrorMessage('Failed to load video. Please try again or use the YouTube link below.');
-              }}
-              onWaiting={() => setIsLoading(true)}
-              onPlaying={() => setIsLoading(false)}
-              config={{
-                youtube: {
-                    rel: 0,
-                    iv_load_policy: 3,
-                    fs: 1,
-                    disablekb: 1
-                  },
-                html: {
-                  attributes: {
-                    controlsList: 'nodownload',
-                    disablePictureInPicture: true
+            {/* YouTube - show thumbnail first, never white screen */}
+            {video.youtubeId ? (
+              activated ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                  title={video.title}
+                  className="w-full h-full"
+                  style={{ border: 0 }}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                  onLoad={() => { setIsLoading(false); setPlaybackReady(true); }}
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="absolute inset-0 w-full h-full group"
+                  onClick={() => { setActivated(true); setIsLoading(true); }}
+                  aria-label={`Play ${video.title}`}
+                >
+                  {video.thumbnail ? (
+                    <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-teal-900 to-cyan-950" />
+                  )}
+                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-full bg-teal-600/90 text-white flex items-center justify-center ring-4 ring-white/40 group-hover:scale-105 transition-transform">
+                      <TbPlayerPlayFilled size={36} />
+                    </div>
+                  </div>
+                </button>
+              )
+            ) : (
+              <ReactPlayer
+                ref={playerRef}
+                src={video.youtubeUrl ?? video.url ?? ''}
+                width="100%"
+                height="100%"
+                playing={isPlaying}
+                volume={isMuted ? 0 : volume}
+                onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+                onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+                onReady={() => {
+                  setIsLoading(false);
+                  setPlaybackReady(true);
+                }}
+                onError={(error) => {
+                  console.error('Video playback error:', error);
+                  setHasError(true);
+                  setIsLoading(false);
+                  setPlaybackReady(false);
+                  setErrorMessage('Failed to load video. Please try again.');
+                }}
+                onWaiting={() => setIsLoading(true)}
+                onPlaying={() => setIsLoading(false)}
+                config={{
+                  youtube: {
+                      rel: 0,
+                      iv_load_policy: 3,
+                      fs: 1,
+                      disablekb: 1
+                    },
+                  html: {
+                    attributes: {
+                      controlsList: 'nodownload',
+                      disablePictureInPicture: true
+                    }
                   }
-                }
-              }}
-            />
+                }}
+              />
+            )}
           </>
         )}
 
-        {/* Enhanced Controls Overlay */}
-        {!hasError && playbackReady && (
+        {/* Enhanced Controls Overlay - only for local files; YouTube has its own */}
+        {!hasError && playbackReady && !video.youtubeId && (
         <div className={`absolute inset-0 transition-opacity duration-300 ${showControls ? 'opacity-100' : 'opacity-0'}`}>
           {/* Top Bar */}
           <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/80 to-transparent p-6">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center gap-4">
                 <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
                 <h2 className="text-white text-xl font-bold">{video.title}</h2>
               </div>
-              <button 
-                onClick={() => {
-                  const audio = new Audio(bmoCloseSound);
-                  audio.volume = 0.3;
-                  audio.play().catch(() => {});
-                  onClose();
-                }}
-                className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20"
+              <button
+                onClick={closeWithSound}
+                className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-teal-400/30 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 data-testid="button-close-video"
               >
-                <X size={24} />
+                <TbX size={24} />
               </button>
             </div>
           </div>
@@ -312,10 +363,10 @@ export default function EnhancedVideoPlayer({
           <div className="absolute inset-0 flex items-center justify-center">
             <button 
               onClick={handlePlayPause}
-              className="bg-black/50 hover:bg-black/70 text-white rounded-full p-6 transition-all duration-200 hover:scale-110"
+              className="bg-teal-600/80 hover:bg-teal-500/90 text-white rounded-full p-6 transition-all duration-200 hover:scale-110 ring-4 ring-teal-300/40 min-w-[88px] min-h-[88px] flex items-center justify-center"
               data-testid="button-play-pause"
             >
-              {isPlaying ? <Pause size={48} /> : <Play size={48} />}
+              {isPlaying ? <TbPlayerPauseFilled size={48} /> : <TbPlayerPlayFilled size={48} />}
             </button>
           </div>
 
@@ -323,7 +374,7 @@ export default function EnhancedVideoPlayer({
           <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
             {/* Progress Bar */}
             <div className="mb-4">
-              <div className="flex items-center space-x-3 text-white text-sm mb-2">
+              <div className="flex items-center gap-3 text-white text-sm mb-2">
                 <span>{formatTime(currentTime)}</span>
                 <div 
                   className="flex-1 bg-white/20 rounded-full h-1 overflow-hidden cursor-pointer"
@@ -348,43 +399,43 @@ export default function EnhancedVideoPlayer({
 
             {/* Control Buttons */}
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center gap-4">
                 <button 
                   onClick={() => handleSeek(-10)}
-                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20"
+                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-teal-400/30"
                   data-testid="button-rewind"
                   title="Rewind 10s (←)"
                 >
-                  <SkipBack size={20} />
+                  <TbPlayerSkipBackFilled size={20} />
                 </button>
 
                 <button 
                   onClick={handlePlayPause}
-                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20"
+                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-teal-400/30"
                   data-testid="button-center-play-pause"
                   title="Play/Pause (Space)"
                 >
-                  {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                  {isPlaying ? <TbPlayerPauseFilled size={20} /> : <TbPlayerPlayFilled size={20} />}
                 </button>
 
                 <button 
                   onClick={() => handleSeek(10)}
-                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20"
+                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-teal-400/30"
                   data-testid="button-forward"
                   title="Forward 10s (→)"
                 >
-                  <SkipForward size={20} />
+                  <TbPlayerSkipForwardFilled size={20} />
                 </button>
 
                 {/* Volume Control */}
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setIsMuted(!isMuted)}
-                    className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20"
+                    className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-teal-400/30"
                     data-testid="button-mute"
                     title="Mute (M)"
                   >
-                    {isMuted || volume === 0 ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                    {isMuted || volume === 0 ? <TbVolumeOff size={20} /> : <TbVolume size={20} />}
                   </button>
                   <div 
                     className="w-20 bg-white/20 rounded-full h-1 overflow-hidden cursor-pointer"
@@ -402,21 +453,21 @@ export default function EnhancedVideoPlayer({
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center gap-4">
                 <button 
                   onClick={handleFullscreen}
-                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20"
+                  className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-teal-400/30"
                   data-testid="button-fullscreen"
                   title="Fullscreen (F)"
                 >
-                  <Maximize size={20} />
+                  <TbMaximize size={20} />
                 </button>
               </div>
             </div>
 
             {/* Keyboard Shortcuts Help */}
-            <div className="mt-3 text-white/60 text-xs">
-              <span className="mr-4">Space: Play/Pause</span>
+            <div className="mt-3 text-teal-100/60 text-xs hidden sm:block">
+              <span className="mr-4">Space: TbPlayerPlayFilled/TbPlayerPauseFilled</span>
               <span className="mr-4">←/→: Seek 10s</span>
               <span className="mr-4">↑/↓: Volume</span>
               <span className="mr-4">M: Mute</span>
@@ -425,6 +476,7 @@ export default function EnhancedVideoPlayer({
           </div>
         </div>
         )}
+        </div>
       </div>
     </div>
   );

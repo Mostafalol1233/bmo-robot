@@ -1,5 +1,11 @@
+import { TbCamera, TbFileText, TbPlayerStopFilled, TbSend, TbUser, TbX } from 'react-icons/tb';
 import { useState, useRef, useEffect } from 'react';
 import { useMutation } from '@tanstack/react-query';
+import { useTranslation } from '@/contexts/TranslationContext';
+import { onSpeechChange, speakText, stopVoice } from '@/lib/bmo-voice';
+import type { ChatTurn } from '@/lib/bmo-chat';
+import BMOVisionPanel from './BMOVisionPanel';
+import BMODocumentUpload from './BMODocumentUpload';
 import bmoCloseSound from '@assets/bmo (mp3cut.net)(1)_1757268053074.mp3';
 
 interface Message {
@@ -7,12 +13,22 @@ interface Message {
   text: string;
   sender: 'user' | 'bmo';
   timestamp: Date;
-  audioUrl?: string;
+  image?: string;
+  documentName?: string;
 }
 
 interface ChatResponse {
   reply: string;
   audioUrl?: string;
+  provider?: string;
+  model?: string;
+  language?: string;
+}
+
+interface SendPayload {
+  message: string;
+  history: ChatTurn[];
+  documentId?: string;
 }
 
 interface ChatInterfaceProps {
@@ -20,282 +36,343 @@ interface ChatInterfaceProps {
   onClose: () => void;
 }
 
+/** Models sometimes answer in markdown. BMO's screen is plain text. */
+function plainReply(text: string): string {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/__(.+?)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/** The real BMO: same voice, history, language, camera and PDFs everywhere. */
 export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
+  const { language } = useTranslation();
+  const isRtl = language === 'ar';
+  const voiceLang = language === 'ar' ? 'ar' : 'en';
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: "Hi friend! I'm BMO! Want to know about my creator's projects? Ask me anything!",
+      text: "Hi friend! I'm BMO! Ask me anything — show me something, or give me a PDF to read!",
       sender: 'bmo',
-      timestamp: new Date()
-    }
+      timestamp: new Date(),
+    },
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [activeDoc, setActiveDoc] = useState<{ id: string; name: string } | null>(null);
+  const [visionOpen, setVisionOpen] = useState(false);
+  const [docsOpen, setDocsOpen] = useState(false);
+  const [provider, setProvider] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => { scrollToBottom(); }, [messages]);
+
+  // The 3D face listens for this event so his mouth moves while BMO talks.
+  useEffect(() => onSpeechChange((speaking) => {
+    setIsPlayingAudio(speaking);
+    window.dispatchEvent(new CustomEvent('bmo-speaking', { detail: speaking }));
+  }), []);
+
+  // The desktop's BMO Vision / BMO Library folders open these panels directly.
+  useEffect(() => {
+    const openVision = () => setVisionOpen(true);
+    const openDocs = () => setDocsOpen(true);
+    window.addEventListener('bmo-open-vision', openVision);
+    window.addEventListener('bmo-open-documents', openDocs);
+    return () => {
+      window.removeEventListener('bmo-open-vision', openVision);
+      window.removeEventListener('bmo-open-documents', openDocs);
+    };
+  }, []);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
-
-  // Cleanup audio when component unmounts or modal closes
-  useEffect(() => {
-    if (!isOpen && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-      setIsPlayingAudio(false);
+    if (!isOpen) {
+      stopVoice();
+      setVisionOpen(false);
+      setDocsOpen(false);
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   const chatMutation = useMutation({
-    mutationFn: async (message: string): Promise<ChatResponse> => {
+    mutationFn: async (payload: SendPayload): Promise<ChatResponse> => {
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ message }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...payload,
+          language,
+          context: undefined,
+        }),
       });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     },
     onSuccess: (data) => {
-      const bmoMessage: Message = {
-        id: (Date.now() + 1).toString(),
+      setProvider(data.provider || '');
+      setMessages((previous) => [...previous, {
+        id: `${Date.now()}-bmo`,
         text: data.reply,
         sender: 'bmo',
         timestamp: new Date(),
-        audioUrl: data.audioUrl
-      };
-
-      setMessages(prev => [...prev, bmoMessage]);
-
-      // Play audio if available
-      if (data.audioUrl) {
-        playAudio(data.audioUrl);
-      }
+      }]);
+      void speakText(data.reply, voiceLang);
     },
-    onError: (error) => {
-      console.error('Chat error:', error);
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        text: "Oh no! Something went wrong with my circuits. Try asking me again!",
+    onError: () => {
+      setMessages((previous) => [...previous, {
+        id: `${Date.now()}-err`,
+        text: 'Oh no! Something went wrong with my circuits. Try asking me again!',
         sender: 'bmo',
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    }
+        timestamp: new Date(),
+      }]);
+    },
   });
 
-  const playAudio = async (audioUrl: string) => {
-    try {
-      setIsPlayingAudio(true);
-      
-      // Stop any currently playing audio
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-
-      audioRef.current = new Audio(audioUrl);
-      audioRef.current.onended = () => setIsPlayingAudio(false);
-      audioRef.current.onerror = () => setIsPlayingAudio(false);
-      
-      await audioRef.current.play();
-    } catch (error) {
-      console.error('Audio playback failed:', error);
-      setIsPlayingAudio(false);
-    }
-  };
-
   const handleSendMessage = () => {
-    if (!inputValue.trim() || chatMutation.isPending) return;
-
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      text: inputValue,
+    const text = inputValue.trim();
+    if (!text || chatMutation.isPending) return;
+    const history: ChatTurn[] = messages.map((message) => ({
+      role: message.sender === 'user' ? 'user' : 'assistant',
+      content: message.text,
+    }));
+    setMessages((previous) => [...previous, {
+      id: `${Date.now()}-user`,
+      text,
       sender: 'user',
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    chatMutation.mutate(inputValue);
+      timestamp: new Date(),
+    }]);
+    chatMutation.mutate({ message: text, history, documentId: activeDoc?.id });
     setInputValue('');
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
       handleSendMessage();
     }
   };
 
-  const stopAudio = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-      setIsPlayingAudio(false);
-    }
+  const handleVisionResult = (reply: string, image: string) => {
+    setVisionOpen(false);
+    setMessages((previous) => [
+      ...previous,
+      {
+        id: `${Date.now()}-vision-user`,
+        text: 'What is this, BMO?',
+        sender: 'user',
+        timestamp: new Date(),
+        image,
+      },
+      { id: `${Date.now()}-vision-bmo`, text: reply, sender: 'bmo', timestamp: new Date() },
+    ]);
+    void speakText(reply, voiceLang);
   };
 
-  if (!isOpen) return null;
+  const handleDocument = (doc: { id: string; name: string }) => {
+    setActiveDoc(doc);
+    setDocsOpen(false);
+    setMessages((previous) => [...previous, {
+      id: `${Date.now()}-doc`,
+      text: `Loaded "${doc.name}"! Ask me to explain it, summarise it, or find something in it, friend!`,
+      sender: 'bmo',
+      timestamp: new Date(),
+      documentName: doc.name,
+    }]);
+  };
+
+  if (!isOpen && !visionOpen && !docsOpen) return null;
 
   return (
-    <div 
+    <>
+      {isOpen && (
+    <div
       className="fixed inset-0 bg-background/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-slideIn"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
       data-testid="chat-interface"
+      dir={isRtl ? 'rtl' : 'ltr'}
+      role="dialog"
+      aria-modal="true"
+      aria-label="BMO Chat"
     >
-      <div className="bg-card border-4 border-primary/60 rounded-3xl p-6 max-w-md w-full max-h-[80vh] flex flex-col shadow-2xl bmo-container">
-        {/* BMO Chat Header */}
+      <div className="bg-card border-4 border-primary/60 rounded-3xl p-6 max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl bmo-container">
         <div className="flex items-center justify-between mb-4 pb-4 border-b-2 border-primary/30">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center border-2 border-primary/60">
-              <span className="pixel-text text-sm text-primary-foreground">BMO</span>
+          <div className="flex items-center gap-3">
+            <div className="relative h-11 w-11 overflow-hidden rounded-2xl border-2 border-primary/60 bg-black/40">
+              <img src="/games/bmo.jpg" alt="BMO" className="h-full w-full object-cover" />
             </div>
             <div>
-              <span className="pixel-text text-sm text-foreground">BMO Chat Interface</span>
-              <div className="flex items-center space-x-2 mt-1">
-                <div className={`w-2 h-2 rounded-full ${isPlayingAudio ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}`}></div>
+              <span className="pixel-text text-sm text-foreground">BMO CHAT</span>
+              <div className="flex items-center gap-2 mt-1">
+                <div className={`w-2 h-2 rounded-full ${isPlayingAudio ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}`} />
                 <span className="text-xs text-muted-foreground">
-                  {isPlayingAudio ? 'Playing audio...' : 'Ready to chat'}
+                  {isPlayingAudio ? 'BMO is talking...' : provider ? `Brain: ${provider}` : 'Ready to chat'}
                 </span>
               </div>
             </div>
           </div>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => { setDocsOpen(false); setVisionOpen(true); }}
+              className="inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-primary/40 px-2 text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
+              title="Open camera / share screen"
+              aria-label="Open BMO vision"
+              data-testid="button-open-vision"
+            >
+              <TbCamera size={17} />
+              <span className="text-[9px] font-black tracking-wider">CAM</span>
+            </button>
+            <button
+              onClick={() => { setVisionOpen(false); setDocsOpen(true); }}
+              className="inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-primary/40 px-2 text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
+              title="Give BMO a PDF"
+              aria-label="Open BMO documents"
+              data-testid="button-open-documents"
+            >
+              <TbFileText size={17} />
+              <span className="text-[9px] font-black tracking-wider">PDF</span>
+            </button>
             {isPlayingAudio && (
-              <button 
+              <button
                 onClick={stopAudio}
-                className="text-accent hover:text-accent/80 transition-colors transform hover:scale-110"
+                className="inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-accent/50 px-2 text-accent transition-colors hover:bg-accent/10"
+                aria-label="Stop audio"
                 data-testid="button-stop-audio"
               >
-                <i className="fas fa-stop text-sm"></i>
+                <TbPlayerStopFilled size={16} fill="currentColor" />
+                <span className="text-[9px] font-black tracking-wider">STOP</span>
               </button>
             )}
-            <button 
+            <button
               onClick={() => {
-                // Play close sound when X is clicked
                 const audio = new Audio(bmoCloseSound);
                 audio.volume = 0.3;
-                audio.play().catch(() => {
-                  // Handle audio play failure silently
-                });
+                audio.play().catch(() => {});
                 onClose();
               }}
-              className="text-muted-foreground hover:text-foreground transition-colors transform hover:scale-110"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-foreground"
+              aria-label="Close chat"
               data-testid="button-close-chat-interface"
             >
-              <i className="fas fa-times text-lg"></i>
+              <TbX size={20} />
             </button>
           </div>
         </div>
-        
-        {/* BMO Chat Messages */}
-        <div 
-          className="flex-1 overflow-y-auto mb-4 space-y-4 custom-scrollbar bg-muted/10 rounded-2xl p-4 border-2 border-primary/20 bmo-screen min-h-64"
+
+        {activeDoc && (
+          <div className="mb-3 flex items-center gap-2 rounded-xl border-2 border-primary/30 bg-primary/10 px-3 py-2 text-xs">
+            <TbFileText size={14} className="shrink-0 text-primary" />
+            <span className="truncate flex-1 text-foreground">Talking about: {activeDoc.name}</span>
+            <button onClick={() => setActiveDoc(null)} className="rounded-md p-1 text-muted-foreground hover:bg-primary/20 hover:text-foreground" aria-label="Forget document"><TbX size={14} /></button>
+          </div>
+        )}
+
+        <div
+          className="flex-1 overflow-y-auto mb-4 space-y-4 custom-scrollbar bg-background/95 rounded-2xl p-4 border-2 border-primary/40 bmo-screen min-h-64"
           data-testid="chat-messages-interface"
         >
           {messages.map((message) => (
-            <div key={message.id} className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`flex items-start space-x-3 max-w-[80%] ${message.sender === 'user' ? 'flex-row-reverse space-x-reverse' : ''}`}>
-                {/* Avatar */}
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 border-2 ${
-                  message.sender === 'bmo' 
-                    ? 'bg-primary border-primary/60' 
-                    : 'bg-secondary border-secondary/60'
+            <div key={message.id} className="flex">
+              <div className={`flex items-start gap-3 max-w-[85%] ${message.sender === 'user' ? 'ms-auto flex-row-reverse' : 'me-auto'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden border-2 ${
+                  message.sender === 'bmo' ? 'bg-primary border-primary/60' : 'bg-secondary border-secondary/60'
                 }`}>
-                  <span className="pixel-text text-xs text-primary-foreground">
-                    {message.sender === 'bmo' ? 'B' : 'U'}
-                  </span>
+                  {message.sender === 'bmo'
+                    ? <img src="/games/bmo.jpg" alt="BMO" className="h-full w-full object-cover" />
+                    : <TbUser size={15} className="text-secondary-foreground" />}
                 </div>
-
-                {/* Message Bubble */}
-                <div className={`rounded-2xl p-3 max-w-full ${
+                <div className={`rounded-2xl p-3 max-w-full shadow-lg ${
                   message.sender === 'bmo'
-                    ? 'bg-primary/20 border-2 border-primary/40 text-foreground'
-                    : 'bg-secondary/20 border-2 border-secondary/40 text-foreground'
+                    ? 'bg-primary text-primary-foreground border-2 border-primary/60'
+                    : 'bg-secondary text-secondary-foreground border-2 border-secondary/60'
                 }`}>
-                  <p className="text-sm leading-relaxed">{message.text}</p>
-                  
-                  {/* Audio Control for BMO messages */}
-                  {message.sender === 'bmo' && message.audioUrl && (
-                    <div className="flex items-center space-x-2 mt-2 pt-2 border-t border-primary/20">
-                      <button 
-                        onClick={() => playAudio(message.audioUrl!)}
-                        disabled={isPlayingAudio}
-                        className="flex items-center space-x-2 text-xs bg-primary/30 hover:bg-primary/40 disabled:bg-muted/20 disabled:text-muted-foreground rounded-lg px-2 py-1 transition-colors"
-                        data-testid={`button-play-audio-${message.id}`}
-                      >
-                        <i className={`fas ${isPlayingAudio ? 'fa-volume-up animate-pulse' : 'fa-play'} text-xs`}></i>
-                        <span className="pixel-text">{isPlayingAudio ? 'Playing...' : 'Play'}</span>
-                      </button>
-                    </div>
-                  )}
+                  {message.image && <img src={message.image} alt="What BMO looked at" className="mb-2 max-h-40 rounded-lg border-2 border-primary/30" />}
+                  <p className="text-sm leading-relaxed font-medium whitespace-pre-wrap">
+                    {message.sender === 'bmo' ? plainReply(message.text) : message.text}
+                  </p>
+                  {message.documentName && <p className="mt-1 text-[10px] opacity-70">PDF {message.documentName}</p>}
                 </div>
               </div>
             </div>
           ))}
 
-          {/* Loading indicator */}
           {chatMutation.isPending && (
-            <div className="flex justify-start">
-              <div className="flex items-start space-x-3 max-w-[80%]">
-                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center border-2 border-primary/60">
-                  <span className="pixel-text text-xs text-primary-foreground">B</span>
+            <div className="flex">
+              <div className="flex items-start gap-3 max-w-[85%] me-auto">
+                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center border-2 border-primary/60 overflow-hidden">
+                  <img src="/games/bmo.jpg" alt="BMO" className="h-full w-full object-cover" />
                 </div>
-                <div className="bg-primary/20 border-2 border-primary/40 rounded-2xl p-3">
-                  <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                <div className="bg-primary text-primary-foreground border-2 border-primary/60 rounded-2xl p-3 shadow-lg">
+                  <div className="flex gap-1">
+                    <div className="w-2 h-2 bg-primary-foreground rounded-full animate-bounce" />
+                    <div className="w-2 h-2 bg-primary-foreground rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                    <div className="w-2 h-2 bg-primary-foreground rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
                   </div>
                 </div>
               </div>
             </div>
           )}
-
           <div ref={messagesEndRef} />
         </div>
-        
-        {/* BMO Chat Input */}
-        <div className="flex space-x-3">
-          <textarea 
+
+        <div className="flex gap-3">
+          <textarea
             rows={1}
-            placeholder="Type your message to BMO..." 
+            placeholder="Type to BMO, or tap CAM / PDF..."
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyPress={handleKeyPress}
+            onChange={(event) => setInputValue(event.target.value)}
+            onKeyDown={handleKeyDown}
             disabled={chatMutation.isPending}
-            className="flex-1 bg-muted/20 border-2 border-border rounded-2xl px-4 py-3 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 resize-none pixel-text disabled:opacity-50"
+            className="flex-1 bg-background border-2 border-primary/40 rounded-2xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none pixel-text disabled:opacity-50"
             style={{ minHeight: '48px', maxHeight: '96px' }}
             data-testid="input-chat-message-interface"
           />
-          <button 
+          <button
             onClick={handleSendMessage}
             disabled={!inputValue.trim() || chatMutation.isPending}
-            className="bg-primary text-primary-foreground rounded-2xl px-6 py-3 hover:bg-primary/90 disabled:bg-muted/20 disabled:text-muted-foreground transition-colors transform hover:scale-105 active:scale-95 bmo-button flex items-center space-x-2"
+            className="bg-primary text-primary-foreground rounded-2xl px-5 py-3 min-h-[48px] hover:bg-primary/90 disabled:bg-muted/20 transition-colors bmo-button flex items-center gap-2"
             data-testid="button-send-message-interface"
           >
-            <i className={`fas ${chatMutation.isPending ? 'fa-spinner animate-spin' : 'fa-paper-plane'} text-sm`}></i>
-            <span className="pixel-text text-xs">SEND</span>
+            <TbSend size={16} />
+            <span className="pixel-text text-xs">{chatMutation.isPending ? '...' : 'SEND'}</span>
           </button>
         </div>
 
-        {/* BMO Status Bar */}
-        <div className="mt-3 pt-3 border-t border-primary/20 text-center">
-          <p className="pixel-text text-xs text-muted-foreground">
+        <div className="mt-3 pt-3 border-t border-primary/30 text-center">
+          <p className="pixel-text text-xs text-foreground/80">
             {chatMutation.isPending ? 'BMO is thinking...' : 'Mathematical! Ask BMO anything!'}
           </p>
         </div>
       </div>
     </div>
+      )}
+
+      {visionOpen && (
+        <BMOVisionPanel
+          language={language}
+          onResult={handleVisionResult}
+          onClose={() => setVisionOpen(false)}
+        />
+      )}
+      {docsOpen && (
+        <BMODocumentUpload
+          onUploaded={handleDocument}
+          onClose={() => setDocsOpen(false)}
+        />
+      )}
+    </>
   );
+
+  function stopAudio() {
+    stopVoice();
+  }
 }

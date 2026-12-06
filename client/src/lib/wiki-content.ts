@@ -1,0 +1,272 @@
+// AUTO-GENERATED from the free Adventure Time Wiki API (MediaWiki, no key).
+// Images live in client/public/wiki/. Content is CC-BY-SA, courtesy of the wiki community.
+export interface WikiCharacter {
+  title: string;
+  extract: string;
+  sourceUrl: string;
+  main: string;
+  gallery: string[];
+}
+
+export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
+  "finn": {
+    "title": "Finn",
+    "extract": "Finn Mertens (also known as Finn the Human) is the main protagonist of Adventure Time. He also appeared in two of the spin-off series, Adventure Time: Distant Lands and Adventure Time: Fionna & Cake, and returned as a main protagonist in Adventure Time: Side Quests. He was voiced by Jeremy Shada in most appearances. The character made his debut in the original pilot, where he is named \"Pen\" and voiced by Zack Shada, Jeremy's older brother. Additionally, Jonathan Frakes voices Finn as an adult in two episodes, David Bradley voiced Finn in his old age in the Distant Lands special \"Together Again\", and Sasha Knight now voices him in Adventure Time: Side Quests, due to Finn being depicted as his younger self from the earlier seasons.\n\nPrior to the start of Adventure Time, Finn was adopted as an infant by two anthropomorphic dogs named Joshua and Margaret, who found him in the woods. His best friend and adoptive brother Jake the Dog (John DiMaggio) accompanies him on many of his adventures in Ooo, the fictional world that the series is set in. The mystery surrounding Finn's origins and whether he is the last human left in Ooo is a major part of the character's narrative arc. Later in the series, it is revealed that there are other humans still living in Ooo and that Finn's parents Martin Mertens and Minerva Campbell came from a community of survivors living on a chain of islands.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Finn",
+    "main": "/wiki/finn/finn-main.png",
+    "gallery": [
+      "/wiki/finn/finn-1.png",
+      "/wiki/finn/finn-2.png",
+      "/wiki/finn/finn-3.png",
+      "/wiki/finn/finn-4.png",
+      "/wiki/finn/finn-5.png",
+      "/wiki/finn/finn-6.png",
+      "/wiki/finn/finn-7.png",
+      "/wiki/finn/finn-8.png",
+      "/wiki/finn/finn-9.png",
+      "/wiki/finn/finn-10.png",
+      "/wiki/finn/finn-11.png",
+      "/wiki/finn/finn-12.png",
+      "/wiki/finn/finn-13.png",
+      "/wiki/finn/finn-14.png",
+      "/wiki/finn/finn-15.png",
+      "/wiki/finn/finn-16.png",
+      "/wiki/finn/finn-17.png",
+      "/wiki/finn/finn-18.jpg",
+      "/wiki/finn/finn-19.png",
+      "/wiki/finn/finn-20.png"
+    ]
+  },
+  "jake": {
+    "title": "Jake",
+    "extract": "Jake (full title: Jacob \"Jake\" the Dog, Sr.) is the deuteragonist of Adventure Time. He is a dog/shape-shifter hybrid, referred to by others as a \"magic dog\". He is Finn's constant companion, best friend, and adoptive brother.\n\nJake has a unique set of abilities called Stretchy Powers that allow him to manipulate the shape and size of his body, coming in handy on innumerable occasions throughout his and Finn's adventures. Jake was 28 years old at his debut in \"magical dog years,\" and ages throughout the series, though he rarely acts mature. It is inferred that magical dogs have a lifespan similar to Humans, as demonstrated by an aged Jake in \"Dungeon Train.\" Then again, how exactly magical dog years correlate to human years remains to be seen, although both Finn and Jake were shown to be babies around the same time, showing that they age slightly faster, however, his age as of \"Joshua and Margaret Investigations\" suggests that it slows down to the rate of human's aging at some point. Jake is currently in a relationship with Lady Rainicorn, and, by \"Jake the Dad\", they are the parents of five Pups.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Jake",
+    "main": "/wiki/jake/jake-main.png",
+    "gallery": [
+      "/wiki/jake/jake-1.png",
+      "/wiki/jake/jake-2.png",
+      "/wiki/jake/jake-3.png",
+      "/wiki/jake/jake-4.png",
+      "/wiki/jake/jake-5.png",
+      "/wiki/jake/jake-6.png",
+      "/wiki/jake/jake-7.png",
+      "/wiki/jake/jake-8.png",
+      "/wiki/jake/jake-9.jpg",
+      "/wiki/jake/jake-10.png",
+      "/wiki/jake/jake-11.png",
+      "/wiki/jake/jake-12.png",
+      "/wiki/jake/jake-13.png",
+      "/wiki/jake/jake-14.png",
+      "/wiki/jake/jake-15.png",
+      "/wiki/jake/jake-16.png",
+      "/wiki/jake/jake-17.png",
+      "/wiki/jake/jake-18.png",
+      "/wiki/jake/jake-19.png",
+      "/wiki/jake/jake-20.png"
+    ]
+  },
+  "bubblegum": {
+    "title": "Princess Bubblegum",
+    "extract": "Princess Bonnibel \"Bonnie\" Bubblegum (often called PB and occasionally Peebles, Bub-Bubs, or P-Bubs) is one of the main characters of the series Adventure Time and first appeared in the animated short.\n\nPrincess Bubblegum is the current incarnation of the Candy Elemental, which is comparable to the inhabitants of the Candy Kingdom, who are all composed of types of desserts and candies. She rules over the Candy Kingdom, but in the Season 6 episode \"Hot Diggity Doom\" (the first part of the season's finale), an election was held and she lost to the King of Ooo by a landslide. As a result, she no longer ruled the Candy Kingdom and the King of Ooo replaced her as the new ruler until a rebellion against King of Ooo allowed her to reclaim the throne in \"The Dark Cloud\". As of the Series Finale, Princess Bubblegum and Marceline have resumed their romantic relationship, and she is currently Marceline's girlfriend again.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Princess_Bubblegum",
+    "main": "/wiki/bubblegum/bubblegum-main.png",
+    "gallery": [
+      "/wiki/bubblegum/bubblegum-1.jpg",
+      "/wiki/bubblegum/bubblegum-2.jpg",
+      "/wiki/bubblegum/bubblegum-3.png",
+      "/wiki/bubblegum/bubblegum-4.png",
+      "/wiki/bubblegum/bubblegum-5.jpg",
+      "/wiki/bubblegum/bubblegum-6.png",
+      "/wiki/bubblegum/bubblegum-7.png",
+      "/wiki/bubblegum/bubblegum-8.png",
+      "/wiki/bubblegum/bubblegum-9.png",
+      "/wiki/bubblegum/bubblegum-10.png",
+      "/wiki/bubblegum/bubblegum-11.png",
+      "/wiki/bubblegum/bubblegum-12.png",
+      "/wiki/bubblegum/bubblegum-13.png",
+      "/wiki/bubblegum/bubblegum-14.png",
+      "/wiki/bubblegum/bubblegum-15.png",
+      "/wiki/bubblegum/bubblegum-16.jpg",
+      "/wiki/bubblegum/bubblegum-17.png",
+      "/wiki/bubblegum/bubblegum-18.png",
+      "/wiki/bubblegum/bubblegum-19.png",
+      "/wiki/bubblegum/bubblegum-20.png"
+    ]
+  },
+  "marceline": {
+    "title": "Marceline",
+    "extract": "Marceline Abadeer (full title: Marceline the Vampire Queen) is one of the main characters in Adventure Time and the main protagonist of the miniseries Stakes.\n\nMarceline is a fun-loving, punk-rocking 1,000-year-old vampire and half-demon. She is the last of the vampires and the heir to the Nightosphere, marked by a grim past and closely entwined with the history of Ooo. She is also an avid musician and songwriter who plays an electric bass guitar, which she crafted from her family's heirloom battle-ax, and roams the continent, seeking thrills and performing the many angst-laced songs she pens. She boasts various vampiric and demonic powers although, unlike a traditional vampire, Marceline does not need to drink blood to survive and instead consumes the color red. Later in the series, she enters a romantic relationship with Princess Bubblegum.\n\nMarceline, the Vampire Queen from Adventure Time, sustains herself not on blood, but on the color red, inclusive of lighter shades like pink. Blood attracts her due to its color, but isn't a necessity for survival. Absence of the color red triggers a feral state in Marceline, driving her to kill and consume blood.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Marceline",
+    "main": "/wiki/marceline/marceline-main.jpg",
+    "gallery": [
+      "/wiki/marceline/marceline-1.jpg",
+      "/wiki/marceline/marceline-2.png",
+      "/wiki/marceline/marceline-3.png",
+      "/wiki/marceline/marceline-4.png",
+      "/wiki/marceline/marceline-5.png",
+      "/wiki/marceline/marceline-6.png",
+      "/wiki/marceline/marceline-7.png",
+      "/wiki/marceline/marceline-8.jpg",
+      "/wiki/marceline/marceline-9.png",
+      "/wiki/marceline/marceline-10.png",
+      "/wiki/marceline/marceline-11.png",
+      "/wiki/marceline/marceline-12.png",
+      "/wiki/marceline/marceline-13.png",
+      "/wiki/marceline/marceline-14.png",
+      "/wiki/marceline/marceline-15.jpg",
+      "/wiki/marceline/marceline-16.png",
+      "/wiki/marceline/marceline-17.png",
+      "/wiki/marceline/marceline-18.png",
+      "/wiki/marceline/marceline-19.png",
+      "/wiki/marceline/marceline-20.png"
+    ]
+  },
+  "bmo": {
+    "title": "BMO",
+    "extract": "BMO (shortened from \"Be MOre\" phonetically spelled \"BeeMO\"), also referred to as Moe Mastro \"Llabtoof\" Giovanni Jr., and called the \"King of Ooo\" in the future, is one of the main characters of Adventure Time, as well as the titular main protagonist of the Distant Lands episode of the same name. BMO is a living prototype video game console system, portable electrical outlet, computer, music player, VCR, video player, video editor, roommate, camera, alarm clock, toaster, flashlight, strobe light, skateboarder, soccer player, tape player, chef, detective and friend who is owned by Finn. They make their appearance in the title scene of the Theme Song of every episode of Adventure Time (excluding the Stakes and Elements miniseries, which have their own theme songs, and the theme song of \"Come Along With Me\") just as Finn and Jake pound their fists together. BMO is characterized as a loyal, trusting and helpful robot who is protective of Finn and Jake.\n\nBMO, a character in 'Adventure Time', is a multifunctional entity. As a living prototype video game console system, it also serves as a portable electrical outlet, computer, music player, and video player. BMO's capabilities extend to being a video editor, roommate, camera, alarm clock, toaster, flashlight, and strobe light. It even takes on roles such as a skateboarder, soccer player, tape player, chef, detective, and friend. Owned by Finn, BMO is protective of both Finn and Jake and is featured in the title scene of every Adventure Time episode.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/BMO",
+    "main": "/wiki/bmo/bmo-main.jpg",
+    "gallery": [
+      "/wiki/bmo/bmo-1.png",
+      "/wiki/bmo/bmo-2.png",
+      "/wiki/bmo/bmo-3.png",
+      "/wiki/bmo/bmo-4.png",
+      "/wiki/bmo/bmo-5.png",
+      "/wiki/bmo/bmo-6.png",
+      "/wiki/bmo/bmo-7.png",
+      "/wiki/bmo/bmo-8.png",
+      "/wiki/bmo/bmo-9.png",
+      "/wiki/bmo/bmo-10.png",
+      "/wiki/bmo/bmo-11.png",
+      "/wiki/bmo/bmo-12.png",
+      "/wiki/bmo/bmo-13.png"
+    ]
+  },
+  "ice-king": {
+    "title": "Ice King",
+    "extract": "Simon Petrikov, formerly known as the Ice King, is a main character in Adventure Time and a protagonist in the spin-off series Adventure Time: Fionna & Cake.\n\nOriginally depicted as a two-dimensional, humorously over-the-top villain trying to kidnap Princess Bubblegum and various other princesses on a regular basis, the character's personality was subsequently expanded, revealing him to be a kind-hearted but misunderstood old man with completely twisted senses of morality and social behavior, suffering from loneliness and memory loss. Later seasons unveil his tragic backstory, revealing he was once a kind human named Simon Petrikov who lost his mind, memories and loved ones after putting on a Magic Ice Crown. In \"Come Along With Me,\" Ice King is permanently reverted back to Simon after almost being digested by GOLB.\n\n12 years later, Simon fell into depression due to the loss of his fiancee, Betty, an unfulfilling life and a non-magical form. Following a botched magic ritual where he attempted to see Betty again, he unintentionally brought Fionna and Cake from their universe (which was hidden in his mind) to his world. He went on a quest with the duo through the multiverse, while being hunted by an auditor named Scarab; after meeting GOLBetty and authorizing Fionna-world, he returned to the Land of Ooo and accepts his current life.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Ice_King",
+    "main": "/wiki/ice-king/ice-king-main.jpg",
+    "gallery": [
+      "/wiki/ice-king/ice-king-1.png",
+      "/wiki/ice-king/ice-king-2.png",
+      "/wiki/ice-king/ice-king-3.png",
+      "/wiki/ice-king/ice-king-4.png",
+      "/wiki/ice-king/ice-king-5.png",
+      "/wiki/ice-king/ice-king-6.png",
+      "/wiki/ice-king/ice-king-7.png",
+      "/wiki/ice-king/ice-king-8.png",
+      "/wiki/ice-king/ice-king-9.png",
+      "/wiki/ice-king/ice-king-10.png",
+      "/wiki/ice-king/ice-king-11.png",
+      "/wiki/ice-king/ice-king-12.png",
+      "/wiki/ice-king/ice-king-13.png",
+      "/wiki/ice-king/ice-king-14.png",
+      "/wiki/ice-king/ice-king-15.png",
+      "/wiki/ice-king/ice-king-16.png",
+      "/wiki/ice-king/ice-king-17.png",
+      "/wiki/ice-king/ice-king-18.png",
+      "/wiki/ice-king/ice-king-19.png",
+      "/wiki/ice-king/ice-king-20.png"
+    ]
+  },
+  "lsp": {
+    "title": "Lumpy Space Princess",
+    "extract": "Lumpy Space Princess (possibly known as Lumpy Space Queen and often referred to by her initials, LSP) is the queen of Lumpy Space. She is one of the three most recurring princesses, the other two being Flame Princess and Princess Bubblegum. Finn and Jake have traveled to Lumpy Space as well as to her parents' residence after she accidentally bit Jake in \"Trouble in Lumpy Space\". According to the events in \"Princess Day,\" she is not recognized by the chair of princesses, partially because of her dramatic attitude and the fact that she is no longer the heir to Lumpy Space.\n\nSince the episode \"To Cut a Woman's Hair,\" Lumpy Space Princess lived on her own in the woods of Ooo. According to her story in \"The Monster,\" she lived among wolves, was banished, and began terrorizing a small village in order to eat their crops. She had returned to Lumpy Space, but as of \"Princess Monster Wife,\" she decided to go back to living on her own in the woods as a hobo, presumably going back home every now and again to visit her parents.\n\nPendleton Ward, the creator of Adventure Time, provides the voice for Lumpy Space Princess. He crafted her unique voice by adopting a valley girl accent and frequently delivering the lines in a raised voice to mask genuine emotion.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Lumpy_Space_Princess",
+    "main": "/wiki/lsp/lsp-main.jpg",
+    "gallery": [
+      "/wiki/lsp/lsp-1.jpg",
+      "/wiki/lsp/lsp-2.png",
+      "/wiki/lsp/lsp-3.png",
+      "/wiki/lsp/lsp-4.png",
+      "/wiki/lsp/lsp-5.jpg",
+      "/wiki/lsp/lsp-6.jpg",
+      "/wiki/lsp/lsp-7.jpg",
+      "/wiki/lsp/lsp-8.png",
+      "/wiki/lsp/lsp-9.png",
+      "/wiki/lsp/lsp-10.png",
+      "/wiki/lsp/lsp-11.png",
+      "/wiki/lsp/lsp-12.png",
+      "/wiki/lsp/lsp-13.png"
+    ]
+  },
+  "flame-princess": {
+    "title": "Flame Princess",
+    "extract": "Flame Princess, whose true name is Phoebe and is occasionally called FP, is the current ruler of the Fire Kingdom as well as Finn's ex-girlfriend. When Jake asks Flambo if he knows any princesses that are Finn's age so he can fix his broken heart, he introduces Jake to Flame Princess. Flame Princess was locked away in a lantern in the main chamber of the Fire Kingdom when Jake first encounters her. It is later revealed that her father, the Flame King, put her there on Princess Bubblegum's advice when she was an infant, and she did not come out for 14 years. She has a short temper, trust issues, and a heat core that can destroy the world if overblown with emotions. She is also close friends with Cinnamon Bun. Due to the events in \"Princess Day,\" she is considered a registered princess.\n\nFlame Princess, also known as FP, is actually named Phoebe. She rules the Fire Kingdom and was previously in a relationship with Finn, who was introduced to her by Jake. Her initial encounter with Jake occurred when she was confined in a lantern in the Fire Kingdom's main chamber.\n\nThe Flame King confined Flame Princess in a lantern at Princess Bubblegum's behest to prevent her from experiencing intense romance and causing world destruction. The actual reason was Flame King's denial of her as his daughter, intending her to die in the woods. She was spared by a compassionate messenger and left with a Rock Woodsman. She was released when Flambo introduced her to a boyfriend, perceived to be a ruthless killer.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Flame_Princess",
+    "main": "/wiki/flame-princess/flame-princess-main.jpg",
+    "gallery": [
+      "/wiki/flame-princess/flame-princess-1.png",
+      "/wiki/flame-princess/flame-princess-2.jpg",
+      "/wiki/flame-princess/flame-princess-3.png",
+      "/wiki/flame-princess/flame-princess-4.png",
+      "/wiki/flame-princess/flame-princess-5.png",
+      "/wiki/flame-princess/flame-princess-6.jpg",
+      "/wiki/flame-princess/flame-princess-7.png",
+      "/wiki/flame-princess/flame-princess-8.png",
+      "/wiki/flame-princess/flame-princess-9.png",
+      "/wiki/flame-princess/flame-princess-10.png",
+      "/wiki/flame-princess/flame-princess-11.png",
+      "/wiki/flame-princess/flame-princess-12.png",
+      "/wiki/flame-princess/flame-princess-13.png",
+      "/wiki/flame-princess/flame-princess-14.png",
+      "/wiki/flame-princess/flame-princess-15.jpg",
+      "/wiki/flame-princess/flame-princess-16.png",
+      "/wiki/flame-princess/flame-princess-17.png",
+      "/wiki/flame-princess/flame-princess-18.png",
+      "/wiki/flame-princess/flame-princess-19.png",
+      "/wiki/flame-princess/flame-princess-20.png"
+    ]
+  },
+  "rainicorn": {
+    "title": "Lady Rainicorn",
+    "extract": "Lady Rainicorn is a female Rainicorn and is Princess Bubblegum's royal steed, best friend, and companion. She is also Jake's girlfriend, and sometimes follows Finn and Jake on their adventures. She only speaks Korean, speaking English only when equipped with a universal translator device (however, she is shown to have spoken a bit of English in \"Lady & Peebles\" \"I am pregnant!\"). Princess Bubblegum, Lady's children, Jake, and Root Beer Guy are the only other beings in the Land of Ooo, besides Lady's parents, that are shown to understand Korean. Finn directly refers to the language she speaks as Korean in \"The Pit.\" In \"Lady & Peebles,\" Lady revealed that she is pregnant; this was confirmed by Princess Bubblegum. In \"Jake the Dad,\" she becomes a mother to five rainbow puppies. She lives in a stable in the Cotton Candy Forest.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Lady_Rainicorn",
+    "main": "/wiki/rainicorn/rainicorn-main.jpg",
+    "gallery": [
+      "/wiki/rainicorn/rainicorn-1.jpg",
+      "/wiki/rainicorn/rainicorn-2.jpg",
+      "/wiki/rainicorn/rainicorn-3.png",
+      "/wiki/rainicorn/rainicorn-4.png",
+      "/wiki/rainicorn/rainicorn-5.png",
+      "/wiki/rainicorn/rainicorn-6.jpg",
+      "/wiki/rainicorn/rainicorn-7.png",
+      "/wiki/rainicorn/rainicorn-8.png",
+      "/wiki/rainicorn/rainicorn-9.png",
+      "/wiki/rainicorn/rainicorn-10.png",
+      "/wiki/rainicorn/rainicorn-11.png",
+      "/wiki/rainicorn/rainicorn-12.png",
+      "/wiki/rainicorn/rainicorn-13.png",
+      "/wiki/rainicorn/rainicorn-14.png"
+    ]
+  },
+  "lemongrab": {
+    "title": "Earl of Lemongrab",
+    "extract": "The Earl of Lemongrab (or Fat Lemongrab in \"Lemonhope Part 2\") is a major antagonist in Adventure Time. He first appears in the episode \"Too Young.\" He is the high-strung, overly-zealous, obnoxious, paranoid, stubborn ruler of the Earldom of Lemongrab, and the heir to the Candy Kingdom. It is possible that he is no longer heir to the throne because as of \"Hot Diggity Doom,\" the Candy Kingdom is now a democracy. He is the creation of Princess Bubblegum and the first of her experiments to go wrong. He was able to usurp the throne of the Candy Kingdom on the technicality of Bubblegum's de-aging. Once Princess Bubblegum was 18 again, she fired him, and he returned to Lemongrab.\n\nIn \"You Made Me,\" Lemongrab upsets Princess Bubblegum by spying on candy people as they sleep. Princess Bubblegum, Finn, and Jake attempt to stop him by giving him three criminal candy people to govern, the Pup Gang. Lemongrab attempts to adapt to \"candy styles\" but is unsuccessful, so Finn and Jake are forced to invade Castle Lemongrab. When they fail to rescue the candy people, Princess Bubblegum creates another Lemongrab to live in Castle Lemongrab with the original Lemongrab to keep him company, and upon meeting, the two Lemongrabs decide to release the prisoners. As of \"All Your Fault,\" they had created numerous Lemon Children.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Earl_of_Lemongrab",
+    "main": "/wiki/lemongrab/lemongrab-1.png",
+    "gallery": [
+      "/wiki/lemongrab/lemongrab-1.png",
+      "/wiki/lemongrab/lemongrab-2.png",
+      "/wiki/lemongrab/lemongrab-3.png",
+      "/wiki/lemongrab/lemongrab-4.png",
+      "/wiki/lemongrab/lemongrab-5.png",
+      "/wiki/lemongrab/lemongrab-6.png",
+      "/wiki/lemongrab/lemongrab-7.png",
+      "/wiki/lemongrab/lemongrab-8.png",
+      "/wiki/lemongrab/lemongrab-9.jpg",
+      "/wiki/lemongrab/lemongrab-10.png",
+      "/wiki/lemongrab/lemongrab-11.jpg",
+      "/wiki/lemongrab/lemongrab-12.png",
+      "/wiki/lemongrab/lemongrab-13.jpg",
+      "/wiki/lemongrab/lemongrab-14.png",
+      "/wiki/lemongrab/lemongrab-15.png",
+      "/wiki/lemongrab/lemongrab-16.png",
+      "/wiki/lemongrab/lemongrab-17.png",
+      "/wiki/lemongrab/lemongrab-18.png",
+      "/wiki/lemongrab/lemongrab-19.png",
+      "/wiki/lemongrab/lemongrab-20.jpg"
+    ]
+  }
+};

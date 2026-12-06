@@ -1,0 +1,732 @@
+{"frames": [
+
+{
+	"filename": "Action_Button_Bridge_In_Use0001.png",
+	"frame": {"x":664,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0002.png",
+	"frame": {"x":581,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0003.png",
+	"frame": {"x":498,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0004.png",
+	"frame": {"x":415,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0005.png",
+	"frame": {"x":332,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0006.png",
+	"frame": {"x":249,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0007.png",
+	"frame": {"x":166,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0008.png",
+	"frame": {"x":83,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_In_Use0009.png",
+	"frame": {"x":0,"y":152,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":27,"w":83,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0001.png",
+	"frame": {"x":0,"y":233,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0002.png",
+	"frame": {"x":1894,"y":0,"w":99,"h":59},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":37,"w":99,"h":59},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0003.png",
+	"frame": {"x":810,"y":97,"w":79,"h":47},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":26,"y":43,"w":79,"h":47},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0004.png",
+	"frame": {"x":1757,"y":201,"w":49,"h":29},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":41,"y":52,"w":49,"h":29},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0005.png",
+	"frame": {"x":1961,"y":96,"w":57,"h":35},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":49,"w":57,"h":35},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0006.png",
+	"frame": {"x":1826,"y":193,"w":67,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":32,"y":46,"w":67,"h":41},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0007.png",
+	"frame": {"x":1951,"y":59,"w":61,"h":37},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":48,"w":61,"h":37},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0008.png",
+	"frame": {"x":1961,"y":131,"w":55,"h":35},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":49,"w":55,"h":35},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0009.png",
+	"frame": {"x":1961,"y":131,"w":55,"h":35},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":49,"w":55,"h":35},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0010.png",
+	"frame": {"x":1961,"y":131,"w":55,"h":35},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":49,"w":55,"h":35},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0011.png",
+	"frame": {"x":1961,"y":131,"w":55,"h":35},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":49,"w":55,"h":35},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0012.png",
+	"frame": {"x":1961,"y":131,"w":55,"h":35},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":49,"w":55,"h":35},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0013.png",
+	"frame": {"x":1825,"y":0,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0014.png",
+	"frame": {"x":1795,"y":67,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0015.png",
+	"frame": {"x":1757,"y":138,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0016.png",
+	"frame": {"x":1543,"y":79,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0017.png",
+	"frame": {"x":1474,"y":79,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0018.png",
+	"frame": {"x":1405,"y":79,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0019.png",
+	"frame": {"x":1336,"y":79,"w":69,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":69,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Bridge_Input0020.png",
+	"frame": {"x":1826,"y":130,"w":63,"h":63},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":37,"w":63,"h":63},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0001.png",
+	"frame": {"x":1510,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0002.png",
+	"frame": {"x":1429,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0003.png",
+	"frame": {"x":1395,"y":142,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0004.png",
+	"frame": {"x":1348,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0005.png",
+	"frame": {"x":1314,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0006.png",
+	"frame": {"x":1267,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0007.png",
+	"frame": {"x":1233,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0008.png",
+	"frame": {"x":1152,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_In_Use0009.png",
+	"frame": {"x":1186,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0001.png",
+	"frame": {"x":0,"y":232,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0002.png",
+	"frame": {"x":803,"y":0,"w":59,"h":97},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":32,"y":12,"w":59,"h":97},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0003.png",
+	"frame": {"x":1525,"y":142,"w":49,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":22,"w":49,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0004.png",
+	"frame": {"x":1922,"y":185,"w":29,"h":47},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":49,"y":40,"w":29,"h":47},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0005.png",
+	"frame": {"x":1926,"y":116,"w":35,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":34,"w":35,"h":57},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0006.png",
+	"frame": {"x":1782,"y":0,"w":43,"h":67},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":41,"y":29,"w":43,"h":67},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0007.png",
+	"frame": {"x":1889,"y":124,"w":37,"h":61},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":45,"y":32,"w":37,"h":61},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0008.png",
+	"frame": {"x":742,"y":97,"w":35,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":35,"w":35,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0009.png",
+	"frame": {"x":742,"y":97,"w":35,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":35,"w":35,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0010.png",
+	"frame": {"x":742,"y":97,"w":35,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":35,"w":35,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0011.png",
+	"frame": {"x":742,"y":97,"w":35,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":35,"w":35,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0012.png",
+	"frame": {"x":742,"y":97,"w":35,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":35,"w":35,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0013.png",
+	"frame": {"x":1246,"y":79,"w":49,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":44,"y":35,"w":49,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0014.png",
+	"frame": {"x":1195,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0015.png",
+	"frame": {"x":1144,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0016.png",
+	"frame": {"x":1093,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0017.png",
+	"frame": {"x":1042,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0018.png",
+	"frame": {"x":991,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0019.png",
+	"frame": {"x":940,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Sword_Input0020.png",
+	"frame": {"x":889,"y":79,"w":51,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":35,"w":51,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0001.png",
+	"frame": {"x":1105,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0002.png",
+	"frame": {"x":1071,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0003.png",
+	"frame": {"x":1024,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0004.png",
+	"frame": {"x":990,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0005.png",
+	"frame": {"x":943,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0006.png",
+	"frame": {"x":909,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0007.png",
+	"frame": {"x":862,"y":0,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0008.png",
+	"frame": {"x":828,"y":144,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_In_Use0009.png",
+	"frame": {"x":747,"y":152,"w":81,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":27,"w":81,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0001.png",
+	"frame": {"x":0,"y":231,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0002.png",
+	"frame": {"x":742,"y":0,"w":61,"h":97},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":15,"w":61,"h":97},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0003.png",
+	"frame": {"x":1476,"y":142,"w":49,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":43,"y":24,"w":49,"h":79},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0004.png",
+	"frame": {"x":1893,"y":185,"w":29,"h":47},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":53,"y":41,"w":29,"h":47},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0005.png",
+	"frame": {"x":1901,"y":59,"w":35,"h":57},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":50,"y":36,"w":35,"h":57},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0006.png",
+	"frame": {"x":1295,"y":79,"w":41,"h":65},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":47,"y":32,"w":41,"h":65},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0007.png",
+	"frame": {"x":1864,"y":63,"w":37,"h":61},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":49,"y":34,"w":37,"h":61},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0008.png",
+	"frame": {"x":777,"y":97,"w":33,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":51,"y":37,"w":33,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0009.png",
+	"frame": {"x":777,"y":97,"w":33,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":51,"y":37,"w":33,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0010.png",
+	"frame": {"x":777,"y":97,"w":33,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":51,"y":37,"w":33,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0011.png",
+	"frame": {"x":777,"y":97,"w":33,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":51,"y":37,"w":33,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0012.png",
+	"frame": {"x":777,"y":97,"w":33,"h":55},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":51,"y":37,"w":33,"h":55},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0013.png",
+	"frame": {"x":1734,"y":69,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0014.png",
+	"frame": {"x":1696,"y":138,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0015.png",
+	"frame": {"x":1721,"y":0,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0016.png",
+	"frame": {"x":1673,"y":69,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0017.png",
+	"frame": {"x":1635,"y":138,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0018.png",
+	"frame": {"x":1660,"y":0,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0019.png",
+	"frame": {"x":1612,"y":69,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "Action_Button_Umbrella_Input0020.png",
+	"frame": {"x":1574,"y":142,"w":61,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":32,"w":61,"h":69},
+	"sourceSize": {"w":135,"h":135}
+},
+{
+	"filename": "HUD_Background.png",
+	"frame": {"x":0,"y":0,"w":742,"h":152},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":742,"h":152},
+	"sourceSize": {"w":750,"h":158}
+},
+{
+	"filename": "How_To_Play_Button.png",
+	"frame": {"x":1591,"y":0,"w":69,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":69,"h":69},
+	"sourceSize": {"w":71,"h":71}
+},
+{
+	"filename": "TouchPoint.png",
+	"frame": {"x":1961,"y":166,"w":38,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":38,"h":38},
+	"sourceSize": {"w":38,"h":38}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "hud-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":2020,"h":235},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:6049cf30ce5a9630c4431fa96179c34b$"
+}
+}
