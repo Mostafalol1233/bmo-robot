@@ -1,17 +1,26 @@
 {
+  "id": "/",
   "name": "BMO Robot - Interactive Portfolio",
   "short_name": "BMO Robot",
   "description": "An Adventure Time-inspired 3D BMO portfolio with games, character wiki, videos, AI chat, and on-device camera vision.",
   "start_url": "/",
   "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
   "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
   "orientation": "any",
   "background_color": "#06171a",
   "theme_color": "#4ecdc4",
   "categories": ["entertainment", "games", "portfolio"],
+  "prefer_related_applications": false,
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Arcade", "short_name": "Arcade", "url": "/" },
+    { "name": "BMO Robot on GitHub", "short_name": "GitHub", "url": "https://github.com/Mostafalol1233/bmo-robot" }
   ]
 }

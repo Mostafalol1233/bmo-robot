@@ -1,6 +1,6 @@
-import { TbAlertTriangle, TbArrowLeft, TbBlocks, TbBolt, TbBomb, TbBook, TbBrain, TbCalendar, TbCamera, TbCandy, TbChevronLeft, TbChevronRight, TbChevronUp, TbCircleDot, TbCloud, TbCoins, TbCompass, TbCrown, TbDeviceGamepad, TbDeviceGamepad2, TbDice, TbDog, TbFileCode, TbFileText, TbFlame, TbFolderOpen, TbGauge, TbGridDots, TbGuitarPick, TbHandStop, TbHeart, TbHome, TbLayoutGrid, TbMail, TbMenu2, TbMessageCircle, TbMoon, TbMovie, TbMusic, TbPackage, TbPalette, TbPhoto, TbPlayerPlayFilled, TbRainbow, TbRobot, TbSearch, TbSend, TbShield, TbShip, TbSnowflake, TbSpade, TbSparkles, TbStack2, TbStar, TbSwords, TbTarget, TbTool, TbTrash, TbUsers, TbVolume, TbWorld, TbX } from 'react-icons/tb';
+import { TbAlertTriangle, TbArrowLeft, TbBlocks, TbBolt, TbBomb, TbBook, TbBrain, TbCalendar, TbCamera, TbCandy, TbChevronLeft, TbChevronRight, TbChevronUp, TbCircleDot, TbCloud, TbCoins, TbCompass, TbCrown, TbDeviceGamepad, TbDeviceGamepad2, TbDice, TbDog, TbFileCode, TbFileText, TbFlame, TbFolderOpen, TbGauge, TbGridDots, TbGuitarPick, TbHandStop, TbHeart, TbHome, TbLayoutGrid, TbMail, TbMaximize, TbMenu2, TbMessageCircle, TbMinimize, TbMoon, TbMovie, TbMusic, TbPackage, TbPalette, TbPhoto, TbPlayerPlayFilled, TbRainbow, TbRobot, TbSearch, TbSend, TbShield, TbShip, TbSnowflake, TbSpade, TbSparkles, TbStack2, TbStar, TbSwords, TbTarget, TbTool, TbTrash, TbUsers, TbVolume, TbWorld, TbX } from 'react-icons/tb';
 import type { IconType } from 'react-icons';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import BMOFace from './BMOFace';
 import EnhancedVideoPlayer from './EnhancedVideoPlayer';
 import bmoWelcomeSound from '@assets/bmo (mp3cut.net)_1757268027014.mp3';
@@ -111,6 +111,11 @@ const ARCADE_GAMES: ArcadeEntry[] = [
   { id: 'lemon', label: 'LEMON BREAK', blurb: 'Catch lemons with Lemongrab', tag: 'BMO ORIGINAL', icon: TbFlame, accent: 'border-yellow-300/70 from-yellow-400/30 to-yellow-950/60 text-yellow-100', thumb: '/games/lemongrab.png' },
   ...KBH_ADVENTURE_TIME_GAMES,
 ];
+
+// The arcade shelf shows only the real Adventure Time web ports. The older
+// self-built mini games stay in the codebase (and still render for deep links),
+// but they are no longer listed so the shelf stays focused on the actual games.
+const VISIBLE_ARCADE_GAMES: ArcadeEntry[] = ARCADE_GAMES.filter((game) => game.embedSlug);
 
 // Developer toolkit shown in My Tools. Real links, grouped so the page reads
 // like a workbench instead of one long list.
@@ -231,10 +236,47 @@ function KbhEmbedFrame({
   title: string;
   embedUrl?: string;
 }) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const playUrl = embedUrl || `https://kbhgames.com/game/${slug}/embed`;
+
+  useEffect(() => {
+    const sync = () => setIsFullscreen(document.fullscreenElement === frameRef.current);
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const node = frameRef.current as
+      | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+      | null;
+    if (!node) return;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (node.requestFullscreen) {
+        await node.requestFullscreen();
+      } else if (node.webkitRequestFullscreen) {
+        await node.webkitRequestFullscreen();
+      } else {
+        window.open(playUrl, '_blank', 'noopener,noreferrer');
+      }
+    } catch {
+      // Some mobile browsers only allow fullscreen on video. Opening the game
+      // directly keeps it playable instead of leaving the player stuck.
+      window.open(playUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   return (
-    <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border-4 border-[#2f4a2d] bg-black shadow-xl">
-      <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%' }}>
+    <div
+      ref={frameRef}
+      className="kbh-embed-frame mx-auto flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-4 border-[#2f4a2d] bg-black shadow-xl"
+      data-testid="kbh-embed-frame"
+    >
+      <div className="kbh-embed-stage relative w-full" style={{ paddingTop: '56.25%' }}>
         <iframe
           src={playUrl}
           title={title}
@@ -246,28 +288,25 @@ function KbhEmbedFrame({
           scrolling="no"
         />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#2f4a2d] bg-[#0b1d12] px-4 py-2">
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200/70">
-          REAL WEB PORT · KBHGAMES.COM
-        </span>
-        <div className="flex items-center gap-4">
-          <a
-            href={playUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-[10px] font-black uppercase tracking-wider text-emerald-200 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-100"
-          >
-            OPEN GAME
-          </a>
-          <a
-            href={`https://kbhgames.com/game/${slug}`}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-[10px] font-black uppercase tracking-wider text-amber-200 underline decoration-amber-300/40 underline-offset-4 hover:text-amber-100"
-          >
-            OPEN FULL PAGE
-          </a>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#2f4a2d] bg-[#0b1d12] px-3 py-2 sm:px-4">
+        <button
+          type="button"
+          onClick={() => void toggleFullscreen()}
+          className="flex min-h-[42px] items-center gap-2 rounded-full border-2 border-emerald-300/60 bg-emerald-500/15 px-4 text-[10px] font-black uppercase tracking-wider text-emerald-100 transition-colors hover:bg-emerald-500/30 active:translate-y-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+          data-testid="game-fullscreen"
+          aria-pressed={isFullscreen}
+        >
+          {isFullscreen ? <TbMinimize size={14} /> : <TbMaximize size={14} />}
+          {isFullscreen ? 'EXIT FULLSCREEN' : 'FULLSCREEN'}
+        </button>
+        <a
+          href={playUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="flex min-h-[42px] items-center px-2 text-[10px] font-black uppercase tracking-wider text-emerald-200 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-100"
+        >
+          OPEN GAME
+        </a>
       </div>
     </div>
   );
@@ -767,9 +806,10 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
 
   // Internal search - everything lives inside BMO, nothing opens outside
   // Premium Adventure Time games scraped via Firecrawl (gamecompanies.com)
-  const gameEntries = [
-    { id: 'bloons' as const, name: 'Bloons TD' },
-        ];
+  const gameEntries: { id: BuiltInGameId; name: string }[] = VISIBLE_ARCADE_GAMES.map((game) => ({
+    id: game.id,
+    name: game.label,
+  }));
   const characterSlugs: CharacterSlug[] = ['finn', 'jake', 'princess-bubblegum', 'marceline', 'bmo', 'ice-king', 'lsp', 'flame-princess', 'rainicorn', 'lemongrab'];
 
   const renderGoogleSearchView = () => {
@@ -1945,7 +1985,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                   <p className="text-sm font-bold text-white/80">Insert a cartridge and play</p>
                 </div>
                 <span className="rounded-full border border-cyan-400/50 bg-black/60 px-3 py-1 text-[10px] font-black text-cyan-200">
-                  {ARCADE_GAMES.length} GAMES
+                  {VISIBLE_ARCADE_GAMES.length} GAMES
                 </span>
               </div>
               {/* Retro header with neon effect */}
@@ -1960,20 +2000,20 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 </div>
               </div>
 
-              {/* Arcade: one shelf with every playable game (19 in total) */}
+              {/* Arcade: one shelf with every playable web port */}
               {!builtInGame ? (
                 <div className="max-w-5xl mx-auto">
                   <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-300/80">BMO ARCADE</p>
-                      <p className="text-sm font-bold text-white/70">Pick a cartridge. Everything runs locally.</p>
+                      <p className="text-sm font-bold text-white/70">Pick a cartridge and play.</p>
                     </div>
                     <span className="rounded-full border border-cyan-400/50 bg-black/60 px-3 py-1 text-[10px] font-black text-cyan-200">
-                      {ARCADE_GAMES.length} GAMES
+                      {VISIBLE_ARCADE_GAMES.length} GAMES
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                    {ARCADE_GAMES.map((game) => {
+                    {VISIBLE_ARCADE_GAMES.map((game) => {
                       const Icon = game.icon;
                       return (
                         <button

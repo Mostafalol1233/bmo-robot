@@ -2564,3 +2564,61 @@
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-5px); }
 }
+
+/* ==========================================================================
+   Game fullscreen player
+   ========================================================================== */
+.kbh-embed-frame:fullscreen,
+.kbh-embed-frame:-webkit-full-screen {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.kbh-embed-frame:fullscreen .kbh-embed-stage,
+.kbh-embed-frame:-webkit-full-screen .kbh-embed-stage {
+  position: relative;
+  flex: 1 1 auto;
+  padding-top: 0 !important;
+}
+
+.kbh-embed-frame:fullscreen .kbh-embed-stage iframe,
+.kbh-embed-frame:-webkit-full-screen .kbh-embed-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Mobile / installed-app polish
+   ========================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bmo-desktop-menubar {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .bmo-file-desktop {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (max-width: 380px) {
+  .bmo-desktop-folder-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
