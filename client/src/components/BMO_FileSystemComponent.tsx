@@ -333,7 +333,7 @@ function KbhEmbedFrame({
           </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#2f4a2d] bg-[#0b1d12] px-3 py-2 sm:px-4">
+      <div className="flex flex-wrap items-center gap-2 border-t-2 border-[#2f4a2d] bg-[#0b1d12] px-3 py-2 sm:px-4">
         <button
           type="button"
           onClick={() => { if (!started) setStarted(true); void toggleFullscreen(); }}
@@ -344,14 +344,6 @@ function KbhEmbedFrame({
           {isFullscreen ? <TbMinimize size={14} /> : <TbMaximize size={14} />}
           {isFullscreen ? 'EXIT FULLSCREEN' : 'FULLSCREEN'}
         </button>
-        <a
-          href={playUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="flex min-h-[42px] items-center px-2 text-[10px] font-black uppercase tracking-wider text-emerald-200 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-100"
-        >
-          OPEN GAME
-        </a>
       </div>
     </div>
   );
