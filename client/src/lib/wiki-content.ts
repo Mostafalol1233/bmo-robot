@@ -35,7 +35,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/finn/finn-17.png",
       "/wiki/finn/finn-18.jpg",
       "/wiki/finn/finn-19.png",
-      "/wiki/finn/finn-20.png",
+      "/wiki/finn/finn-20.png"
     ]
   },
   "jake": {
@@ -63,7 +63,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/jake/jake-17.png",
       "/wiki/jake/jake-18.png",
       "/wiki/jake/jake-19.png",
-      "/wiki/jake/jake-20.png",
+      "/wiki/jake/jake-20.png"
     ]
   },
   "bubblegum": {
@@ -91,7 +91,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/bubblegum/bubblegum-17.png",
       "/wiki/bubblegum/bubblegum-18.png",
       "/wiki/bubblegum/bubblegum-19.png",
-      "/wiki/bubblegum/bubblegum-20.png",
+      "/wiki/bubblegum/bubblegum-20.png"
     ]
   },
   "marceline": {
@@ -119,7 +119,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/marceline/marceline-17.png",
       "/wiki/marceline/marceline-18.png",
       "/wiki/marceline/marceline-19.png",
-      "/wiki/marceline/marceline-20.png",
+      "/wiki/marceline/marceline-20.png"
     ]
   },
   "bmo": {
@@ -140,7 +140,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/bmo/bmo-10.png",
       "/wiki/bmo/bmo-11.png",
       "/wiki/bmo/bmo-12.png",
-      "/wiki/bmo/bmo-13.png",
+      "/wiki/bmo/bmo-13.png"
     ]
   },
   "ice-king": {
@@ -168,7 +168,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/ice-king/ice-king-17.png",
       "/wiki/ice-king/ice-king-18.png",
       "/wiki/ice-king/ice-king-19.png",
-      "/wiki/ice-king/ice-king-20.png",
+      "/wiki/ice-king/ice-king-20.png"
     ]
   },
   "lsp": {
@@ -189,7 +189,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/lsp/lsp-10.png",
       "/wiki/lsp/lsp-11.png",
       "/wiki/lsp/lsp-12.png",
-      "/wiki/lsp/lsp-13.png",
+      "/wiki/lsp/lsp-13.png"
     ]
   },
   "flame-princess": {
@@ -217,7 +217,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/flame-princess/flame-princess-17.png",
       "/wiki/flame-princess/flame-princess-18.png",
       "/wiki/flame-princess/flame-princess-19.png",
-      "/wiki/flame-princess/flame-princess-20.png",
+      "/wiki/flame-princess/flame-princess-20.png"
     ]
   },
   "rainicorn": {
@@ -239,7 +239,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/rainicorn/rainicorn-11.png",
       "/wiki/rainicorn/rainicorn-12.png",
       "/wiki/rainicorn/rainicorn-13.png",
-      "/wiki/rainicorn/rainicorn-14.png",
+      "/wiki/rainicorn/rainicorn-14.png"
     ]
   },
   "lemongrab": {
@@ -267,7 +267,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "/wiki/lemongrab/lemongrab-17.png",
       "/wiki/lemongrab/lemongrab-18.png",
       "/wiki/lemongrab/lemongrab-19.png",
-      "/wiki/lemongrab/lemongrab-20.jpg",
+      "/wiki/lemongrab/lemongrab-20.jpg"
     ]
   },
   "abracadaniel": {
@@ -276,7 +276,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Abracadaniel",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/60/Abracdaniel.png/revision/latest?cb=20120811174801",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/60/Abracdaniel.png/revision/latest?cb=20120811174801",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/60/Abracdaniel.png/revision/latest?cb=20120811174801"
     ]
   },
   "ancient-psychic-tandem-war-elephant": {
@@ -285,7 +285,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Ancient_Psychic_Tandem_War_Elephant",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b5/Ancient_Psychic_Tandem_War_Elephant.png/revision/latest?cb=20120707083107",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b5/Ancient_Psychic_Tandem_War_Elephant.png/revision/latest?cb=20120707083107",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b5/Ancient_Psychic_Tandem_War_Elephant.png/revision/latest?cb=20120707083107"
     ]
   },
   "banana-guards": {
@@ -294,7 +294,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Banana_Guards",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/54/Banan_Guard.png/revision/latest?cb=20120810080314",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/54/Banan_Guard.png/revision/latest?cb=20120810080314",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/54/Banan_Guard.png/revision/latest?cb=20120810080314"
     ]
   },
   "banana-man": {
@@ -303,7 +303,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Banana_Man",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/62/Banana_Man.png/revision/latest?cb=20120913023547",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/62/Banana_Man.png/revision/latest?cb=20120913023547",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/62/Banana_Man.png/revision/latest?cb=20120913023547"
     ]
   },
   "betty-grof": {
@@ -312,7 +312,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Betty_Grof",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c9/BettyRender.png/revision/latest?cb=20141120020644",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c9/BettyRender.png/revision/latest?cb=20141120020644",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c9/BettyRender.png/revision/latest?cb=20141120020644"
     ]
   },
   "billy": {
@@ -321,7 +321,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Billy",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9d/Billy_old.png/revision/latest?cb=20100921003550",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9d/Billy_old.png/revision/latest?cb=20100921003550",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9d/Billy_old.png/revision/latest?cb=20100921003550"
     ]
   },
   "breakfast-princess": {
@@ -330,7 +330,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Breakfast_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5a/BEPRINCEES.png/revision/latest?cb=20120810123323",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5a/BEPRINCEES.png/revision/latest?cb=20120810123323",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5a/BEPRINCEES.png/revision/latest?cb=20120810123323"
     ]
   },
   "candy-person-3": {
@@ -339,7 +339,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Candy_Person_3",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/00/MrCupcake.png/revision/latest?cb=20121005164448",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/00/MrCupcake.png/revision/latest?cb=20121005164448",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/00/MrCupcake.png/revision/latest?cb=20121005164448"
     ]
   },
   "cherry-cream-soda-character": {
@@ -348,7 +348,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Cherry_Cream_Soda_(character)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fd/S5e43_Cherry_Cream_Soda.png/revision/latest?cb=20140407163722",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fd/S5e43_Cherry_Cream_Soda.png/revision/latest?cb=20140407163722",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fd/S5e43_Cherry_Cream_Soda.png/revision/latest?cb=20140407163722"
     ]
   },
   "chicle": {
@@ -357,7 +357,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Chicle",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/f2/Crunchy-2.png/revision/latest?cb=20230802232015",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/f2/Crunchy-2.png/revision/latest?cb=20230802232015",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/f2/Crunchy-2.png/revision/latest?cb=20230802232015"
     ]
   },
   "choose-goose": {
@@ -366,7 +366,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Choose_Goose",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/54/Choose_Goose.png/revision/latest?cb=20101101224656",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/54/Choose_Goose.png/revision/latest?cb=20101101224656",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/54/Choose_Goose.png/revision/latest?cb=20101101224656"
     ]
   },
   "cinnamon-bun": {
@@ -375,7 +375,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Cinnamon_Bun",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1b/Cinnamon.png/revision/latest?cb=20120721222323",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1b/Cinnamon.png/revision/latest?cb=20120721222323",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1b/Cinnamon.png/revision/latest?cb=20120721222323"
     ]
   },
   "cosmic-owl": {
@@ -384,7 +384,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Cosmic_Owl",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1c/Owl_trans.png/revision/latest?cb=20111214010602",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1c/Owl_trans.png/revision/latest?cb=20111214010602",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1c/Owl_trans.png/revision/latest?cb=20111214010602"
     ]
   },
   "cotton-candy-princess": {
@@ -393,7 +393,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Cotton_Candy_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/cc/Cotton_Candy_Princess.png/revision/latest?cb=20120912073422",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/cc/Cotton_Candy_Princess.png/revision/latest?cb=20120912073422",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/cc/Cotton_Candy_Princess.png/revision/latest?cb=20120912073422"
     ]
   },
   "death": {
@@ -402,15 +402,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Death",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c3/Death.png/revision/latest?cb=20120719231700",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c3/Death.png/revision/latest?cb=20120719231700",
-    ]
-  },
-  "donny-disambiguation": {
-    "title": "Donny (disambiguation)",
-    "extract": "Donny may refer to: *The character *The episode es:Donny (Desambiguacion)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Donny_(disambiguation)",
-    "main": "",
-    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c3/Death.png/revision/latest?cb=20120719231700"
     ]
   },
   "embryo-princess": {
@@ -419,7 +411,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Embryo_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/7b/Embryo.png/revision/latest?cb=20101021082846",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/7b/Embryo.png/revision/latest?cb=20101021082846",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/7b/Embryo.png/revision/latest?cb=20101021082846"
     ]
   },
   "emerald-princess": {
@@ -428,7 +420,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Emerald_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c6/Emerald_Princess.png/revision/latest?cb=20121110123205",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c6/Emerald_Princess.png/revision/latest?cb=20121110123205",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c6/Emerald_Princess.png/revision/latest?cb=20121110123205"
     ]
   },
   "engagement-ring-princess": {
@@ -437,7 +429,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Engagement_Ring_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/0b/Engagement_Ring_Princess.png/revision/latest?cb=20121004134817",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/0b/Engagement_Ring_Princess.png/revision/latest?cb=20121004134817",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/0b/Engagement_Ring_Princess.png/revision/latest?cb=20121004134817"
     ]
   },
   "fern": {
@@ -446,7 +438,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Fern",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/79/Fern_Render.png/revision/latest?cb=20251227063439",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/79/Fern_Render.png/revision/latest?cb=20251227063439",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/79/Fern_Render.png/revision/latest?cb=20251227063439"
     ]
   },
   "flame-king": {
@@ -455,15 +447,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Flame_King",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5c/Flame_King_profile_image.png/revision/latest?cb=20120723020823",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5c/Flame_King_profile_image.png/revision/latest?cb=20120723020823",
-    ]
-  },
-  "ghost-princess-disambiguation": {
-    "title": "Ghost Princess (disambiguation)",
-    "extract": "Ghost Princess may refer to: *The cartoon character introduced in 2010 aka Warrior Princess *The title of episode 76 that aired in 2012 *The comic book character aka Spookette introduced in 2013 es:Princesa Fantasma (Desambiguación)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Ghost_Princess_(disambiguation)",
-    "main": "",
-    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5c/Flame_King_profile_image.png/revision/latest?cb=20120723020823"
     ]
   },
   "golb": {
@@ -472,7 +456,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/GOLB",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4c/S6E38_GOLB.png/revision/latest?cb=20170429102216",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4c/S6E38_GOLB.png/revision/latest?cb=20170429102216",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4c/S6E38_GOLB.png/revision/latest?cb=20170429102216"
     ]
   },
   "gridface-princess": {
@@ -481,7 +465,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Gridface_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/10/Orange_Princess.png/revision/latest?cb=20101023015643",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/10/Orange_Princess.png/revision/latest?cb=20101023015643",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/10/Orange_Princess.png/revision/latest?cb=20101023015643"
     ]
   },
   "grob-gob-glob-grod": {
@@ -490,7 +474,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Grob_Gob_Glob_Grod",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/91/Grob_Gob_Glob_Grod_Heads.png/revision/latest?cb=20230330003627",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/91/Grob_Gob_Glob_Grod_Heads.png/revision/latest?cb=20230330003627",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/91/Grob_Gob_Glob_Grod_Heads.png/revision/latest?cb=20230330003627"
     ]
   },
   "gumbald": {
@@ -499,7 +483,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Gumbald",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/8/8f/Punch.png/revision/latest?cb=20120929041636",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/8/8f/Punch.png/revision/latest?cb=20120929041636",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/8/8f/Punch.png/revision/latest?cb=20120929041636"
     ]
   },
   "gumball-guardian": {
@@ -508,7 +492,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Gumball_Guardian",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/70/Gumball_Guardian.png/revision/latest?cb=20140517174543",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/70/Gumball_Guardian.png/revision/latest?cb=20140517174543",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/70/Gumball_Guardian.png/revision/latest?cb=20140517174543"
     ]
   },
   "gunter": {
@@ -517,7 +501,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Gunter",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/68/Gunter.png/revision/latest?cb=20121016040602",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/68/Gunter.png/revision/latest?cb=20121016040602",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/68/Gunter.png/revision/latest?cb=20121016040602"
     ]
   },
   "hot-dog-princess": {
@@ -526,7 +510,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Hot_Dog_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b1/Hot_Dog_Princess.png/revision/latest?cb=20120428012128",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b1/Hot_Dog_Princess.png/revision/latest?cb=20120428012128",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b1/Hot_Dog_Princess.png/revision/latest?cb=20120428012128"
     ]
   },
   "hunson-abadeer": {
@@ -535,7 +519,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Hunson_Abadeer",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/f4/Lord_of_evil.png/revision/latest?cb=20251227060331",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/f4/Lord_of_evil.png/revision/latest?cb=20251227060331",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/f4/Lord_of_evil.png/revision/latest?cb=20251227060331"
     ]
   },
   "huntress-wizard": {
@@ -544,7 +528,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Huntress_Wizard",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6f/Huntress.png/revision/latest?cb=20251204190958",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6f/Huntress.png/revision/latest?cb=20251204190958",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6f/Huntress.png/revision/latest?cb=20251204190958"
     ]
   },
   "jake-jr": {
@@ -553,7 +537,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Jake_Jr.",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/aa/Jakejrnobackground_clipped_rev_1.png/revision/latest?cb=20140326192238",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/aa/Jakejrnobackground_clipped_rev_1.png/revision/latest?cb=20140326192238",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/aa/Jakejrnobackground_clipped_rev_1.png/revision/latest?cb=20140326192238"
     ]
   },
   "jermaine-character": {
@@ -562,7 +546,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Jermaine_(character)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a5/S8E15_Jermaine.png/revision/latest?cb=20170510102538",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a5/S8E15_Jermaine.png/revision/latest?cb=20170510102538",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a5/S8E15_Jermaine.png/revision/latest?cb=20170510102538"
     ]
   },
   "joshua": {
@@ -571,7 +555,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Joshua",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/d4/Joshua.png/revision/latest?cb=20120722202839",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/d4/Joshua.png/revision/latest?cb=20120722202839",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/d4/Joshua.png/revision/latest?cb=20120722202839"
     ]
   },
   "jungle-princess": {
@@ -580,7 +564,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Jungle_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c0/Jungle_Princess.png/revision/latest?cb=20120918062431",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c0/Jungle_Princess.png/revision/latest?cb=20120918062431",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/c/c0/Jungle_Princess.png/revision/latest?cb=20120918062431"
     ]
   },
   "kim-kil-whan": {
@@ -589,7 +573,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Kim_Kil_Whan",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/53/KimKW.png/revision/latest?cb=20150109235911",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/53/KimKW.png/revision/latest?cb=20150109235911",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/53/KimKW.png/revision/latest?cb=20150109235911"
     ]
   },
   "king-man": {
@@ -598,7 +582,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/King_Man",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9a/King_Man.png/revision/latest?cb=20180320003322",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9a/King_Man.png/revision/latest?cb=20180320003322",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9a/King_Man.png/revision/latest?cb=20180320003322"
     ]
   },
   "king-of-ooo": {
@@ -607,7 +591,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/King_of_Ooo",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b2/KingofOoo.png/revision/latest?cb=20170206192902",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b2/KingofOoo.png/revision/latest?cb=20170206192902",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b2/KingofOoo.png/revision/latest?cb=20170206192902"
     ]
   },
   "lemonhope": {
@@ -616,7 +600,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Lemonhope",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/04/LimoncitoSinFeOfficial.png/revision/latest?cb=20170819073436",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/04/LimoncitoSinFeOfficial.png/revision/latest?cb=20170819073436",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/04/LimoncitoSinFeOfficial.png/revision/latest?cb=20170819073436"
     ]
   },
   "margaret": {
@@ -625,7 +609,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Margaret",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/96/Margaret.png/revision/latest?cb=20120722202759",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/96/Margaret.png/revision/latest?cb=20120722202759",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/96/Margaret.png/revision/latest?cb=20120722202759"
     ]
   },
   "martin-mertens": {
@@ -634,7 +618,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Martin_Mertens",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/da/Martinrender.png/revision/latest?cb=20140423031647",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/da/Martinrender.png/revision/latest?cb=20140423031647",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/da/Martinrender.png/revision/latest?cb=20140423031647"
     ]
   },
   "me-mow": {
@@ -643,7 +627,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Me-Mow",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/17/MeMow.png/revision/latest?cb=20120913030003",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/17/MeMow.png/revision/latest?cb=20120913030003",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/17/MeMow.png/revision/latest?cb=20120913030003"
     ]
   },
   "minerva-campbell": {
@@ -652,7 +636,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Minerva_Campbell",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6f/MinervaCampbell.png/revision/latest?cb=20190610115614",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6f/MinervaCampbell.png/revision/latest?cb=20190610115614",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6f/MinervaCampbell.png/revision/latest?cb=20190610115614"
     ]
   },
   "muscle-princess": {
@@ -661,7 +645,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Muscle_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/77/Muscle_Princess_Revised.png/revision/latest?cb=20120912023554",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/77/Muscle_Princess_Revised.png/revision/latest?cb=20120912023554",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/77/Muscle_Princess_Revised.png/revision/latest?cb=20120912023554"
     ]
   },
   "normal-man-episode": {
@@ -670,7 +654,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Normal_Man_(episode)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4f/Titlecard_S8E7_normalman.png/revision/latest?cb=20210502200357",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4f/Titlecard_S8E7_normalman.png/revision/latest?cb=20210502200357",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4f/Titlecard_S8E7_normalman.png/revision/latest?cb=20210502200357"
     ]
   },
   "orgalorg": {
@@ -679,7 +663,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Orgalorg",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/01/Titlecard_S6E40_orgalorg.png/revision/latest?cb=20210502160117",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/01/Titlecard_S6E40_orgalorg.png/revision/latest?cb=20210502160117",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/01/Titlecard_S6E40_orgalorg.png/revision/latest?cb=20210502160117"
     ]
   },
   "party-god": {
@@ -688,7 +672,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Party_God",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5e/Party_god.png/revision/latest?cb=20101125043338",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5e/Party_god.png/revision/latest?cb=20101125043338",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5e/Party_god.png/revision/latest?cb=20101125043338"
     ]
   },
   "patience-st-pim": {
@@ -697,7 +681,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Patience_St._Pim",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5a/Pt_Pim.png/revision/latest?cb=20170503055056",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5a/Pt_Pim.png/revision/latest?cb=20170503055056",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/5/5a/Pt_Pim.png/revision/latest?cb=20170503055056"
     ]
   },
   "peppermint-butler": {
@@ -706,15 +690,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Peppermint_Butler",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Peppermint_Butler.png/revision/latest?cb=20100512224052",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Peppermint_Butler.png/revision/latest?cb=20100512224052",
-    ]
-  },
-  "princess-cookie-disambiguation": {
-    "title": "Princess Cookie (disambiguation)",
-    "extract": "*Baby-Snaps, the cookie who wants to be a princess. *\"Princess Cookie,\" the episode.",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Princess_Cookie_(disambiguation)",
-    "main": "",
-    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Peppermint_Butler.png/revision/latest?cb=20100512224052"
     ]
   },
   "prismo": {
@@ -723,7 +699,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Prismo",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/93/Prismo.png/revision/latest?cb=20130131131715",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/93/Prismo.png/revision/latest?cb=20130131131715",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/93/Prismo.png/revision/latest?cb=20130131131715"
     ]
   },
   "raggedy-princess": {
@@ -732,7 +708,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Raggedy_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b6/Ragdoll_Princess.PNG/revision/latest?cb=20120919032933",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b6/Ragdoll_Princess.PNG/revision/latest?cb=20120919032933",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b6/Ragdoll_Princess.PNG/revision/latest?cb=20120919032933"
     ]
   },
   "rattleballs-episode": {
@@ -741,7 +717,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Rattleballs_(episode)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fe/Titlecard_S5E46_rattleballs.png/revision/latest?cb=20210502100625",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fe/Titlecard_S5E46_rattleballs.png/revision/latest?cb=20210502100625",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fe/Titlecard_S5E46_rattleballs.png/revision/latest?cb=20210502100625"
     ]
   },
   "ricardio": {
@@ -750,7 +726,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Ricardio",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/2/27/Ricardio_the_Heart_Guy.png/revision/latest?cb=20121111073044",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/2/27/Ricardio_the_Heart_Guy.png/revision/latest?cb=20121111073044",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/2/27/Ricardio_the_Heart_Guy.png/revision/latest?cb=20121111073044"
     ]
   },
   "ricardio-the-heart-guy": {
@@ -759,7 +735,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Ricardio_the_Heart_Guy",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1e/Titlecard_S1E7_ricardiotheheartguy.png/revision/latest?cb=20210410013339",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1e/Titlecard_S1E7_ricardiotheheartguy.png/revision/latest?cb=20210410013339",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/1e/Titlecard_S1E7_ricardiotheheartguy.png/revision/latest?cb=20210410013339"
     ]
   },
   "root-beer-guy": {
@@ -768,7 +744,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Root_Beer_Guy",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/ff/Titlecard_S5E43_rootbeerguy.png/revision/latest?cb=20210502094344",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/ff/Titlecard_S5E43_rootbeerguy.png/revision/latest?cb=20210502094344",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/ff/Titlecard_S5E43_rootbeerguy.png/revision/latest?cb=20210502094344"
     ]
   },
   "shelby": {
@@ -777,7 +753,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Shelby",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/3/39/Shelby_The_Worm_Who_Lives_in_Jake%27s_Viola.png/revision/latest?cb=20110916233725",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/3/39/Shelby_The_Worm_Who_Lives_in_Jake%27s_Viola.png/revision/latest?cb=20110916233725",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/3/39/Shelby_The_Worm_Who_Lives_in_Jake%27s_Viola.png/revision/latest?cb=20110916233725"
     ]
   },
   "skeleton-princess": {
@@ -786,7 +762,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Skeleton_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/e/e3/Skeleton_princess.png/revision/latest?cb=20101028003220",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/e/e3/Skeleton_princess.png/revision/latest?cb=20101028003220",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/e/e3/Skeleton_princess.png/revision/latest?cb=20101028003220"
     ]
   },
   "slime-princess": {
@@ -795,7 +771,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Slime_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/08/Hey.png/revision/latest?cb=20171210231300",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/08/Hey.png/revision/latest?cb=20171210231300",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/0/08/Hey.png/revision/latest?cb=20171210231300"
     ]
   },
   "space-angel-princess": {
@@ -804,7 +780,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Space_Angel_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/97/Modelsheet_spaceangelprincess.jpg/revision/latest?cb=20101026033247",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/97/Modelsheet_spaceangelprincess.jpg/revision/latest?cb=20101026033247",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/97/Modelsheet_spaceangelprincess.jpg/revision/latest?cb=20101026033247"
     ]
   },
   "starchy": {
@@ -813,15 +789,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Starchy",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6b/Starchy.png/revision/latest?cb=20120327221441",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6b/Starchy.png/revision/latest?cb=20120327221441",
-    ]
-  },
-  "susan-strong-disambiguation": {
-    "title": "Susan Strong (disambiguation)",
-    "extract": "Susan Strong may refer to: *The character *The episode *The song es:Susana (Desambiguación)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Susan_Strong_(disambiguation)",
-    "main": "",
-    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/6/6b/Starchy.png/revision/latest?cb=20120327221441"
     ]
   },
   "sweet-p": {
@@ -830,15 +798,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Sweet_P",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/99/Sweet_P_in_Knitted_Clothes.png/revision/latest?cb=20180606171113",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/99/Sweet_P_in_Knitted_Clothes.png/revision/latest?cb=20180606171113",
-    ]
-  },
-  "the-lich-disambiguation": {
-    "title": "The Lich (disambiguation)",
-    "extract": "The Lich may refer to: *The character **Farmworld Incarnation **Extinct World Incarnation **Sweet P **Silent World Incarnation **Baby World Incarnation **Echo (Comics) *The episode es:El Lich (Desambiguación)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/The_Lich_(disambiguation)",
-    "main": "",
-    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/99/Sweet_P_in_Knitted_Clothes.png/revision/latest?cb=20180606171113"
     ]
   },
   "the-moon": {
@@ -847,7 +807,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/The_Moon",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a7/Damoon.png/revision/latest?cb=20220111004712",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a7/Damoon.png/revision/latest?cb=20220111004712",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a7/Damoon.png/revision/latest?cb=20220111004712"
     ]
   },
   "tiffany-oiler": {
@@ -856,7 +816,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Tiffany_Oiler",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/7c/Tiffany.png/revision/latest?cb=20120425162408",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/7c/Tiffany.png/revision/latest?cb=20120425162408",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/7c/Tiffany.png/revision/latest?cb=20120425162408"
     ]
   },
   "toronto": {
@@ -865,15 +825,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Toronto",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/2/20/Toronto_transparent.png/revision/latest?cb=20150130165643",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/2/20/Toronto_transparent.png/revision/latest?cb=20150130165643",
-    ]
-  },
-  "tree-trunks-disambiguation": {
-    "title": "Tree Trunks (disambiguation)",
-    "extract": "Tree Trunks may refer to: *The character *The gender swap *The episode es:Tronquitos (Desambiguación)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Tree_Trunks_(disambiguation)",
-    "main": "",
-    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/2/20/Toronto_transparent.png/revision/latest?cb=20150130165643"
     ]
   },
   "turtle-princess": {
@@ -882,7 +834,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Turtle_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dd/Turtle_princess.png/revision/latest?cb=20101027023623",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dd/Turtle_princess.png/revision/latest?cb=20101027023623",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dd/Turtle_princess.png/revision/latest?cb=20101027023623"
     ]
   },
   "viola-character": {
@@ -891,7 +843,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Viola_(character)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dc/ViolaDress.png/revision/latest?cb=20200603070939",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dc/ViolaDress.png/revision/latest?cb=20200603070939",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dc/ViolaDress.png/revision/latest?cb=20200603070939"
     ]
   },
   "warren-ampersand": {
@@ -900,7 +852,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Warren_Ampersand",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/ba/Creature_2.png/revision/latest?cb=20140817133132",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/ba/Creature_2.png/revision/latest?cb=20140817133132",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/ba/Creature_2.png/revision/latest?cb=20140817133132"
     ]
   },
   "wildberry-princess": {
@@ -909,7 +861,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Wildberry_Princess",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Wildberry.png/revision/latest?cb=20181104124621",
     "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Wildberry.png/revision/latest?cb=20181104124621",
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Wildberry.png/revision/latest?cb=20181104124621"
     ]
-  },
+  }
 };
