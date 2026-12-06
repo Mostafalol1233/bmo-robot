@@ -1,0 +1,244 @@
+{"frames": [
+
+{
+	"filename": "Jake_Umbrella0001.png",
+	"frame": {"x":256,"y":90,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":50,"w":26,"h":18},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0002.png",
+	"frame": {"x":230,"y":108,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":50,"w":26,"h":18},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0003.png",
+	"frame": {"x":146,"y":42,"w":22,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":46,"w":22,"h":22},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0004.png",
+	"frame": {"x":184,"y":0,"w":26,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":38,"w":26,"h":30},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0005.png",
+	"frame": {"x":146,"y":0,"w":38,"h":42},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":26,"w":38,"h":42},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0006.png",
+	"frame": {"x":56,"y":64,"w":46,"h":60},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":8,"w":46,"h":60},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0007.png",
+	"frame": {"x":0,"y":64,"w":56,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":6,"w":56,"h":62},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0008.png",
+	"frame": {"x":168,"y":42,"w":62,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":0,"w":62,"h":68},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0009.png",
+	"frame": {"x":168,"y":42,"w":62,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":0,"w":62,"h":68},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0010.png",
+	"frame": {"x":168,"y":42,"w":62,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":0,"w":62,"h":68},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0011.png",
+	"frame": {"x":168,"y":42,"w":62,"h":68},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":0,"w":62,"h":68},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0012.png",
+	"frame": {"x":74,"y":0,"w":72,"h":64},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":4,"w":72,"h":64},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0013.png",
+	"frame": {"x":0,"y":0,"w":74,"h":64},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":27,"y":4,"w":74,"h":64},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0014.png",
+	"frame": {"x":102,"y":64,"w":64,"h":42},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":26,"w":64,"h":42},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0015.png",
+	"frame": {"x":102,"y":106,"w":38,"h":20},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":63,"y":48,"w":38,"h":20},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "Jake_Umbrella0016.png",
+	"frame": {"x":230,"y":90,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":76,"y":50,"w":26,"h":18},
+	"sourceSize": {"w":102,"h":68}
+},
+{
+	"filename": "gfx_JakeLook.png",
+	"frame": {"x":256,"y":72,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0001.png",
+	"frame": {"x":230,"y":72,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0002.png",
+	"frame": {"x":256,"y":54,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0003.png",
+	"frame": {"x":230,"y":54,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0004.png",
+	"frame": {"x":262,"y":18,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0005.png",
+	"frame": {"x":262,"y":0,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0006.png",
+	"frame": {"x":256,"y":36,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0007.png",
+	"frame": {"x":236,"y":18,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0008.png",
+	"frame": {"x":236,"y":0,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0009.png",
+	"frame": {"x":230,"y":36,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0010.png",
+	"frame": {"x":210,"y":18,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0011.png",
+	"frame": {"x":210,"y":0,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+},
+{
+	"filename": "gfx_JakeWalk0012.png",
+	"frame": {"x":140,"y":106,"w":26,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":18},
+	"sourceSize": {"w":26,"h":18}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "jake.png",
+	"format": "RGBA4444",
+	"size": {"w":288,"h":126},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:25d066d783af94e07883df3f92ec94cd$"
+}
+}

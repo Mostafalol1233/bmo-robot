@@ -1,180 +1,123 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useTranslation } from '@/contexts/TranslationContext';
+import { speakLine } from '@/lib/bmo-voice';
 import adventureBackground from '@assets/1_1757441992148.jfif';
+import type { BMO3DStageHandle } from './BMO3DStage';
+
+// three.js is heavy, so the viewer loads in its own chunk while the boot
+// animation plays. The rest of the page is interactive immediately.
+const BMO3DStage = lazy(() => import('./BMO3DStage'));
 
 interface BMO_LandingPageComponentProps {
   onStart: () => void;
   isScreenZooming?: boolean;
 }
 
-type ScreenMessage = 'none' | 'away' | 'dance' | 'skate';
-
-const cornerFaces = Array.from({ length: 8 });
-const buttonEdges = Array.from({ length: 20 });
-
 export default function BMO_LandingPageComponent({
   onStart,
   isScreenZooming = false,
 }: BMO_LandingPageComponentProps) {
-  const [rotation, setRotation] = useState(28);
-  const [message, setMessage] = useState<ScreenMessage>('none');
+  const { language } = useTranslation();
+  const lang = language === 'ar' ? 'ar' : 'en';
+  const stageRef = useRef<BMO3DStageHandle | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [isBlinking, setIsBlinking] = useState(false);
-  const dragRef = useRef({ startX: 0, startRotation: 28 });
+  const [ready, setReady] = useState(false);
 
+  // Lip-sync: the chat and voice engine announce when BMO is talking.
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setIsBlinking(true);
-      window.setTimeout(() => setIsBlinking(false), 180);
-    }, 3600);
-    return () => window.clearInterval(interval);
+    const onSpeaking = (event: Event) => {
+      const active = Boolean((event as CustomEvent).detail);
+      setIsSpeaking(active);
+      stageRef.current?.setSpeaking(active);
+    };
+    window.addEventListener('bmo-speaking', onSpeaking);
+    return () => window.removeEventListener('bmo-speaking', onSpeaking);
   }, []);
 
-  useEffect(() => {
-    if (message !== 'away') return;
-    const timeout = window.setTimeout(() => setMessage('none'), 5000);
-    return () => window.clearTimeout(timeout);
-  }, [message]);
+  const handleWave = useCallback(() => {
+    stageRef.current?.playClip('wave');
+    speakLine('bmoDance', lang);
+  }, [lang]);
 
-  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest('button')) return;
-    dragRef.current = { startX: event.clientX, startRotation: rotation };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setIsDragging(true);
-  };
+  const handleTalk = useCallback(() => {
+    stageRef.current?.playClip('talk');
+    speakLine('welcome', lang);
+  }, [lang]);
 
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    const delta = event.clientX - dragRef.current.startX;
-    setRotation(dragRef.current.startRotation + delta * 0.55);
-  };
-
-  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    setIsDragging(false);
-  };
-
-  const handleDpad = () => setMessage(message === 'away' ? 'none' : 'away');
-  const handleSmallButton = () => setMessage(message === 'skate' ? 'none' : 'skate');
-  const handleBigButton = () => {
-    setMessage('none');
-    onStart();
-  };
+  const handleSit = useCallback(() => {
+    stageRef.current?.playClip('sit');
+    speakLine('bmoSkate', lang);
+  }, [lang]);
 
   return (
     <main
       className="zip-bmo-page"
       style={{ '--zip-bmo-background': `url(${adventureBackground})` } as CSSProperties}
     >
+      <header className="zip-bmo-brand">
+        <span className="zip-bmo-brand-mark">BMO</span>
+        <span className="zip-bmo-brand-sub">ADVENTURE TIME FAN PORTFOLIO</span>
+        <span className="zip-bmo-brand-credit">
+          3D MODEL BY MOHAMED TAHIRI · ADVENTURE TIME (C) CARTOON NETWORK
+        </span>
+      </header>
+
       <div className="zip-bmo-controls">
-        <button type="button" onClick={() => setRotation(28)}>
-          RESET ROTATION
+        <button type="button" onClick={() => stageRef.current?.resetView()}>
+          RESET VIEW
         </button>
       </div>
+
       <div className="zip-bmo-instruction">
-        <em>{isDragging ? 'ALGEBRAIC!' : 'CLICK & DRAG LEFT OR RIGHT TO ROTATE'}</em>
+        <em>{isDragging ? 'ALGEBRAIC!' : 'DRAG TO SPIN · CLICK BMO TO ENTER'}</em>
       </div>
 
       <div
-        className="zip-bmo-stage"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+        className={`zip-bmo-stage ${ready ? 'is-ready' : ''}`}
+        onPointerDown={() => setIsDragging(true)}
+        onPointerUp={() => setIsDragging(false)}
+        onPointerCancel={() => setIsDragging(false)}
         data-testid="bmo-landing-component"
       >
-        <div
-          className={`zip-bmo-positioning ${isScreenZooming ? 'zip-bmo-positioning--zooming' : ''}`}
-          style={{ transform: `rotateY(${rotation}deg) rotateX(2deg)` }}
-        >
-          <div className="zip-bmo">
-            <figure className="zip-bmo-back" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, index) => <span className="zip-bmo-slit" key={index} />)}
-              <div className="zip-bmo-backpanel">
-                {Array.from({ length: 4 }).map((_, index) => <span className="zip-bmo-screw" key={index} />)}
+        <div className={`zip-bmo-3d-wrap ${isScreenZooming ? 'is-zooming' : ''}`}>
+          <Suspense
+            fallback={
+              <div className="bmo-3d-host">
+                <div className="bmo-3d-loading">
+                  <span className="bmo-3d-loading-bar" />
+                  <em>BOOTING BMO</em>
+                </div>
               </div>
-              <div className="zip-bmo-tapeslot" />
-            </figure>
-
-            <figure className="zip-bmo-front">
-              <button
-                type="button"
-                className={`zip-bmo-face ${message !== 'none' ? 'zip-bmo-face--message' : ''}`}
-                onClick={handleBigButton}
-                aria-label="Start BMO portfolio"
-              >
-                {message === 'away' && <strong>BACK<br />IN<br />5 MINUTES</strong>}
-                {message === 'dance' && <strong>WOOHOO!</strong>}
-                {message === 'skate' && <strong>LET&apos;S GO!</strong>}
-                {message === 'none' && (
-                  <>
-                    <span className={`zip-bmo-eye zip-bmo-eye--left ${isBlinking ? 'zip-bmo-eye--blink' : ''}`} />
-                    <span className={`zip-bmo-eye zip-bmo-eye--right ${isBlinking ? 'zip-bmo-eye--blink' : ''}`} />
-                    <span className="zip-bmo-smile" />
-                  </>
-                )}
-              </button>
-
-              <div className="zip-bmo-frontbuttons-flat" aria-hidden="true">
-                <span className="zip-bmo-slot" />
-                <span className="zip-bmo-port zip-bmo-port--left" />
-                <span className="zip-bmo-port zip-bmo-port--right" />
-                <span className="zip-bmo-port zip-bmo-port--tiny" />
-              </div>
-
-              <div className="zip-bmo-frontbuttons">
-                <button type="button" className="zip-bmo-dpad" onClick={handleDpad} aria-label="Show BMO message">
-                  {Array.from({ length: 5 }).map((_, index) => <span className="zip-bmo-dpad-square" key={index} />)}
-                </button>
-                <button type="button" className="zip-bmo-circle zip-bmo-circle--big" onClick={handleBigButton} aria-label="Start portfolio">
-                  <span className="zip-bmo-button-edges">
-                    {buttonEdges.map((_, index) => <i key={index} style={{ transform: `rotate(${index * 18}deg)` }} />)}
-                  </span>
-                </button>
-                <button type="button" className="zip-bmo-circle zip-bmo-circle--small" onClick={handleSmallButton} aria-label="Show BMO skate message">
-                  <span className="zip-bmo-button-edges">
-                    {Array.from({ length: 16 }).map((_, index) => <i key={index} style={{ transform: `rotate(${index * 22.5}deg)` }} />)}
-                  </span>
-                </button>
-                <button type="button" className="zip-bmo-triangle" onClick={() => setMessage('dance')} aria-label="Show BMO celebration">
-                  <span />
-                  <span />
-                </button>
-              </div>
-            </figure>
-
-            <figure className="zip-bmo-side zip-bmo-side--left">
-              <div className="zip-bmo-speaker"><i /><i /><i /><i /><i /><i /><i /></div>
-              <h1>BMO</h1>
-              <div className="zip-bmo-arm" />
-            </figure>
-            <figure className="zip-bmo-side zip-bmo-side--right" aria-hidden="true">
-              <div className="zip-bmo-speaker"><i /><i /><i /><i /><i /><i /><i /></div>
-              <h1>BMO</h1>
-              <div className="zip-bmo-arm" />
-            </figure>
-            <figure className="zip-bmo-top" aria-hidden="true" />
-            <figure className="zip-bmo-bottom" aria-hidden="true">
-              <div className="zip-bmo-leg" />
-              <div className="zip-bmo-leg zip-bmo-leg--left" />
-            </figure>
-
-            <div className="zip-bmo-corner zip-bmo-corner--tl" aria-hidden="true">
-              {cornerFaces.map((_, index) => <i key={index} />)}
-            </div>
-            <div className="zip-bmo-corner zip-bmo-corner--tr" aria-hidden="true">
-              {cornerFaces.map((_, index) => <i key={index} />)}
-            </div>
-            <div className="zip-bmo-corner zip-bmo-corner--bl" aria-hidden="true">
-              {cornerFaces.map((_, index) => <i key={index} />)}
-            </div>
-            <div className="zip-bmo-corner zip-bmo-corner--br" aria-hidden="true">
-              {cornerFaces.map((_, index) => <i key={index} />)}
-            </div>
-          </div>
+            }
+          >
+            <BMO3DStage
+              stageHandleRef={stageRef}
+              onSelect={onStart}
+              onReady={() => setReady(true)}
+            />
+          </Suspense>
         </div>
+        <span className={`zip-bmo-speaking-glow ${isSpeaking ? 'is-on' : ''}`} aria-hidden="true" />
       </div>
+
+      <div className="zip-bmo-actions" role="group" aria-label="BMO actions">
+        <button type="button" onClick={handleWave} data-testid="bmo-action-wave">
+          WAVE
+        </button>
+        <button type="button" onClick={handleTalk} data-testid="bmo-action-talk">
+          TALK
+        </button>
+        <button type="button" onClick={handleSit} data-testid="bmo-action-sit">
+          SIT
+        </button>
+      </div>
+
+      <button type="button" className="zip-bmo-start" onClick={onStart} data-testid="bmo-start-button">
+        <img src="/games/bmo.jpg" alt="" className="h-7 w-7 rounded-full border-2 border-[#06322b] object-cover" />
+        ENTER BMO
+      </button>
+      <p className="zip-bmo-start-hint">PRESS ENTER BMO OR CLICK THE MODEL</p>
     </main>
   );
 }

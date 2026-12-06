@@ -1,0 +1,92 @@
+{"frames": [
+
+{
+	"filename": "Button_Tab_Label_Badges_Normal.png",
+	"frame": {"x":297,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Badges_Selected.png",
+	"frame": {"x":264,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Help_Normal.png",
+	"frame": {"x":231,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Help_Selected.png",
+	"frame": {"x":198,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Legal_Normal.png",
+	"frame": {"x":165,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Legal_Selected.png",
+	"frame": {"x":132,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Login_Normal.png",
+	"frame": {"x":99,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Login_Selected.png",
+	"frame": {"x":66,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Ranking_Normal.png",
+	"frame": {"x":33,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+},
+{
+	"filename": "Button_Tab_Label_Ranking_Selected.png",
+	"frame": {"x":0,"y":0,"w":33,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":33,"h":25},
+	"sourceSize": {"w":33,"h":25}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "enchridion-tabs.png",
+	"format": "RGBA4444",
+	"size": {"w":330,"h":26},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:a315fea00e4c1b3a5388a1661484badf$"
+}
+}

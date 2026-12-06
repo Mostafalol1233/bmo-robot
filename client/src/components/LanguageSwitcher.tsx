@@ -1,55 +1,43 @@
-import { useTranslation, languageNames, SupportedLanguage } from '@/contexts/TranslationContext';
-import { Globe } from 'lucide-react';
-import { useState } from 'react';
+import { TbWorld } from 'react-icons/tb';
+import { useTranslation, SupportedLanguage } from '@/contexts/TranslationContext';
+
+// Only English + Arabic are offered - everything else falls back to English.
+const AVAILABLE: { id: SupportedLanguage; label: string }[] = [
+  { id: 'en', label: 'EN' },
+  { id: 'ar', label: 'AR' },
+];
 
 export default function LanguageSwitcher() {
   const { language, setLanguage } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
+  const active = AVAILABLE.some((item) => item.id === language) ? language : 'en';
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-white font-medium transition-all duration-200 shadow-lg hover:shadow-xl"
-        data-testid="language-switcher"
-      >
-        <Globe size={18} />
-        <span>{languageNames[language]}</span>
-        <span className="ml-1">{isOpen ? '▲' : '▼'}</span>
-      </button>
-
-      {isOpen && (
-        <div className="absolute top-full mt-2 right-0 bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden z-50 min-w-[120px]">
-          {Object.entries(languageNames).map(([lang, name]) => (
-            <button
-              key={lang}
-              onClick={() => {
-                setLanguage(lang as SupportedLanguage);
-                setIsOpen(false);
-              }}
-              className={`w-full px-4 py-3 text-left hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 transition-colors font-medium ${
-                language === lang 
-                  ? 'bg-gradient-to-r from-teal-100 to-cyan-100 text-teal-800' 
-                  : 'text-gray-700 hover:text-teal-700'
-              }`}
-              data-testid={`language-${lang}`}
-            >
-              <span className="flex items-center space-x-2">
-                <span>{name}</span>
-                {language === lang && <span className="text-teal-600">✓</span>}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Backdrop to close dropdown */}
-      {isOpen && (
-        <div 
-          className="fixed inset-0 z-40" 
-          onClick={() => setIsOpen(false)}
-        />
-      )}
+    <div
+      className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/40 p-1"
+      data-testid="language-switcher"
+      role="group"
+      aria-label="Language"
+      dir="ltr"
+    >
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/70" aria-hidden="true">
+        <TbWorld size={15} />
+      </span>
+      {AVAILABLE.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => setLanguage(item.id)}
+          aria-pressed={active === item.id}
+          className={`min-h-[36px] min-w-[44px] rounded-full px-3 text-[11px] font-black tracking-wider transition-colors ${
+            active === item.id
+              ? 'bg-[#2dd4bf] text-[#03211e] shadow-[0_0_14px_rgba(45,212,191,0.45)]'
+              : 'text-white/70 hover:bg-white/10 hover:text-white'
+          }`}
+          data-testid={`language-${item.id}`}
+        >
+          {item.label}
+        </button>
+      ))}
     </div>
   );
 }

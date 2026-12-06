@@ -1,0 +1,140 @@
+{"frames": [
+
+{
+	"filename": "Pow0005.png",
+	"frame": {"x":664,"y":396,"w":139,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":96,"y":82,"w":139,"h":83},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0006.png",
+	"frame": {"x":511,"y":396,"w":153,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":89,"y":82,"w":153,"h":83},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0007.png",
+	"frame": {"x":348,"y":394,"w":163,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":84,"y":82,"w":163,"h":83},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0008.png",
+	"frame": {"x":177,"y":394,"w":171,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":80,"y":82,"w":171,"h":83},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0009.png",
+	"frame": {"x":887,"y":107,"w":175,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":78,"y":82,"w":175,"h":83},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0010.png",
+	"frame": {"x":0,"y":386,"w":177,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":77,"y":82,"w":177,"h":83},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0011.png",
+	"frame": {"x":887,"y":0,"w":199,"h":107},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":65,"y":71,"w":199,"h":107},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0012.png",
+	"frame": {"x":869,"y":354,"w":219,"h":129},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":55,"y":60,"w":219,"h":129},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0013.png",
+	"frame": {"x":869,"y":205,"w":235,"h":149},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":48,"y":50,"w":235,"h":149},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0014.png",
+	"frame": {"x":0,"y":219,"w":249,"h":167},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":41,"y":40,"w":249,"h":167},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0015.png",
+	"frame": {"x":299,"y":217,"w":259,"h":177},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":35,"w":259,"h":177},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0016.png",
+	"frame": {"x":598,"y":205,"w":271,"h":191},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":30,"y":29,"w":271,"h":191},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0017.png",
+	"frame": {"x":598,"y":0,"w":289,"h":205},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":22,"w":289,"h":205},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0018.png",
+	"frame": {"x":0,"y":0,"w":299,"h":219},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":15,"w":299,"h":219},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0019.png",
+	"frame": {"x":299,"y":0,"w":299,"h":217},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":16,"w":299,"h":217},
+	"sourceSize": {"w":331,"h":249}
+},
+{
+	"filename": "Pow0020.png",
+	"frame": {"x":177,"y":386,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":331,"h":249}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-magicman-2-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1104,"h":483},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:bbef11e4feaa9737e2968c109a352999$"
+}
+}

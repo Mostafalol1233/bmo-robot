@@ -1,0 +1,172 @@
+{"frames": [
+
+{
+	"filename": "firePow0001.png",
+	"frame": {"x":0,"y":723,"w":224,"h":181},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":70,"w":224,"h":181},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0002.png",
+	"frame": {"x":672,"y":0,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0003.png",
+	"frame": {"x":448,"y":0,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0004.png",
+	"frame": {"x":224,"y":482,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0005.png",
+	"frame": {"x":224,"y":241,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0006.png",
+	"frame": {"x":448,"y":478,"w":224,"h":239},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":12,"w":224,"h":239},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0007.png",
+	"frame": {"x":672,"y":478,"w":224,"h":237},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":14,"w":224,"h":237},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0008.png",
+	"frame": {"x":672,"y":241,"w":224,"h":237},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":14,"w":224,"h":237},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0009.png",
+	"frame": {"x":896,"y":713,"w":224,"h":235},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":16,"w":224,"h":235},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0010.png",
+	"frame": {"x":448,"y":717,"w":224,"h":233},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":18,"w":224,"h":233},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0011.png",
+	"frame": {"x":896,"y":478,"w":224,"h":235},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":16,"w":224,"h":235},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0012.png",
+	"frame": {"x":672,"y":715,"w":224,"h":235},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":16,"w":224,"h":235},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0013.png",
+	"frame": {"x":448,"y":241,"w":224,"h":237},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":14,"w":224,"h":237},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0014.png",
+	"frame": {"x":896,"y":239,"w":224,"h":239},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":12,"w":224,"h":239},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0015.png",
+	"frame": {"x":896,"y":0,"w":224,"h":239},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":12,"w":224,"h":239},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0016.png",
+	"frame": {"x":224,"y":0,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0017.png",
+	"frame": {"x":0,"y":482,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0018.png",
+	"frame": {"x":0,"y":241,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0019.png",
+	"frame": {"x":0,"y":0,"w":224,"h":241},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":10,"w":224,"h":241},
+	"sourceSize": {"w":230,"h":253}
+},
+{
+	"filename": "firePow0020.png",
+	"frame": {"x":0,"y":723,"w":224,"h":181},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":70,"w":224,"h":181},
+	"sourceSize": {"w":230,"h":253}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-fireprincess-1-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1120,"h":950},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:e47af0d8a6d1f1e30ad413c787429eb1$"
+}
+}

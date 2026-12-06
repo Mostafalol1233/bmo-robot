@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "End_Screen_Wide_Background.png",
+	"frame": {"x":0,"y":0,"w":356,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":356,"h":200},
+	"sourceSize": {"w":356,"h":200}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "end-screen-wide.png",
+	"format": "RGBA4444",
+	"size": {"w":356,"h":201},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:d2b8f21b49ef13a6ef90236195cbd2a2$"
+}
+}

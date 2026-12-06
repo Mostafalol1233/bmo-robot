@@ -1,0 +1,76 @@
+{"frames": [
+
+{
+	"filename": "pow20001.png",
+	"frame": {"x":716,"y":97,"w":86,"h":45},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":55,"y":1,"w":86,"h":45},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20002.png",
+	"frame": {"x":716,"y":0,"w":116,"h":97},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":3,"w":116,"h":97},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20003.png",
+	"frame": {"x":582,"y":0,"w":134,"h":131},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":23,"y":3,"w":134,"h":131},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20004.png",
+	"frame": {"x":442,"y":0,"w":140,"h":143},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":19,"y":2,"w":140,"h":143},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20005.png",
+	"frame": {"x":296,"y":0,"w":146,"h":149},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":12,"w":146,"h":149},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20006.png",
+	"frame": {"x":148,"y":0,"w":148,"h":151},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":21,"w":148,"h":151},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20007.png",
+	"frame": {"x":0,"y":0,"w":148,"h":153},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":25,"w":148,"h":153},
+	"sourceSize": {"w":160,"h":185}
+},
+{
+	"filename": "pow20008.png",
+	"frame": {"x":148,"y":151,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":160,"h":185}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-magicman-3-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":832,"h":153},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:8d8c799e75b7388d8909037bb1c9b8ed$"
+}
+}

@@ -4,6 +4,7 @@ import BMO_FileSystemComponent from './BMO_FileSystemComponent';
 import ChatInterface from './ChatInterface';
 import VideoPlayerModalComponent from './VideoPlayerModalComponent';
 import LanguageSwitcher from './LanguageSwitcher';
+import { useTranslation } from '@/contexts/TranslationContext';
 
 type AppSection = 'landing' | 'filesystem' | 'chat' | 'videos';
 
@@ -17,6 +18,8 @@ interface VideoItem {
 }
 
 export default function BMO_IntegratedPortfolio() {
+  const { language } = useTranslation();
+  // The 3D BMO is the first screen. The old CSS face intro was removed.
   const [currentSection, setCurrentSection] = useState<AppSection>('landing');
   const [isScreenZooming, setIsScreenZooming] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -116,7 +119,7 @@ export default function BMO_IntegratedPortfolio() {
     switch (currentSection) {
       case 'landing':
         return (
-          <BMO_LandingPageComponent 
+          <BMO_LandingPageComponent
             onStart={handleStartBMO}
             isScreenZooming={isScreenZooming}
           />
@@ -132,7 +135,7 @@ export default function BMO_IntegratedPortfolio() {
                 style={{ transformOrigin: 'center center' }}
                 data-testid="bmo-filesystem-zoomed"
               >
-                <BMO_FileSystemComponent onBack={handleBackToLanding} />
+                <BMO_FileSystemComponent onBack={handleBackToLanding} onSmartChat={handleOpenChat} />
               </div>
             ) : (
               // Normal BMO body view
@@ -146,7 +149,7 @@ export default function BMO_IntegratedPortfolio() {
                   
                   {/* BMO Screen with File System */}
                   <div className="bg-gradient-to-br from-cyan-200 to-cyan-300 border-4 border-cyan-700 rounded-lg h-48 mb-6 relative overflow-hidden">
-                    <BMO_FileSystemComponent onBack={handleBackToLanding} />
+                    <BMO_FileSystemComponent onBack={handleBackToLanding} onSmartChat={handleOpenChat} />
                   </div>
                   
                   {/* Control Buttons - Same as landing but different actions */}
@@ -229,7 +232,21 @@ export default function BMO_IntegratedPortfolio() {
   return (
     <div className="relative">
       {renderCurrentSection()}
-      
+
+      {/* Back to the 3D BMO */}
+      {currentSection !== 'landing' && (
+        <button
+          type="button"
+          onClick={() => setCurrentSection('landing')}
+          aria-label="Back to 3D BMO"
+          title="Back to 3D BMO"
+          data-testid="button-face"
+          className="fixed bottom-3 right-3 z-[70] flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-[3px] border-[#065f57] bg-[#2dd4bf] shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300"
+        >
+          <img src="/games/bmo.jpg" alt="BMO" className="h-full w-full object-cover" />
+        </button>
+      )}
+
       {/* Chat Modal */}
       <ChatInterface 
         isOpen={chatOpen}

@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "How_To_Play_Button.png",
+	"frame": {"x":0,"y":0,"w":69,"h":69},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":69,"h":69},
+	"sourceSize": {"w":71,"h":71}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "htp-button-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":69,"h":70},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:361a77dde524c1f2b25e5528b58aa40c$"
+}
+}

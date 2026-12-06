@@ -1,0 +1,60 @@
+{"frames": [
+
+{
+	"filename": "Main_Menu_Button_Hover.png",
+	"frame": {"x":353,"y":0,"w":71,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":66},
+	"sourceSize": {"w":71,"h":70}
+},
+{
+	"filename": "Main_Menu_Button_Normal.png",
+	"frame": {"x":282,"y":0,"w":71,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":66},
+	"sourceSize": {"w":71,"h":70}
+},
+{
+	"filename": "Play_Again_Button_Hover.png",
+	"frame": {"x":211,"y":0,"w":71,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":66},
+	"sourceSize": {"w":71,"h":70}
+},
+{
+	"filename": "Play_Again_Button_Normal.png",
+	"frame": {"x":140,"y":0,"w":71,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":66},
+	"sourceSize": {"w":71,"h":70}
+},
+{
+	"filename": "Play_Game_Button_Hover.png",
+	"frame": {"x":70,"y":0,"w":70,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":88},
+	"sourceSize": {"w":70,"h":90}
+},
+{
+	"filename": "Play_Game_Button_Normal.png",
+	"frame": {"x":0,"y":0,"w":70,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":88},
+	"sourceSize": {"w":70,"h":90}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "menu-buttons.png",
+	"format": "RGBA4444",
+	"size": {"w":424,"h":88},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:1737152597720fab9cf2b50cf35b1389$"
+}
+}

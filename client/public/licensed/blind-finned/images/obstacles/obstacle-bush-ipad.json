@@ -1,0 +1,92 @@
+{"frames": [
+
+{
+	"filename": "CloudsGroup0013.png",
+	"frame": {"x":0,"y":246,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":160,"h":160}
+},
+{
+	"filename": "Obstacle_Grey_Spikes_Deflected0021.png",
+	"frame": {"x":180,"y":106,"w":142,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":36,"y":32,"w":142,"h":76},
+	"sourceSize": {"w":210,"h":120}
+},
+{
+	"filename": "Obstacle_Grey_Spikes_Deflected0023.png",
+	"frame": {"x":0,"y":80,"w":180,"h":96},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":9,"w":180,"h":96},
+	"sourceSize": {"w":210,"h":120}
+},
+{
+	"filename": "Obstacle_Grey_Spikes_Deflected0025.png",
+	"frame": {"x":0,"y":0,"w":200,"h":80},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":28,"w":200,"h":80},
+	"sourceSize": {"w":210,"h":120}
+},
+{
+	"filename": "Obstacle_Ice_Spikes_Deflected0021.png",
+	"frame": {"x":142,"y":182,"w":118,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":43,"y":46,"w":118,"h":62},
+	"sourceSize": {"w":188,"h":120}
+},
+{
+	"filename": "Obstacle_Ice_Spikes_Deflected0023.png",
+	"frame": {"x":260,"y":190,"w":114,"h":56},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":57,"y":36,"w":114,"h":56},
+	"sourceSize": {"w":188,"h":120}
+},
+{
+	"filename": "Obstacle_Ice_Spikes_Deflected0025.png",
+	"frame": {"x":0,"y":176,"w":142,"h":70},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":40,"y":23,"w":142,"h":70},
+	"sourceSize": {"w":188,"h":120}
+},
+{
+	"filename": "Obstacle_Purple_Spikes_Deflected0020.png",
+	"frame": {"x":322,"y":106,"w":107,"h":84},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":48,"y":24,"w":107,"h":84},
+	"sourceSize": {"w":195,"h":120}
+},
+{
+	"filename": "Obstacle_Purple_Spikes_Deflected0023.png",
+	"frame": {"x":357,"y":0,"w":143,"h":106},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":42,"y":2,"w":143,"h":106},
+	"sourceSize": {"w":195,"h":120}
+},
+{
+	"filename": "Obstacle_Purple_Spikes_Deflected0025.png",
+	"frame": {"x":200,"y":0,"w":157,"h":106},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":32,"y":7,"w":157,"h":106},
+	"sourceSize": {"w":195,"h":120}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-bush-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":500,"h":247},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:1e781e9c13e3abb88f25b245520d9c01$"
+}
+}

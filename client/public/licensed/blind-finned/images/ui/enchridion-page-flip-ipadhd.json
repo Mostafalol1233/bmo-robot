@@ -1,0 +1,132 @@
+{"frames": [
+
+{
+	"filename": "Enchiridion_Page_Flip_Default.png",
+	"frame": {"x":0,"y":1668,"w":1002,"h":90},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":97,"y":743,"w":1002,"h":90},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Default_Back_Only.png",
+	"frame": {"x":0,"y":1758,"w":164,"h":90},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":98,"y":743,"w":164,"h":90},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Default_Next_Only.png",
+	"frame": {"x":164,"y":1758,"w":164,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":935,"y":745,"w":164,"h":88},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0002.png",
+	"frame": {"x":0,"y":1546,"w":1002,"h":122},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":97,"y":711,"w":1002,"h":122},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0003.png",
+	"frame": {"x":0,"y":1368,"w":1002,"h":178},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":96,"y":655,"w":1002,"h":178},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0004.png",
+	"frame": {"x":0,"y":1084,"w":1002,"h":284},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":98,"y":549,"w":1002,"h":284},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0005.png",
+	"frame": {"x":0,"y":614,"w":1002,"h":470},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":97,"y":363,"w":1002,"h":470},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0006.png",
+	"frame": {"x":0,"y":0,"w":1002,"h":614},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":96,"y":219,"w":1002,"h":614},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0007.png",
+	"frame": {"x":1496,"y":1324,"w":182,"h":614},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":916,"y":219,"w":182,"h":614},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0008.png",
+	"frame": {"x":1678,"y":1282,"w":162,"h":636},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":907,"y":197,"w":162,"h":636},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0009.png",
+	"frame": {"x":1502,"y":642,"w":274,"h":640},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":729,"y":189,"w":274,"h":640},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0010.png",
+	"frame": {"x":1402,"y":0,"w":342,"h":642},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":551,"y":173,"w":342,"h":642},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0011.png",
+	"frame": {"x":1002,"y":0,"w":400,"h":674},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":369,"y":140,"w":400,"h":674},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0012.png",
+	"frame": {"x":1002,"y":674,"w":500,"h":650},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":195,"y":163,"w":500,"h":650},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Page_Flip_Next0013.png",
+	"frame": {"x":1002,"y":1324,"w":494,"h":622},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":117,"y":203,"w":494,"h":622},
+	"sourceSize": {"w":1280,"h":950}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "enchridion-page-flip-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1840,"h":1946},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:bd52d9f6d4456cf3e37e409643d104e4$"
+}
+}

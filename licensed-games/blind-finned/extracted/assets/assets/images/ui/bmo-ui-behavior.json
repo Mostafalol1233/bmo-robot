@@ -1,0 +1,82 @@
+{           
+    "easy" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "easypressed" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "insane" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "insanepressed" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "normal" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "normalpressed" : {
+        "frames":[ 6 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "pausebuttonanimate" : {
+        "frames":[ 7,8,9,10,11,12,13,14,15,16,17,18,19 ],
+        "speed": 20,
+        "loop" : true                      
+    },
+    "bgmsfx" : {
+        "frames":[ 20 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "quit" : {
+        "frames":[ 21 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "quitpressed" : {
+        "frames":[ 22 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "resume" : {
+        "frames":[ 23 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "resumepressed" : {
+        "frames":[ 24 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "selectdifficulty" : {
+        "frames":[ 25 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "soundcontrol" : {
+        "frames":[ 26 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "soundcontrolpressed" : {
+        "frames":[ 27 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "soundbar" : {
+        "frames":[ 28 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

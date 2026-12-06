@@ -1,0 +1,22 @@
+{         
+    "hide" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "fireprincess" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "magicman" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "iceking" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TranslationProvider } from "@/contexts/TranslationContext";
 import BMO_IntegratedPortfolio from "@/components/BMO_IntegratedPortfolio";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,7 +23,9 @@ function App() {
       <TranslationProvider>
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <ErrorBoundary>
+            <Router />
+          </ErrorBoundary>
         </TooltipProvider>
       </TranslationProvider>
     </QueryClientProvider>

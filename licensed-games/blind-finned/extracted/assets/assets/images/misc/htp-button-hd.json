@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "How_To_Play_Button.png",
+	"frame": {"x":0,"y":0,"w":46,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":1,"w":46,"h":46},
+	"sourceSize": {"w":48,"h":48}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "htp-button-hd.png",
+	"format": "RGBA4444",
+	"size": {"w":46,"h":47},
+	"scale": "0.5",
+	"smartupdate": "$TexturePacker:SmartUpdate:51bb9bed0bf48f744d43dd850f28f877$"
+}
+}

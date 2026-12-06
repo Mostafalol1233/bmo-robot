@@ -1,0 +1,172 @@
+{"frames": [
+
+{
+	"filename": "MagicMan_Attack-A0001.png",
+	"frame": {"x":0,"y":1658,"w":150,"h":131},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":18,"w":150,"h":131},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0002.png",
+	"frame": {"x":0,"y":284,"w":162,"h":133},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":16,"w":162,"h":133},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0003.png",
+	"frame": {"x":0,"y":1102,"w":142,"h":135},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":13,"w":142,"h":135},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0004.png",
+	"frame": {"x":116,"y":1259,"w":92,"h":135},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":35,"y":11,"w":92,"h":135},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0005.png",
+	"frame": {"x":0,"y":1380,"w":90,"h":137},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":11,"w":90,"h":137},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0006.png",
+	"frame": {"x":142,"y":1120,"w":90,"h":139},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":8,"w":90,"h":139},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0007.png",
+	"frame": {"x":142,"y":979,"w":90,"h":141},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":5,"w":90,"h":141},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0008.png",
+	"frame": {"x":146,"y":838,"w":90,"h":141},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":3,"w":90,"h":141},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0009.png",
+	"frame": {"x":148,"y":697,"w":90,"h":141},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":2,"w":90,"h":141},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0010.png",
+	"frame": {"x":148,"y":556,"w":90,"h":141},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":37,"y":0,"w":90,"h":141},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0011.png",
+	"frame": {"x":0,"y":1237,"w":116,"h":143},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":22,"y":1,"w":116,"h":143},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0012.png",
+	"frame": {"x":0,"y":141,"w":152,"h":143},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":2,"w":152,"h":143},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0013.png",
+	"frame": {"x":0,"y":0,"w":162,"h":141},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":162,"h":141},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0014.png",
+	"frame": {"x":0,"y":417,"w":150,"h":139},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":7,"w":150,"h":139},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0015.png",
+	"frame": {"x":0,"y":556,"w":148,"h":139},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":8,"w":148,"h":139},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0016.png",
+	"frame": {"x":0,"y":965,"w":142,"h":137},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":10,"w":142,"h":137},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0017.png",
+	"frame": {"x":0,"y":830,"w":146,"h":135},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":12,"w":146,"h":135},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0018.png",
+	"frame": {"x":0,"y":695,"w":148,"h":135},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":13,"w":148,"h":135},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0019.png",
+	"frame": {"x":90,"y":1394,"w":148,"h":133},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":16,"w":148,"h":133},
+	"sourceSize": {"w":162,"h":149}
+},
+{
+	"filename": "MagicMan_Attack-A0020.png",
+	"frame": {"x":0,"y":1527,"w":150,"h":131},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":18,"w":150,"h":131},
+	"sourceSize": {"w":162,"h":149}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-magicman-1-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":238,"h":1789},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:181db4ccfda01d42ad01a94c80c3e520$"
+}
+}

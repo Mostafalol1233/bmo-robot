@@ -1,0 +1,116 @@
+{"frames": [
+
+{
+	"filename": "CloudsGroup0001.png",
+	"frame": {"x":429,"y":0,"w":27,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":11,"w":27,"h":31},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0002.png",
+	"frame": {"x":402,"y":0,"w":27,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":11,"w":27,"h":31},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0003.png",
+	"frame": {"x":371,"y":0,"w":31,"h":33},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":9,"w":31,"h":33},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0004.png",
+	"frame": {"x":219,"y":0,"w":37,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":6,"w":37,"h":41},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0005.png",
+	"frame": {"x":0,"y":0,"w":47,"h":51},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":2,"w":47,"h":51},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0006.png",
+	"frame": {"x":47,"y":0,"w":45,"h":45},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":5,"w":45,"h":45},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0007.png",
+	"frame": {"x":135,"y":0,"w":43,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":8,"w":43,"h":41},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0008.png",
+	"frame": {"x":178,"y":0,"w":41,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":8,"w":41,"h":41},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0009.png",
+	"frame": {"x":256,"y":0,"w":41,"h":39},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":9,"w":41,"h":39},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0010.png",
+	"frame": {"x":336,"y":0,"w":35,"h":37},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":7,"w":35,"h":37},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0011.png",
+	"frame": {"x":297,"y":0,"w":39,"h":37},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":5,"w":39,"h":37},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0012.png",
+	"frame": {"x":92,"y":0,"w":43,"h":43},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":3,"w":43,"h":43},
+	"sourceSize": {"w":53,"h":53}
+},
+{
+	"filename": "CloudsGroup0013.png",
+	"frame": {"x":47,"y":45,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":53,"h":53}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "death-poof.png",
+	"format": "RGBA4444",
+	"size": {"w":456,"h":51},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:429d9b5c6683c22bd889a8ad7fea88e2$"
+}
+}

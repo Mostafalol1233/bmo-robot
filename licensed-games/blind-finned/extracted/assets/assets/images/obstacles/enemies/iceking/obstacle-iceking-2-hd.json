@@ -1,0 +1,92 @@
+{"frames": [
+
+{
+	"filename": "IcePow20001.png",
+	"frame": {"x":0,"y":239,"w":109,"h":77},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":14,"y":9,"w":109,"h":77},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20002.png",
+	"frame": {"x":0,"y":81,"w":111,"h":75},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":7,"w":111,"h":75},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20003.png",
+	"frame": {"x":0,"y":713,"w":95,"h":81},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":4,"w":95,"h":81},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20004.png",
+	"frame": {"x":0,"y":543,"w":99,"h":87},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":1,"w":99,"h":87},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20005.png",
+	"frame": {"x":0,"y":387,"w":105,"h":89},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":2,"w":105,"h":89},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20006.png",
+	"frame": {"x":0,"y":156,"w":109,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":11,"w":109,"h":83},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20007.png",
+	"frame": {"x":0,"y":0,"w":113,"h":81},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":17,"w":113,"h":81},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20008.png",
+	"frame": {"x":0,"y":630,"w":97,"h":83},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":16,"w":97,"h":83},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20009.png",
+	"frame": {"x":0,"y":476,"w":103,"h":67},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":14,"y":14,"w":103,"h":67},
+	"sourceSize": {"w":125,"h":101}
+},
+{
+	"filename": "IcePow20010.png",
+	"frame": {"x":0,"y":316,"w":107,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":13,"w":107,"h":71},
+	"sourceSize": {"w":125,"h":101}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-iceking-2-hd.png",
+	"format": "RGBA4444",
+	"size": {"w":113,"h":794},
+	"scale": "0.5",
+	"smartupdate": "$TexturePacker:SmartUpdate:77fdc990988d090baca38735f054fcff$"
+}
+}

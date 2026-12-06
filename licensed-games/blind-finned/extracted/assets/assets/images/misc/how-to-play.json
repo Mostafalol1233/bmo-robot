@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "How_To_Play_Screen.png",
+	"frame": {"x":0,"y":0,"w":311,"h":134},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":311,"h":134},
+	"sourceSize": {"w":315,"h":140}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "how-to-play.png",
+	"format": "RGBA4444",
+	"size": {"w":311,"h":135},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:a77305a56d5080efcc4914d6ed9cb0cf$"
+}
+}

@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "Main_Menu_Wide_Background.png",
+	"frame": {"x":0,"y":0,"w":356,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":356,"h":200},
+	"sourceSize": {"w":356,"h":200}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "main-menu-wide.png",
+	"format": "RGBA4444",
+	"size": {"w":356,"h":201},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:c70cd982455813e5a40b2d04e36ab8d6$"
+}
+}

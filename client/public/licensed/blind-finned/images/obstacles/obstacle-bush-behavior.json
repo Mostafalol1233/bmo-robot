@@ -1,0 +1,32 @@
+{           
+    "daybush" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },         
+    "daybushdie" : {
+        "frames":[ 3,4,1 ],
+        "speed": 10,
+        "loop" : false                      
+    }, 
+    "icebush" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "icebushdie" : {
+        "frames":[ 6, 7, 1 ],
+        "speed": 10,
+        "loop" : false                      
+    },  
+    "nightbush" : {
+        "frames":[ 8 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "nightbushdie" : {
+        "frames":[ 9,10,1 ],
+        "speed": 10,
+        "loop" : false                      
+    }
+}

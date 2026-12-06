@@ -1,0 +1,92 @@
+{           
+    "bushido" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "chainingmoves" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "coldhearted" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "epichero" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "experiencethemagic" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "facingthemagic" : {
+        "frames":[ 6 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "heartsaflame" : {
+        "frames":[ 7 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "heroicmastery" : {
+        "frames":[ 8 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "hyperacidity" : {
+        "frames":[ 9 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "icesayso" : {
+        "frames":[ 10 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "iceseeyou" : {
+        "frames":[ 11 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "kissthefire" : {
+        "frames":[ 12 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "lotsalava" : {
+        "frames":[ 13 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "masteringmoves" : {
+        "frames":[ 14 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "purpleheart" : {
+        "frames":[ 15 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "seekingtheice" : {
+        "frames":[ 16 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "speakingofspikes" : {
+        "frames":[ 17 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "throughthenight" : {
+        "frames":[ 18 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

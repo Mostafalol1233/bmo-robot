@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "BMO_Large.png",
+	"frame": {"x":0,"y":0,"w":1182,"h":1438},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":50,"y":0,"w":1182,"h":1438},
+	"sourceSize": {"w":1280,"h":1450}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "bmo-large-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1182,"h":1439},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:f43b82e84473dcc0a247b8e8c099d81f$"
+}
+}

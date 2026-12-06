@@ -1,0 +1,60 @@
+{"frames": [
+
+{
+	"filename": "Main_Menu_Button_Hover.png",
+	"frame": {"x":1375,"y":0,"w":277,"h":256},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":5,"w":277,"h":256},
+	"sourceSize": {"w":285,"h":280}
+},
+{
+	"filename": "Main_Menu_Button_Normal.png",
+	"frame": {"x":1098,"y":0,"w":277,"h":256},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":5,"w":277,"h":256},
+	"sourceSize": {"w":285,"h":280}
+},
+{
+	"filename": "Play_Again_Button_Hover.png",
+	"frame": {"x":821,"y":0,"w":277,"h":258},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":4,"w":277,"h":258},
+	"sourceSize": {"w":285,"h":280}
+},
+{
+	"filename": "Play_Again_Button_Normal.png",
+	"frame": {"x":544,"y":0,"w":277,"h":258},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":4,"w":277,"h":258},
+	"sourceSize": {"w":285,"h":280}
+},
+{
+	"filename": "Play_Game_Button_Hover.png",
+	"frame": {"x":272,"y":0,"w":272,"h":346},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":4,"w":272,"h":346},
+	"sourceSize": {"w":280,"h":360}
+},
+{
+	"filename": "Play_Game_Button_Normal.png",
+	"frame": {"x":0,"y":0,"w":272,"h":346},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":4,"w":272,"h":346},
+	"sourceSize": {"w":280,"h":360}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "menu-buttons-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1652,"h":346},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:b068091ea14e2c86a3665598c8be6b9f$"
+}
+}

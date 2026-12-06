@@ -1,0 +1,22 @@
+{           
+    "daytime" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "night" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "winter" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "hide" : {
+        "frames":[ ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

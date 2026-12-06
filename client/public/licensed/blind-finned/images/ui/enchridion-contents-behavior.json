@@ -1,0 +1,67 @@
+{           
+    "close" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    },      
+    "glow" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },      
+    "help1" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "help2" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "help3" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "playhover" : {
+        "frames":[ 6 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "playnormal" : {
+        "frames":[ 7 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "legalpage" : {
+        "frames":[ 8 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "loadingscores" : {
+        "frames":[ 9 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "rankingbg" : {
+        "frames":[ 10 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "titlebg" : {
+        "frames":[ 11 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "loginbg" : {
+        "frames":[ 12 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "welcomepage" : {
+        "frames":[ 13 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

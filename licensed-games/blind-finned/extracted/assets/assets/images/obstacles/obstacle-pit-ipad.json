@@ -1,0 +1,84 @@
+{"frames": [
+
+{
+	"filename": "Obstacle_Day_Pit_Lava_Normal.png",
+	"frame": {"x":140,"y":328,"w":140,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":44,"w":140,"h":145},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Day_Pit_Plain_Normal.png",
+	"frame": {"x":278,"y":0,"w":140,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":44,"w":140,"h":145},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Day_Pit_Spikes_Normal.png",
+	"frame": {"x":140,"y":183,"w":140,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":44,"w":140,"h":145},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Ice_Pit_Acid_Normal.png",
+	"frame": {"x":140,"y":0,"w":138,"h":183},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":6,"w":138,"h":183},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Ice_Pit_Plain_Normal.png",
+	"frame": {"x":280,"y":290,"w":138,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":44,"w":138,"h":145},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Ice_Pit_Spikes_Normal.png",
+	"frame": {"x":280,"y":145,"w":138,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":44,"w":138,"h":145},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Night_Pit_Acid_Normal.png",
+	"frame": {"x":0,"y":0,"w":140,"h":183},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":6,"w":140,"h":183},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Night_Pit_Plain_Normal.png",
+	"frame": {"x":0,"y":328,"w":140,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":44,"w":140,"h":145},
+	"sourceSize": {"w":150,"h":195}
+},
+{
+	"filename": "Obstacle_Night_Pit_Spikes_Normal.png",
+	"frame": {"x":0,"y":183,"w":140,"h":145},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":44,"w":140,"h":145},
+	"sourceSize": {"w":150,"h":195}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-pit-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":418,"h":473},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:acd9756e0103ae49223ddf470d4c8f43$"
+}
+}

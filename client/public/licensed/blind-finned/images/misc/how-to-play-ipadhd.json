@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "How_To_Play_Screen.png",
+	"frame": {"x":0,"y":0,"w":1240,"h":530},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":1,"w":1240,"h":530},
+	"sourceSize": {"w":1260,"h":560}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "how-to-play-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1240,"h":531},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:0b8494d04e19f0d7d4a02ca507b7967e$"
+}
+}

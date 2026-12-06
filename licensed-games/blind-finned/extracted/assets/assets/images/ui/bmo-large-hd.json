@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "BMO_Large.png",
+	"frame": {"x":0,"y":0,"w":592,"h":719},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":24,"y":0,"w":592,"h":719},
+	"sourceSize": {"w":640,"h":725}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "bmo-large-hd.png",
+	"format": "RGBA4444",
+	"size": {"w":592,"h":720},
+	"scale": "0.5",
+	"smartupdate": "$TexturePacker:SmartUpdate:2d442c9b208cbd80f9c902b448379633$"
+}
+}

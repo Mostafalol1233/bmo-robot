@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "Main_Menu_Normal_Background.png",
+	"frame": {"x":0,"y":0,"w":1280,"h":960},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1280,"h":960},
+	"sourceSize": {"w":1280,"h":960}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "main-menu-normal-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1280,"h":961},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:6df023fbecbb396b5b7412e1a653ceb0$"
+}
+}

@@ -3,47 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>BMO Robot - Interactive Portfolio | Adventure Time Inspired</title>
-    <meta name="description" content="Experience the ultimate interactive BMO Robot portfolio! Adventure Time inspired retro gaming interface with creative projects, coding tutorials, and immersive digital adventures. Play games, explore files, and discover amazing tech projects!" />
-    <meta name="keywords" content="BMO Robot, Adventure Time, Interactive Portfolio, Retro Gaming, Creative Developer, Programming Projects, Web Development, React Portfolio, Gaming Interface, Digital Portfolio" />
+    <title>BMO Robot - Interactive Portfolio | Adventure Time Fan Project</title>
+    <meta name="description" content="BMO Robot is an interactive Adventure Time-inspired portfolio with a 3D BMO, retro desktop, games, character wiki, videos, AI chat, camera vision, and developer projects." />
+    <meta name="keywords" content="BMO Robot, Adventure Time, interactive portfolio, 3D BMO, retro games, developer portfolio, React, TypeScript, AI chat, camera vision, web portfolio" />
     <meta name="author" content="BMO Robot Portfolio" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#4ecdc4" />
-    
-    <!-- Open Graph Meta Tags for Social Media -->
-    <meta property="og:title" content="BMO Robot - Interactive Portfolio | Adventure Time Inspired" />
-    <meta property="og:description" content="Experience the ultimate interactive BMO Robot portfolio! Adventure Time inspired retro gaming interface with creative projects and games." />
+    <meta name="application-name" content="BMO Robot" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://bmo-robot.vercel.app/" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- GEO / local discovery -->
+    <meta name="geo.region" content="EG" />
+    <meta name="geo.placename" content="Egypt" />
+    <meta name="ICBM" content="26.8206, 30.8025" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="BMO Robot - Interactive Portfolio | Adventure Time Fan Project" />
+    <meta property="og:description" content="Play games, explore a retro BMO desktop, chat with BMO, and discover Adventure Time-inspired projects in an interactive 3D portfolio." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://bmo-robot.vercel.app" />
+    <meta property="og:url" content="https://bmo-robot.vercel.app/" />
     <meta property="og:image" content="https://bmo-robot.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BMO Robot interactive portfolio preview" />
     <meta property="og:site_name" content="BMO Robot Portfolio" />
-    
-    <!-- Twitter Card Meta Tags -->
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="BMO Robot - Interactive Portfolio" />
-    <meta name="twitter:description" content="Adventure Time inspired interactive portfolio with games, projects, and retro gaming interface!" />
+    <meta name="twitter:description" content="An Adventure Time-inspired 3D BMO portfolio with games, wiki, AI chat, and camera vision." />
     <meta name="twitter:image" content="https://bmo-robot.vercel.app/og-image.png" />
-    
-    <!-- Additional SEO Meta Tags -->
+    <meta name="twitter:image:width" content="1200" />
+    <meta name="twitter:image:height" content="630" />
+    <meta name="twitter:image:alt" content="BMO Robot interactive portfolio preview" />
+
+    <!-- PWA / mobile -->
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="BMO Robot" />
-    
-    <!-- Structured Data for Search Engines -->
+
+    <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "BMO Robot Portfolio",
-      "description": "Interactive Adventure Time BMO-inspired portfolio showcasing creative development projects",
-      "url": "https://bmo-robot.vercel.app",
-      "author": {
-        "@type": "Person",
-        "name": "BMO Robot Developer"
-      },
-      "sameAs": [
-        "https://github.com/bmo-robot",
-        "https://linkedin.com/in/bmo-robot"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "BMO Robot Portfolio",
+          "url": "https://bmo-robot.vercel.app/",
+          "description": "Interactive Adventure Time-inspired BMO portfolio with games, character wiki, AI chat, and camera vision.",
+          "inLanguage": ["en", "ar"]
+        },
+        {
+          "@type": "Person",
+          "name": "Bemora",
+          "url": "https://bmo-robot.vercel.app/",
+          "sameAs": [
+            "https://github.com/Mostafalol1233/bmo-robot",
+            "https://x.com/Bemora_BEMO",
+            "https://www.youtube.com/@Bemora-site"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BMO Robot",
+          "applicationCategory": "EntertainmentApplication",
+          "operatingSystem": "Web",
+          "url": "https://bmo-robot.vercel.app/",
+          "description": "A browser-based interactive BMO experience with games, chat, and Adventure Time fan content."
+        }
       ]
     }
     </script>
@@ -60,7 +97,6 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
-    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+
   </body>
 </html>

@@ -1,0 +1,236 @@
+{"frames": [
+
+{
+	"filename": "Easy_Difficulty_Normal.png",
+	"frame": {"x":0,"y":490,"w":446,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":446,"h":88},
+	"sourceSize": {"w":450,"h":90}
+},
+{
+	"filename": "Easy_Difficulty_Pressed.png",
+	"frame": {"x":0,"y":402,"w":446,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":446,"h":88},
+	"sourceSize": {"w":450,"h":90}
+},
+{
+	"filename": "Insane_Difficulty_Normal.png",
+	"frame": {"x":0,"y":314,"w":446,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":446,"h":88},
+	"sourceSize": {"w":450,"h":90}
+},
+{
+	"filename": "Insane_Difficulty_Pressed.png",
+	"frame": {"x":0,"y":226,"w":446,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":446,"h":88},
+	"sourceSize": {"w":450,"h":90}
+},
+{
+	"filename": "Normal_Difficulty_Normal.png",
+	"frame": {"x":0,"y":138,"w":446,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":446,"h":88},
+	"sourceSize": {"w":450,"h":90}
+},
+{
+	"filename": "Normal_Difficulty_Pressed.png",
+	"frame": {"x":0,"y":50,"w":446,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":446,"h":88},
+	"sourceSize": {"w":450,"h":90}
+},
+{
+	"filename": "Pause_Button0001.png",
+	"frame": {"x":0,"y":790,"w":310,"h":212},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":31,"w":310,"h":212},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0002.png",
+	"frame": {"x":676,"y":36,"w":302,"h":212},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":30,"w":302,"h":212},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0003.png",
+	"frame": {"x":680,"y":462,"w":288,"h":218},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":23,"w":288,"h":218},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0004.png",
+	"frame": {"x":316,"y":578,"w":272,"h":224},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":20,"y":16,"w":272,"h":224},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0005.png",
+	"frame": {"x":883,"y":680,"w":250,"h":240},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":31,"y":7,"w":250,"h":240},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0006.png",
+	"frame": {"x":446,"y":312,"w":234,"h":252},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":39,"y":3,"w":234,"h":252},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0007.png",
+	"frame": {"x":446,"y":50,"w":230,"h":262},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":41,"y":1,"w":230,"h":262},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0008.png",
+	"frame": {"x":680,"y":248,"w":300,"h":214},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":50,"w":300,"h":214},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0009.png",
+	"frame": {"x":968,"y":462,"w":240,"h":218},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":39,"y":47,"w":240,"h":218},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0010.png",
+	"frame": {"x":980,"y":224,"w":206,"h":222},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":56,"y":33,"w":206,"h":222},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0011.png",
+	"frame": {"x":1050,"y":0,"w":194,"h":224},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":62,"y":27,"w":194,"h":224},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0012.png",
+	"frame": {"x":310,"y":802,"w":274,"h":218},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":21,"y":31,"w":274,"h":218},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Button0013.png",
+	"frame": {"x":0,"y":578,"w":316,"h":212},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":34,"w":316,"h":212},
+	"sourceSize": {"w":320,"h":270}
+},
+{
+	"filename": "Pause_Menu_Background.png",
+	"frame": {"x":1133,"y":680,"w":104,"h":186},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":269,"y":94,"w":104,"h":186},
+	"sourceSize": {"w":620,"h":300}
+},
+{
+	"filename": "Quit_Game_Normal.png",
+	"frame": {"x":879,"y":920,"w":295,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":295,"h":88},
+	"sourceSize": {"w":295,"h":90}
+},
+{
+	"filename": "Quit_Game_Pressed.png",
+	"frame": {"x":584,"y":856,"w":295,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":295,"h":88},
+	"sourceSize": {"w":295,"h":90}
+},
+{
+	"filename": "Resume_Game_Normal.png",
+	"frame": {"x":588,"y":768,"w":295,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":295,"h":88},
+	"sourceSize": {"w":295,"h":90}
+},
+{
+	"filename": "Resume_Game_Pressed.png",
+	"frame": {"x":588,"y":680,"w":295,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":295,"h":88},
+	"sourceSize": {"w":295,"h":90}
+},
+{
+	"filename": "Select_Difficulty_Text.png",
+	"frame": {"x":576,"y":0,"w":474,"h":36},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":5,"w":474,"h":36},
+	"sourceSize": {"w":480,"h":50}
+},
+{
+	"filename": "Sound_Control_Handle_Normal.png",
+	"frame": {"x":1133,"y":866,"w":35,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":35,"h":46},
+	"sourceSize": {"w":35,"h":50}
+},
+{
+	"filename": "Sound_Control_Handle_Pressed.png",
+	"frame": {"x":584,"y":944,"w":35,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":35,"h":46},
+	"sourceSize": {"w":35,"h":50}
+},
+{
+	"filename": "Sound_Control_Slider.png",
+	"frame": {"x":0,"y":0,"w":576,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":576,"h":50},
+	"sourceSize": {"w":580,"h":50}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "bmo-ui-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1245,"h":1021},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:9da0cae6893210cbcfe2de84735ae0d6$"
+}
+}

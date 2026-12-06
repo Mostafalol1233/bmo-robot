@@ -44,7 +44,7 @@ export default function VideoModal({ isOpen, onClose, videoUrl, videoTitle }: Vi
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm rounded-lg transition-colors"
           >
-            <span>🔴</span>
+            <span className="font-bold text-red-500">LIVE</span>
             <span>Visit Bemora Channel</span>
           </a>
         </div>

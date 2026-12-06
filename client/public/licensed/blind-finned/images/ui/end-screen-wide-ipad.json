@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "End_Screen_Wide_Background.png",
+	"frame": {"x":0,"y":0,"w":1067,"h":600},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1067,"h":600},
+	"sourceSize": {"w":1067,"h":600}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "end-screen-wide-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":1067,"h":601},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:8d1194cecca0e0132d9b5aefa304ac84$"
+}
+}

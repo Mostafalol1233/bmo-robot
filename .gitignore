@@ -27,3 +27,7 @@ yarn-debug.log*
 
 # OS
 Thumbs.db
+.vercel
+
+vercel-deploy.log
+.tmp-*

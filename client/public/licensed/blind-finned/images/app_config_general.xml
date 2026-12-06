@@ -1,0 +1,61 @@
+
+<!-- 
+        minSupportedVersion is the App Version, we simpify this by removing "a{build.number}"
+        maintainance="YES" enables the maintainance gate / page to show up; default value is "NO", please use capital YES/NO
+		useGlobalFreq makes the ads appear after a global frequency
+		globalFrequency describes the amount of insertion points passed before another ad is served
+ -->
+<config minSupportedVersion="1.0.1" maintainance="NO" useGlobalFreq="YES" globalFrequency="3">  
+	<addata>
+		<!-- 
+			networkID, subNetworkID, domain - adtech server values
+		-->
+		<networkID>755</networkID>
+		<subNetworkID>1</subNetworkID>
+		<domain>a.adtech.de</domain>
+	</addata>	
+	<interstitialAds enabled="YES">
+		<insertionPoints>
+			<!--
+				each insertion point is defined by an item
+				the frequency attribute dictates how many passes an insertion requires to serve an ad again if global frequency is not used
+				i.e. <item frequency="0">gameReplay</item> will make the game serve ads every after replay without skips
+					 <item frequency="2">gameStart</item> will make the game serve ads every after 2 passes when the game passes the title screen
+			-->
+			<item frequency="0">preroll</item>
+			<item frequency="3">gameStart</item>
+			<item frequency="3">gameReplay</item>
+			<item frequency="3">gameQuit</item>
+			<item frequency="3">gameDeath</item>
+			<!-- game specific insertion points follows -->
+		</insertionPoints>
+		<!--
+			below are alias definitions per device type according to size
+			the game will use the addata above to access the ad server
+			if a custom configuration must be used, then the alias should be overridden
+				<alias deviceType="phone" overridden="YES" networkID="777" subNetworkID="3" domain="some.other.domain">rr-ios-phone-live-interstitial-top-5</alias>
+		-->
+		<ios>
+			<alias deviceType="phone">rr-ios-phone-live-interstitial-top-5</alias>
+			<alias deviceType="mtablet">rr-ios-mtablet-live-interstitial-top-5</alias>
+			<alias deviceType="tablet">rr-ios-tablet-live-interstitial-top-5</alias>
+		</ios>
+		<android>
+			<alias deviceType="phone">rr-android-phone-live-interstitial-top-5</alias>
+			<alias deviceType="mtablet">rr-android-mtablet-live-interstitial-top-5</alias>
+			<alias deviceType="tablet">rr-android-tablet-live-interstitial-top-5</alias>
+		</android>
+	</interstitialAds>
+	<bannerAds enabled="YES">
+		<ios>
+			<alias deviceType="phone">rr-ios-phone-live-interstitial-top-5</alias>
+			<alias deviceType="mtablet">rr-ios-mtablet-live-interstitial-top-5</alias>
+			<alias deviceType="tablet">rr-ios-tablet-live-interstitial-top-5</alias>
+		</ios>
+		<android>
+			<alias deviceType="phone">rr-android-phone-live-interstitial-top-5</alias>
+			<alias deviceType="mtablet">rr-android-mtablet-live-interstitial-top-5</alias>
+			<alias deviceType="tablet">rr-android-tablet-live-interstitial-top-5</alias>
+		</android>
+	</bannerAds>
+</config>

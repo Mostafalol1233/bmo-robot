@@ -1,0 +1,32 @@
+{           
+    "mainmenuhover" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "mainmenunormal" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "playagainhover" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "playagainnormal" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "playgamehover" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "playgamenormal" : {
+        "frames":[ 6 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

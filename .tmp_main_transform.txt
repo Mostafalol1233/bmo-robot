@@ -1,0 +1,13 @@
+import __vite__cjsImport0_react_jsxDevRuntime from "/@fs/C:/Users/asd/Documents/Default Project/bmo-robot/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=38dfacea"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import __vite__cjsImport1_reactDom_client from "/@fs/C:/Users/asd/Documents/Default Project/bmo-robot/node_modules/.vite/deps/react-dom_client.js?v=299e59d7"; const createRoot = __vite__cjsImport1_reactDom_client["createRoot"];
+import App from "/src/App.tsx";
+import "/src/index.css";
+import { setupReplitCleanup } from "/src/lib/cleanupReplit.ts";
+setupReplitCleanup();
+createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
+  fileName: "C:/Users/asd/Documents/Default Project/bmo-robot/client/src/main.tsx",
+  lineNumber: 9,
+  columnNumber: 53
+}, this));
+
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBUW9EO0FBUnBELFNBQVNBLGtCQUFrQjtBQUMzQixPQUFPQyxTQUFTO0FBQ2hCLE9BQU87QUFDUCxTQUFTQywwQkFBMEI7QUFHbkNBLG1CQUFtQjtBQUVuQkYsV0FBV0csU0FBU0MsZUFBZSxNQUFNLENBQUUsRUFBRUMsT0FBTyx1QkFBQyxTQUFEO0FBQUE7QUFBQTtBQUFBO0FBQUEsT0FBSSxDQUFHIiwibmFtZXMiOlsiY3JlYXRlUm9vdCIsIkFwcCIsInNldHVwUmVwbGl0Q2xlYW51cCIsImRvY3VtZW50IiwiZ2V0RWxlbWVudEJ5SWQiLCJyZW5kZXIiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsibWFpbi50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgY3JlYXRlUm9vdCB9IGZyb20gXCJyZWFjdC1kb20vY2xpZW50XCI7XHJcbmltcG9ydCBBcHAgZnJvbSBcIi4vQXBwXCI7XHJcbmltcG9ydCBcIi4vaW5kZXguY3NzXCI7XHJcbmltcG9ydCB7IHNldHVwUmVwbGl0Q2xlYW51cCB9IGZyb20gXCIuL2xpYi9jbGVhbnVwUmVwbGl0XCI7XHJcblxyXG4vLyBTdGFydCBjbGVhbnVwIHByb2Nlc3MgdG8gcmVtb3ZlIFJlcGxpdCBkZXZlbG9wbWVudCBtZXRhZGF0YVxyXG5zZXR1cFJlcGxpdENsZWFudXAoKTtcclxuXHJcbmNyZWF0ZVJvb3QoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJyb290XCIpISkucmVuZGVyKDxBcHAgLz4pO1xyXG4iXSwiZmlsZSI6IkM6L1VzZXJzL2FzZC9Eb2N1bWVudHMvRGVmYXVsdCBQcm9qZWN0L2Jtby1yb2JvdC9jbGllbnQvc3JjL21haW4udHN4In0=

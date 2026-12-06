@@ -1,0 +1,44 @@
+{"frames": [
+
+{
+	"filename": "CloudsGroup0013.png",
+	"frame": {"x":197,"y":273,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":213,"h":213}
+},
+{
+	"filename": "Fireprincess_Static.png",
+	"frame": {"x":0,"y":447,"w":162,"h":406},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":162,"h":406},
+	"sourceSize": {"w":162,"h":408}
+},
+{
+	"filename": "MagicMan_Normal.png",
+	"frame": {"x":0,"y":273,"w":197,"h":174},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":197,"h":174},
+	"sourceSize": {"w":197,"h":176}
+},
+{
+	"filename": "iceking_static.png",
+	"frame": {"x":0,"y":0,"w":214,"h":273},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":0,"w":214,"h":273},
+	"sourceSize": {"w":218,"h":279}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-enemies-static-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":214,"h":853},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:f2ebe4128a0666abd55d8ace48a73625$"
+}
+}

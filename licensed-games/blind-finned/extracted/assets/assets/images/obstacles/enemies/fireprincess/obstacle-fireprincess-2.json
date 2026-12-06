@@ -1,0 +1,92 @@
+{"frames": [
+
+{
+	"filename": "firePow20001.png",
+	"frame": {"x":0,"y":66,"w":32,"h":20},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":6,"w":32,"h":20},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20002.png",
+	"frame": {"x":0,"y":44,"w":32,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":4,"w":32,"h":22},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20003.png",
+	"frame": {"x":68,"y":0,"w":10,"h":14},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":11,"w":10,"h":14},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20004.png",
+	"frame": {"x":32,"y":70,"w":30,"h":14},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":11,"w":30,"h":14},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20005.png",
+	"frame": {"x":32,"y":36,"w":32,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":8,"w":32,"h":18},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20006.png",
+	"frame": {"x":0,"y":22,"w":32,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":4,"w":32,"h":22},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20007.png",
+	"frame": {"x":34,"y":20,"w":34,"h":16},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":9,"w":34,"h":16},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20008.png",
+	"frame": {"x":34,"y":0,"w":34,"h":20},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":6,"w":34,"h":20},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20009.png",
+	"frame": {"x":0,"y":0,"w":34,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":4,"w":34,"h":22},
+	"sourceSize": {"w":38,"h":28}
+},
+{
+	"filename": "firePow20010.png",
+	"frame": {"x":32,"y":54,"w":28,"h":16},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":9,"w":28,"h":16},
+	"sourceSize": {"w":38,"h":28}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-fireprincess-2.png",
+	"format": "RGBA4444",
+	"size": {"w":86,"h":86},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:c66b7e10c30d4b1b09fcf8c837497c7a$"
+}
+}

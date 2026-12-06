@@ -1,0 +1,7 @@
+{           
+    "animate" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

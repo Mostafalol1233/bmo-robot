@@ -1,0 +1,252 @@
+{"frames": [
+
+{
+	"filename": "IcePow0001.png",
+	"frame": {"x":661,"y":38,"w":39,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":3,"w":39,"h":18},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0002.png",
+	"frame": {"x":445,"y":46,"w":39,"h":14},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":10,"w":39,"h":14},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0003.png",
+	"frame": {"x":406,"y":46,"w":39,"h":14},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":14,"w":39,"h":14},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0004.png",
+	"frame": {"x":622,"y":38,"w":39,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":11,"w":39,"h":22},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0005.png",
+	"frame": {"x":782,"y":0,"w":39,"h":32},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":6,"w":39,"h":32},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0006.png",
+	"frame": {"x":710,"y":0,"w":41,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":9,"w":41,"h":34},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0007.png",
+	"frame": {"x":250,"y":0,"w":41,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":0,"w":41,"h":50},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0008.png",
+	"frame": {"x":129,"y":0,"w":41,"h":52},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":3,"w":41,"h":52},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0009.png",
+	"frame": {"x":84,"y":0,"w":45,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":6,"w":45,"h":54},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0010.png",
+	"frame": {"x":39,"y":0,"w":45,"h":56},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":10,"w":45,"h":56},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0011.png",
+	"frame": {"x":330,"y":0,"w":39,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":6,"w":39,"h":48},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0012.png",
+	"frame": {"x":291,"y":0,"w":39,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":9,"w":39,"h":48},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0013.png",
+	"frame": {"x":529,"y":0,"w":41,"h":44},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":14,"w":41,"h":44},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0014.png",
+	"frame": {"x":209,"y":0,"w":41,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":4,"w":41,"h":50},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0015.png",
+	"frame": {"x":570,"y":0,"w":31,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":10,"w":31,"h":40},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0016.png",
+	"frame": {"x":640,"y":0,"w":39,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":16,"w":39,"h":38},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0017.png",
+	"frame": {"x":601,"y":0,"w":39,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":20,"w":39,"h":38},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0018.png",
+	"frame": {"x":0,"y":0,"w":39,"h":60},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":1,"w":39,"h":60},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0019.png",
+	"frame": {"x":170,"y":0,"w":39,"h":52},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":6,"w":39,"h":52},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0020.png",
+	"frame": {"x":406,"y":0,"w":43,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":5,"w":43,"h":46},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0021.png",
+	"frame": {"x":449,"y":0,"w":41,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":9,"w":41,"h":46},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0022.png",
+	"frame": {"x":490,"y":0,"w":39,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":14,"w":39,"h":46},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0023.png",
+	"frame": {"x":369,"y":0,"w":37,"h":48},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":18,"w":37,"h":48},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0024.png",
+	"frame": {"x":679,"y":0,"w":31,"h":36},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":22,"w":31,"h":36},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0025.png",
+	"frame": {"x":751,"y":0,"w":31,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":27,"w":31,"h":34},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0026.png",
+	"frame": {"x":700,"y":36,"w":27,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":31,"w":27,"h":18},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0027.png",
+	"frame": {"x":570,"y":40,"w":27,"h":20},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":34,"w":27,"h":20},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0028.png",
+	"frame": {"x":597,"y":40,"w":25,"h":20},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":38,"w":25,"h":20},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0029.png",
+	"frame": {"x":484,"y":46,"w":23,"h":14},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":42,"w":23,"h":14},
+	"sourceSize": {"w":49,"h":66}
+},
+{
+	"filename": "IcePow0030.png",
+	"frame": {"x":39,"y":56,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":49,"h":66}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "obstacle-iceking-1.png",
+	"format": "RGBA4444",
+	"size": {"w":821,"h":60},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:9688c55f9ef144660af73971cc7099b3$"
+}
+}

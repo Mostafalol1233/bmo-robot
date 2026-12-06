@@ -1,0 +1,123 @@
+{
+    "android": {
+		"FlurryAnalytics": {
+            "Origin": [
+                {
+                    "OriginName": "sdkbox", 
+                    "OriginParams": {
+                        "Key3": "Val3", 
+                        "Key2": "Val2", 
+                        "Key1": "Val1"
+                    }, 
+                    "OriginVersion": "v0.1"
+                }, 
+                {
+                    "OriginName": "sdkbox", 
+                    "OriginVersion": "v0.1"
+                }
+            ], 
+            "APIKey": "4DJCY2QTVZF9BXNCQSR4", 
+            "DefLocationLat": 9.335955, 
+            "Level": 2, 
+            "AppVersion": "V0.1", 
+            "Pulse": true, 
+            "LocationReport": true, 
+            "DefLocationLon": 44.316962, 
+            "LogEvent": true, 
+            "SessionTimeout": 10, 
+            "CrashReport": true, 
+            "Debug": false
+        },
+		"iap": {
+			"items": {
+				"com.globalfun.masters.cr1":{
+					"id":"com.globalfun.masters.cr1"
+				},
+				"com.globalfun.masters.cr2":{
+					"id":"com.globalfun.masters.cr2"
+				},
+				"com.globalfun.masters.cr3":{
+					"id":"com.globalfun.masters.cr3"
+				},
+				"com.globalfun.masters.cr4":{
+					"id":"com.globalfun.masters.cr4"
+				},
+				"com.globalfun.masters.cr5":{
+					"id":"com.globalfun.masters.cr5"
+				},
+				"com.globalfun.masters.cr6":{
+					"id":"com.globalfun.masters.cr6"
+				},
+				"com.globalfun.masters.cr1b":{
+					"id":"com.globalfun.masters.cr1b"
+				},
+				"com.globalfun.masters.cr2b":{
+					"id":"com.globalfun.masters.cr2b"
+				},
+				"com.globalfun.masters.cr3b":{
+					"id":"com.globalfun.masters.cr3b"
+				},
+				"com.globalfun.masters.cr4b":{
+					"id":"com.globalfun.masters.cr4b"
+				},
+				"com.globalfun.masters.cr5b":{
+					"id":"com.globalfun.masters.cr5b"
+				},
+				"com.globalfun.masters.cr6b":{
+					"id":"com.globalfun.masters.cr6b"
+				}
+			},
+			"key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgFnHRaQ89POF2BvaWmw+ygSxGO/vIUqQ1nau9eQP+KNrj+Q1VZ+E0NL0M0ckSUwS7PHCeS1U3nQwbApqLhHCiJrEOPJq3D+wKigmFMVLk+gqe3jToeUHH1nsE44LjIjHIZgsr5udbcra0QiI0OHOxYjOsxPzlGY/fhpKxMwz7fJQAYTtEAxpJfydZBmHvxOkrxitcvvHzBEgOua1JamsN/2BJ1I3nDtch3/XNO9xYZOL2NXtEtXP8JU7/Q/J51UhsQFZ9RtIQfnhyjP2buhQSSsq60wIWlgK3g6le2l/G3dadpkSHoj/Vtvf4A6tav3z260Adb0j0+8EGY5KnQqXoQIDAQAB"
+		}
+    }, 
+    "ios": {
+		"iap":{
+			"items":{
+				"com.globalfun.masters.cr1":{
+					"id":"com.globalfun.masters.cr1"
+				},
+				"com.globalfun.masters.cr2":{
+					"id":"com.globalfun.masters.cr2"
+				},
+				"com.globalfun.masters.cr3":{
+					"id":"com.globalfun.masters.cr3"
+				},
+				"com.globalfun.masters.cr4":{
+					"id":"com.globalfun.masters.cr4"
+				},
+				"com.globalfun.masters.cr5":{
+					"id":"com.globalfun.masters.cr5"
+				},
+				"com.globalfun.masters.cr6":{
+					"id":"com.globalfun.masters.cr6"
+				},
+				"com.globalfun.masters.cr1b":{
+					"id":"com.globalfun.masters.cr1b"
+				},
+				"com.globalfun.masters.cr2b":{
+					"id":"com.globalfun.masters.cr2b"
+				},
+				"com.globalfun.masters.cr3b":{
+					"id":"com.globalfun.masters.cr3b"
+				},
+				"com.globalfun.masters.cr4b":{
+					"id":"com.globalfun.masters.cr4b"
+				},
+				"com.globalfun.masters.cr5b":{
+					"id":"com.globalfun.masters.cr5b"
+				},
+				"com.globalfun.masters.cr6b":{
+					"id":"com.globalfun.masters.cr6b"
+				}
+			}
+		},
+        "FlurryAnalytics": {
+            "APIKey": "W98H432N9Q32V9JHCNQ7", 
+            "Level": 2, 
+            "AppVersion": "V0.1", 
+            "SessionTimeout": 10, 
+            "CrashReport": true, 
+            "Debug": false
+        }		
+    }
+}

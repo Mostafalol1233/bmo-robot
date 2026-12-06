@@ -1,0 +1,92 @@
+{"frames": [
+
+{
+	"filename": "Enchiridion_Opening0001.png",
+	"frame": {"x":562,"y":924,"w":208,"h":240},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1044,"y":692,"w":208,"h":240},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0002.png",
+	"frame": {"x":562,"y":676,"w":212,"h":248},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1039,"y":685,"w":212,"h":248},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0003.png",
+	"frame": {"x":1032,"y":1730,"w":228,"h":266},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1021,"y":668,"w":228,"h":266},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0004.png",
+	"frame": {"x":774,"y":1730,"w":258,"h":316},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":987,"y":620,"w":258,"h":316},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0005.png",
+	"frame": {"x":774,"y":1338,"w":300,"h":392},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":939,"y":546,"w":300,"h":392},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0006.png",
+	"frame": {"x":420,"y":1438,"w":354,"h":478},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":877,"y":461,"w":354,"h":478},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0007.png",
+	"frame": {"x":0,"y":1438,"w":420,"h":564},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":799,"y":372,"w":420,"h":564},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0008.png",
+	"frame": {"x":774,"y":676,"w":480,"h":662},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":724,"y":268,"w":480,"h":662},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0009.png",
+	"frame": {"x":0,"y":676,"w":562,"h":762},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":620,"y":153,"w":562,"h":762},
+	"sourceSize": {"w":1280,"h":950}
+},
+{
+	"filename": "Enchiridion_Opening0010.png",
+	"frame": {"x":0,"y":0,"w":1116,"h":676},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":40,"y":217,"w":1116,"h":676},
+	"sourceSize": {"w":1280,"h":950}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "enchridion-anim-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":1260,"h":2046},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:a69f880edfd55e325a10e7f6aca60c14$"
+}
+}

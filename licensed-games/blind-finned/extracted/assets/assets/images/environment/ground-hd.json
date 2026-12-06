@@ -1,0 +1,36 @@
+{"frames": [
+
+{
+	"filename": "Ground_Daytime.png",
+	"frame": {"x":186,"y":0,"w":93,"h":105},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":93,"h":105},
+	"sourceSize": {"w":95,"h":105}
+},
+{
+	"filename": "Ground_Night.png",
+	"frame": {"x":93,"y":0,"w":93,"h":105},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":93,"h":105},
+	"sourceSize": {"w":95,"h":105}
+},
+{
+	"filename": "Ground_Winter.png",
+	"frame": {"x":0,"y":0,"w":93,"h":105},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":93,"h":105},
+	"sourceSize": {"w":95,"h":105}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "ground-hd.png",
+	"format": "RGBA4444",
+	"size": {"w":279,"h":106},
+	"scale": "0.5",
+	"smartupdate": "$TexturePacker:SmartUpdate:b4db7503735ee3df19842bb5a5d2cba1$"
+}
+}

@@ -1,0 +1,52 @@
+{           
+    "badges" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    },      
+    "badgesselected" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },      
+    "help" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "helpselected" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "legal" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "legalselected" : {
+        "frames":[ 6 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "login" : {
+        "frames":[ 7 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "loginselected" : {
+        "frames":[ 8 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "ranking" : {
+        "frames":[ 9 ],
+        "speed": 0,
+        "loop" : false                      
+    },
+    "rankingselected" : {
+        "frames":[ 10 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

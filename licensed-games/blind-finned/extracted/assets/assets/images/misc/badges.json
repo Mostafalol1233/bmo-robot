@@ -1,0 +1,156 @@
+{"frames": [
+
+{
+	"filename": "Badge_Bushido.png",
+	"frame": {"x":1700,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Chaining_Moves.png",
+	"frame": {"x":1600,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Cold_Hearted.png",
+	"frame": {"x":1500,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Epic_Hero.png",
+	"frame": {"x":1400,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Experience_The_Magic.png",
+	"frame": {"x":1300,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Facing_The_Magic.png",
+	"frame": {"x":1200,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Hearts_Aflame.png",
+	"frame": {"x":1100,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Heroic_Mastery.png",
+	"frame": {"x":1000,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Hyper_Acidity.png",
+	"frame": {"x":900,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Ice_Say_So.png",
+	"frame": {"x":800,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Ice_See_You.png",
+	"frame": {"x":700,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Kiss_The_Fire.png",
+	"frame": {"x":600,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Lotsa_Lava.png",
+	"frame": {"x":500,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Mastering_Moves.png",
+	"frame": {"x":400,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Purple_Heart.png",
+	"frame": {"x":300,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Seeking_The_Ice.png",
+	"frame": {"x":200,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Speaking_Of_Spikes.png",
+	"frame": {"x":100,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+},
+{
+	"filename": "Badge_Through_The_Night.png",
+	"frame": {"x":0,"y":0,"w":100,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":26},
+	"sourceSize": {"w":100,"h":26}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "badges.png",
+	"format": "RGBA4444",
+	"size": {"w":1800,"h":27},
+	"scale": "0.25",
+	"smartupdate": "$TexturePacker:SmartUpdate:176f71488071ed41a2cd5c14a5282860$"
+}
+}

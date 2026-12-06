@@ -1,0 +1,116 @@
+{"frames": [
+
+{
+	"filename": "Close_Enchiridion_Button.png",
+	"frame": {"x":1707,"y":378,"w":154,"h":86},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":154,"h":86},
+	"sourceSize": {"w":160,"h":100}
+},
+{
+	"filename": "Enchiridion_Glow.png",
+	"frame": {"x":1644,"y":799,"w":372,"h":372},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":1,"w":372,"h":372},
+	"sourceSize": {"w":374,"h":374}
+},
+{
+	"filename": "Help_Page_1.png",
+	"frame": {"x":948,"y":0,"w":952,"h":378},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":123,"y":374,"w":952,"h":378},
+	"sourceSize": {"w":1100,"h":800}
+},
+{
+	"filename": "Help_Page_2 (mobile).png",
+	"frame": {"x":0,"y":812,"w":896,"h":360},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":155,"y":389,"w":896,"h":360},
+	"sourceSize": {"w":1100,"h":800}
+},
+{
+	"filename": "Help_Page_3 (mobile).png",
+	"frame": {"x":0,"y":1172,"w":884,"h":364},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":137,"y":388,"w":884,"h":364},
+	"sourceSize": {"w":1100,"h":800}
+},
+{
+	"filename": "Help_Play_Button_Hover.png",
+	"frame": {"x":1280,"y":1277,"w":253,"h":82},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":253,"h":82},
+	"sourceSize": {"w":253,"h":82}
+},
+{
+	"filename": "Help_Play_Button_Normal.png",
+	"frame": {"x":884,"y":1429,"w":253,"h":82},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":253,"h":82},
+	"sourceSize": {"w":253,"h":82}
+},
+{
+	"filename": "Legal_Page.png",
+	"frame": {"x":906,"y":799,"w":738,"h":478},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":223,"y":307,"w":738,"h":478},
+	"sourceSize": {"w":1100,"h":800}
+},
+{
+	"filename": "Loading_Scores.png",
+	"frame": {"x":1644,"y":1171,"w":321,"h":23},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":6,"w":321,"h":23},
+	"sourceSize": {"w":327,"h":35}
+},
+{
+	"filename": "Ranking_Background.png",
+	"frame": {"x":0,"y":0,"w":948,"h":398},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":948,"h":398},
+	"sourceSize": {"w":970,"h":420}
+},
+{
+	"filename": "Title_Background.png",
+	"frame": {"x":884,"y":1277,"w":396,"h":152},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":396,"h":152},
+	"sourceSize": {"w":400,"h":160}
+},
+{
+	"filename": "VisualAssets.png",
+	"frame": {"x":948,"y":378,"w":759,"h":421},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":759,"h":421},
+	"sourceSize": {"w":759,"h":423}
+},
+{
+	"filename": "Welcome_Page.png",
+	"frame": {"x":0,"y":398,"w":906,"h":414},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":166,"y":345,"w":906,"h":414},
+	"sourceSize": {"w":1100,"h":800}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "enchridion-contents-ipadhd.png",
+	"format": "RGBA4444",
+	"size": {"w":2016,"h":1536},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:fcbc771d024894e000ab9ecba9d27207$"
+}
+}

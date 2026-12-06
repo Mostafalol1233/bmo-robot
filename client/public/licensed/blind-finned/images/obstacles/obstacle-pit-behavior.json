@@ -1,0 +1,47 @@
+{           
+    "daylava" : {
+        "frames":[ 1 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "dayplain" : {
+        "frames":[ 2 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "dayspikes" : {
+        "frames":[ 3 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "iceacid" : {
+        "frames":[ 4 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "iceplain" : {
+        "frames":[ 5 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "icespikes" : {
+        "frames":[ 6 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "nightacid" : {
+        "frames":[ 7 ],
+        "speed": 0,
+        "loop" : false                      
+    }, 
+    "nightplain" : {
+        "frames":[ 8 ],
+        "speed": 0,
+        "loop" : false                      
+    },  
+    "nightspikes" : {
+        "frames":[ 9 ],
+        "speed": 0,
+        "loop" : false                      
+    }
+}

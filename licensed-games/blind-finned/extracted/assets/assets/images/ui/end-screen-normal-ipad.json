@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "End_Screen_Normal_Background.png",
+	"frame": {"x":0,"y":0,"w":960,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":960,"h":720},
+	"sourceSize": {"w":960,"h":720}
+}],
+"meta": {
+	"app": "http://www.texturepacker.com",
+	"version": "1.0",
+	"image": "end-screen-normal-ipad.png",
+	"format": "RGBA4444",
+	"size": {"w":960,"h":721},
+	"scale": "0.75",
+	"smartupdate": "$TexturePacker:SmartUpdate:57ff9e7b8d3420c6d6d33204a89bd220$"
+}
+}

@@ -92,23 +92,23 @@ function App() {
                 {!activeSection && (
                   <div className="grid-icons">
                     <div className="icon-card" onClick={() => setActiveSection("videos")}>
-                      <div className="icon">🎬</div>
+                      <div className="icon"></div>
                       <div className="label">Videos</div>
                     </div>
                     <div className="icon-card" onClick={() => setActiveSection("ai")}>
-                      <div className="icon">💬</div>
+                      <div className="icon"></div>
                       <div className="label">AI Talk</div>
                     </div>
                     <div className="icon-card">
-                      <div className="icon">👥</div>
+                      <div className="icon"></div>
                       <div className="label">Communities</div>
                     </div>
                     <div className="icon-card">
-                      <div className="icon">📒</div>
+                      <div className="icon"></div>
                       <div className="label">Contact Me</div>
                     </div>
                     <div className="icon-card">
-                      <div className="icon">🛠</div>
+                      <div className="icon"></div>
                       <div className="label">My Tools</div>
                     </div>
                   </div>

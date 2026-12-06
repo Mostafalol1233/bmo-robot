@@ -94,6 +94,7 @@ The application includes infrastructure for user authentication:
 - **Radix UI**: Accessible, unstyled UI components
 - **Class Variance Authority**: Component variant management
 - **Lucide React**: Icon library
+- **three.js**: WebGL renderer for the 3D BMO startup screen (`GLTFLoader` + meshopt decoder, loaded from `client/public/models/bmo.glb`)
 
 ### Database and ORM
 - **Drizzle ORM**: Type-safe SQL toolkit
