@@ -343,7 +343,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     ]
   },
   "cherry-cream-soda-character": {
-    "title": "Cherry Cream Soda (character)",
+    "title": "Cherry Cream Soda",
     "extract": "Cherry Cream Soda is an attorney and the wife of Root Beer Guy, before his death. She was worried about her husband's obsession with his mystery novel and his lack of attention towards her. Their relationship improved after Root Beer Guy became the Captain of the Banana Guards. Cherry Cream Soda later married Starchy after Root Beer Guy's death, but later left him due to his psychotic attempts at eliminating Root Beer Guy, who had been brought back from the dead and resurrected as Dirt Beer Guy. Cherry Cream Soda then decided to take a second shot at being with Dirt Beer Guy.",
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Cherry_Cream_Soda_(character)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fd/S5e43_Cherry_Cream_Soda.png/revision/latest?cb=20140407163722",
@@ -541,7 +541,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     ]
   },
   "jermaine-character": {
-    "title": "Jermaine (character)",
+    "title": "Jermaine",
     "extract": "|firstintroduced = \"Crystals Have Power\" |lastseen = \"Come Along With Me\" (main series)\"Together Again\" (Distant Lands) |actor = John DiMaggio (\"Crystals Have Power\") Tom Scharpling (\"Jermaine\" onward) |occup=Artist|alias=Jer Man}} Jermaine is Jake's younger half-brother, the adoptive older brother of Finn, and the son of Joshua and Margaret. He is introduced in \"Crystals Have Power\" in one of Jake's flashbacks where they were both children. Jake hurt Jermaine in the flashback, which seems to have left an impact on Jake causing him to avoid violence as a way of solving problems. After Jake hits his head and apparently begins a spiritual communication later in the episode, Jermaine tells him that he understands Jake did not mean to hurt him. Jermaine explains that they are able to talk in this manner because they are both dreaming at the same time (though Jake does not appear to be dreaming or otherwise affected by hitting his head). A photo of Jermaine, alongside Joshua and Jake, is seen in Finn's memory in \"Memory of a Memory\". In \"Jake the Dad\", a hologram of his younger self is seen in Mom's manual with Finn and Jake. Joshua briefly mentions Jermaine in a videotape in \"The Pit\"...",
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Jermaine_(character)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a5/S8E15_Jermaine.png/revision/latest?cb=20170510102538",
@@ -648,15 +648,6 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
       "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/7/77/Muscle_Princess_Revised.png/revision/latest?cb=20120912023554"
     ]
   },
-  "normal-man-episode": {
-    "title": "Normal Man (episode)",
-    "extract": "Normal Man (episode)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Normal_Man_(episode)",
-    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4f/Titlecard_S8E7_normalman.png/revision/latest?cb=20210502200357",
-    "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/4/4f/Titlecard_S8E7_normalman.png/revision/latest?cb=20210502200357"
-    ]
-  },
   "orgalorg": {
     "title": "Orgalorg",
     "extract": "Orgalorg",
@@ -709,15 +700,6 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b6/Ragdoll_Princess.PNG/revision/latest?cb=20120919032933",
     "gallery": [
       "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b6/Ragdoll_Princess.PNG/revision/latest?cb=20120919032933"
-    ]
-  },
-  "rattleballs-episode": {
-    "title": "Rattleballs (episode)",
-    "extract": "Rattleballs (episode)",
-    "sourceUrl": "https://adventuretime.fandom.com/wiki/Rattleballs_(episode)",
-    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fe/Titlecard_S5E46_rattleballs.png/revision/latest?cb=20210502100625",
-    "gallery": [
-      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/f/fe/Titlecard_S5E46_rattleballs.png/revision/latest?cb=20210502100625"
     ]
   },
   "ricardio": {
@@ -838,7 +820,7 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     ]
   },
   "viola-character": {
-    "title": "Viola (character)",
+    "title": "Viola",
     "extract": "|firstintroduced = \"Paper Pete\" (indirectly mentioned)\"Jake the Dad\" (actual) |lastseen = \"Come Along With Me\" (main series)\"The Bear and the Rose\") (Fionna & Cake) |actor = Paget Brewster }} Viola is a pup and fourth sibling of Jake and Lady Rainicorn's five children. She is an aspiring actress, as seen in \"Summer Showers\" and mentioned in a deleted scene from the beginning of \"Ocarina.\"",
     "sourceUrl": "https://adventuretime.fandom.com/wiki/Viola_(character)",
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/d/dc/ViolaDress.png/revision/latest?cb=20200603070939",
@@ -862,6 +844,60 @@ export const WIKI_CHARACTERS: Record<string, WikiCharacter> = {
     "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Wildberry.png/revision/latest?cb=20181104124621",
     "gallery": [
       "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/9e/Wildberry.png/revision/latest?cb=20181104124621"
+    ]
+  },
+  "tree-trunks": {
+    "title": "Tree Trunks",
+    "extract": "Tree Trunks is a yellow-green pygmy elephant who is a friend of Finn and Jake. She speaks with a gentle, Southern drawl and lives outside the Candy Kingdom, where she maintains an apple orchard.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Tree_Trunks_(character)",
+    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/af/Trunks.png/revision/latest?cb=20120407122613",
+    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/af/Trunks.png/revision/latest?cb=20120407122613"
+    ]
+  },
+  "susan-strong": {
+    "title": "Susan Strong",
+    "extract": "Susan Strong (birth name: Kara; designation: Seeker XJ-7-7) is a recurring character in Adventure Time who first appears in the episode of the same name. Susan Strong lives underground with the members of the Hyooman tribe, whom she leads in an attack against the Candy Kingdom. At first, she cannot speak much English and is afraid of many things, but Finn and Jake teach her about the ways of Ooo. Susan returns in the season three episode \"Beautopia.\" She asks for Finn's help to reclaim the Hyoomans' old home, the underground city of Beautopia. Susan, Finn, and Jake use fire to fight off the Lub Glubs, scary monsters that take the form of pool floats, allowing the Hyooman tribe to return to their city. At the end of the episode, Susan allows Finn to feel under her hat, letting Finn know if she is human or not; however, Finn's reaction does not reveal the truth to the viewer. However, three seasons later, In the episode \"Dark Purple,\" Susan rips off her hat to reveal that she is indeed a human, but appears to have some sort of cybernetic implant on the left side of her head which means she is a cyborg. It is revealed in the episode, \"Preboot\" that Susan's implant has something to do...",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Susan_Strong_(character)",
+    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/95/Susan.png/revision/latest?cb=20110730040735",
+    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/9/95/Susan.png/revision/latest?cb=20110730040735"
+    ]
+  },
+  "princess-cookie": {
+    "title": "Princess Cookie",
+    "extract": "Princess Cookie (often referred to as Cookie or Baby Snaps) is a Candy Person who appears in the episode \"Princess Cookie.\" In the titular episode, he holds Candy People hostage. His intentions were to steal Princess Bubblegum's crown due to an event in his past. In his youth, Princess Bubblegum visited an orphanage he lived in to cheer all of the depressed children up. When Baby Snaps told her he wanted to be a princess like her (so he could also make children happy, like she did for them), Bubblegum giggled a bit and patted his head. Cookie saw this gesture as an act of scorn. Cookie befriends Jake (who is disguised as a milk man) thinking that he also hates Princess Bubblegum. When Jake hears his story he suggests that he should start over and rule over a new place, where people can follow their dreams. To this Cookie agrees, and the two try to escape, but are pursued by the Banana Guards. Cookie eventually becomes disheartened and agrees that he'll never be a princess. To avoid being sent to jail by the Banana Guards, he attempts to fall off a cliff into the Candy Gorge; however, he survives, although broken in many pieces. At the end of the episode, he is re-assembled in the...",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Princess_Cookie_(character)",
+    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b3/Princess_Cookie.png/revision/latest?cb=20120829173143",
+    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/b/b3/Princess_Cookie.png/revision/latest?cb=20120829173143"
+    ]
+  },
+  "ghost-princess": {
+    "title": "Ghost Princess",
+    "extract": "Ghost Princess - formerly known as Warrior Princess, and later known as Anti-Ghost Princess and Auntie Ghost Princess in the comics - makes her first appearance in the episode \"Prisoners of Love\", which she is kidnapped by the Ice King and saved by Finn and Jake. She also makes an appearance in the episode \"What is Life?\" in Ice King's Imagination Zone, and in \"Loyalty to the King\", as one of the princesses who wanted to marry the Nice King. In the latter Jake yells at her to make her go away, which makes her think that Nice King hates her and causes her to cry. She is the main character in \"Ghost Princess\" where she discovers the cause of her death and ascends to the 50th Dead World with Clarence.",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Ghost_Princess_(character)",
+    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/ab/Ghost.png/revision/latest?cb=20140112011411",
+    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/ab/Ghost.png/revision/latest?cb=20140112011411"
+    ]
+  },
+  "doctor-princess": {
+    "title": "Doctor Princess",
+    "extract": "Doctor Princess is a medical official in Ooo, originally appearing in \"The Chamber of Frozen Blades\". Doctor Princess states that she is not really a princess and that \"Princess\" is just her surname. Later, in \"Do No Harm\", she also reveals that she isn't a real doctor, and that \"Doctor\" is simply her first name. Despite this, she appears to be good at being both a princess and a doctor. She has a fairly calm demeanor, as she showed no fear or anger after Ice King abducted her. She also has an alter-ego known as Science Whyzard. In \"The Chamber of Frozen Blades,\" Doctor Princess performs a checkup on Gunter at the Rock People's hospital. Ice King kidnaps her by stuffing her into his overnight bag and taking her back to his castle, but she is immediately rescued by Finn and Jake. Doctor Princess appears again near the end of \"Mortal Recoil,\" assisting Dr. Ice Cream and Nurse Pound Cake in reassembling Princess Bubblegum after she was shattered. Although she is not actually a princess, Ice King used her heart and intestines in \"Princess Monster Wife,\" indicating that Ice King believes she is a princess or is attracted to her regardless, possibly because of her resemblance to Betty...",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/Doctor_Princess",
+    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a4/Doctor_Princess.png/revision/latest?cb=20110119224800",
+    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/a/a4/Doctor_Princess.png/revision/latest?cb=20110119224800"
+    ]
+  },
+  "the-lich": {
+    "title": "The Lich",
+    "extract": "The Lich is the main antagonist of the Adventure Time franchise. He is an ancient cosmic being who is the manifestation of evil itself. His soul was deposited on Earth millions of years before the start of the show via a catalyst comet, but came into physical being near the end of the Mushroom War following the detonation of a \"mutagenic bomb\", where he possessed a person who had been submerged in mutagenic waste. The Lich's goal throughout the show is to achieve the extinction of all life. In \"The Comet\", it is revealed by the Purple Comet, that the Lich, like Finn, started out as embodiment within the Catalyst Comet. The Purple Comet explains that the Comets have embodied both all that is good, which includes the soul of Finn, and all that is evil, which includes the soul of the Lich, in their respective time periods. His first appearance is in \"His Hero\" where the hero Billy casts him down. He was imprisoned in the ancient tree in the Candy Kingdom, but escapes and plays a significant role in \"Mortal Folly\", \"Mortal Recoil\", \"The Lich\", \"Finn the Human\", and \"Jake the Dog\". The Lich goes on to kill Prismo and releases the criminals in the Crystal Citadel in \"Wake Up\" and...",
+    "sourceUrl": "https://adventuretime.fandom.com/wiki/The_Lich_(character)",
+    "main": "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/16/Accuratelich.png/revision/latest?cb=20251227210926",
+    "gallery": [
+      "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/1/16/Accuratelich.png/revision/latest?cb=20251227210926"
     ]
   }
 };
