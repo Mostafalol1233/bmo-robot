@@ -1,8 +1,19 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { speakLandingTalk, onVoiceLoadingChange, speakLine } from '@/lib/bmo-voice';
-import adventureBackground from '@assets/1_1757441992148.webp';
+import adventureBackgroundSunrise from '@assets/bmo-bg-sunrise-treefort.webp';
+import adventureBackgroundDaylight from '@assets/bmo-bg-daylight-treefort.webp';
+import adventureBackgroundNoon from '@assets/bmo-bg-noon-treefort.webp';
+import adventureBackgroundNight from '@assets/bmo-bg-night-treefort.webp';
 import type { BMO3DStageHandle } from './BMO3DStage';
+
+function getTimeOfDayBackground(hour: number): string {
+  // Sunrise 05:00-07:59, daylight/morning 08:00-10:59, full sun noon 11:00-16:59, night 17:00-04:59
+  if (hour >= 5 && hour < 8) return adventureBackgroundSunrise;
+  if (hour >= 8 && hour < 11) return adventureBackgroundDaylight;
+  if (hour >= 11 && hour < 17) return adventureBackgroundNoon;
+  return adventureBackgroundNight;
+}
 
 // three.js is heavy, so the viewer loads in its own chunk while the boot
 // animation plays. The rest of the page is interactive immediately.
@@ -27,6 +38,7 @@ export default function BMO_LandingPageComponent({
   const [ready, setReady] = useState(false);
   const [stageEnabled, setStageEnabled] = useState(false);
   const [auto3D, setAuto3D] = useState(true);
+  const [adventureBackground] = useState(() => getTimeOfDayBackground(new Date().getHours()));
 
   // Paint the header/buttons first, then spend bandwidth on the three.js chunk
   // and the GLB. Skip auto-loading on slow/save-data/reduced-motion contexts;
