@@ -517,16 +517,19 @@ export async function speakLine(id: VoiceLineId, lang: VoiceLang): Promise<void>
   }
 }
 
-// The landing page TALK button uses only pre-saved MP3 takes, never live TTS.
-// The first click plays the radar welcome; later clicks rotate the saved takes.
-const LANDING_TALK_FILES: Record<VoiceLang, string[]> = {
-  en: ['/voice/talk-radar-en.mp3', '/voice/welcome-en.mp3', '/voice/welcome-en-b.mp3'],
-  ar: ['/voice/talk-radar-ar.mp3', '/voice/welcome-ar.mp3', '/voice/welcome-ar-b.mp3'],
-};
-let lastLandingTalk = '';
+// The landing page TALK button plays ONLY real BMO audio cut from the
+// original series. Nothing here is AI-generated and nothing calls /api/voice.
+// First click is the real welcome clip; each later click rotates the others.
+import bmoWelcomeClip from '@assets/bmo (mp3cut.net)_1757268027014.mp3';
 
-export async function speakLandingTalk(lang: VoiceLang): Promise<void> {
-  const files = LANDING_TALK_FILES[lang] ?? LANDING_TALK_FILES.en;
+const LANDING_TALK_CLIPS = [
+  bmoWelcomeClip,                // real BMO welcome/greeting from the show
+  '/sfx/bmo-video-games.mp3',    // real BMO: "Who wants to play video games?"
+  '/sfx/bmo-time.mp3',           // real BMO time line from the show
+];
+let landingTalkIndex = 0;
+
+export async function speakLandingTalk(): Promise<void> {
   let firstVisit = false;
   try {
     firstVisit = !localStorage.getItem('bmo-talk-seen');
@@ -534,24 +537,17 @@ export async function speakLandingTalk(lang: VoiceLang): Promise<void> {
     firstVisit = false;
   }
 
-  let choices = files;
-  if (!firstVisit && files.length > 1) {
-    const remaining = files.filter((file) => file !== lastLandingTalk);
-    if (remaining.length) choices = remaining;
-  }
-  const url = firstVisit ? files[0] : choices[Math.floor(Math.random() * choices.length)];
-  lastLandingTalk = url;
+  const index = firstVisit
+    ? 0
+    : (landingTalkIndex + 1) % LANDING_TALK_CLIPS.length;
+  landingTalkIndex = index;
+  const url = LANDING_TALK_CLIPS[index];
 
   setVoiceLoading(true);
   try {
-    const res = await fetch(url, { method: 'HEAD' });
-    if (res.ok) {
-      await playUrl(url, () => setVoiceLoading(false));
-    } else {
-      await speakLine('welcome', lang);
-    }
+    await playUrl(url, () => setVoiceLoading(false));
   } catch {
-    await speakLine('welcome', lang);
+    /* real clip unavailable - stay silent, never generate a substitute */
   } finally {
     setVoiceLoading(false);
     try { localStorage.setItem('bmo-talk-seen', '1'); } catch { /* private mode */ }

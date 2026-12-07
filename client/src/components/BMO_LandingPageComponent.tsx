@@ -79,8 +79,8 @@ export default function BMO_LandingPageComponent({
   const handleTalk = useCallback(() => {
     setBusyAction('talk');
     stageRef.current?.playClip('talk');
-    void speakLandingTalk(lang);
-  }, [lang]);
+    void speakLandingTalk();
+  }, []);
 
   const handleSit = useCallback(() => {
     setBusyAction('sit');
