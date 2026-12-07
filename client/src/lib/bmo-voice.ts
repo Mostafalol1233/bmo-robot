@@ -190,14 +190,17 @@ export const BMO_STORY: { en: string; ar: string } = {
 
 /** Play the Adventure Time story: studio file first, live voice second. */
 export async function speakStory(lang: VoiceLang): Promise<void> {
+  setVoiceLoading(true);
   try {
     const res = await fetch(`/voice/story-${lang}.mp3`, { method: 'HEAD' });
     if (res.ok) {
-      await playUrl(`/voice/story-${lang}.mp3`);
+      await playUrl(`/voice/story-${lang}.mp3`, () => setVoiceLoading(false));
       return;
     }
   } catch {
     /* fall through */
+  } finally {
+    setVoiceLoading(false);
   }
   await speakText(BMO_STORY[lang], lang);
 }
@@ -259,14 +262,17 @@ const CHAR_KEYS: readonly string[] = ['finn', 'jake', 'bubblegum', 'marceline', 
 export async function speakCharacter(slug: string, lang: VoiceLang, storyText?: string): Promise<void> {
   const key = slug as WikiCharKey;
   if (CHAR_KEYS.includes(slug)) {
+    setVoiceLoading(true);
     try {
       const res = await fetch(`/voice/char-${key}-${lang}.mp3`, { method: 'HEAD' });
       if (res.ok) {
-        await playUrl(`/voice/char-${key}-${lang}.mp3`);
+        await playUrl(`/voice/char-${key}-${lang}.mp3`, () => setVoiceLoading(false));
         return;
       }
     } catch {
       /* fall through */
+    } finally {
+      setVoiceLoading(false);
     }
     const text = storyText?.trim() || BMO_SAYS[key][lang];
     await speakText(text, lang, storyText?.trim() ? FISH_VOICE_ID : CHAR_VOICE_IDS[key]);
@@ -308,14 +314,17 @@ const CATCHPHRASES: Record<CatchphraseId, { file: string; text: string; voice: s
 /** Play a real show clip. Falls back to the character's cloned voice. */
 export async function playCatchphrase(id: CatchphraseId, lang: VoiceLang = 'en'): Promise<void> {
   const phrase = CATCHPHRASES[id];
+  setVoiceLoading(true);
   try {
     const res = await fetch(phrase.file, { method: 'HEAD' });
     if (res.ok) {
-      await playUrl(phrase.file);
+      await playUrl(phrase.file, () => setVoiceLoading(false));
       return;
     }
   } catch {
     /* fall through */
+  } finally {
+    setVoiceLoading(false);
   }
   await speakText(phrase.text, lang, phrase.voice);
 }
@@ -323,6 +332,23 @@ export async function playCatchphrase(id: CatchphraseId, lang: VoiceLang = 'en')
 let current: HTMLAudioElement | null = null;
 const blobCache = new Map<string, string>();
 const speechListeners = new Set<(speaking: boolean) => void>();
+const voiceLoadingListeners = new Set<(loading: boolean) => void>();
+let voiceLoading = false;
+
+/** Lets buttons show a spinner while BMO is fetching/preparing audio. */
+export function onVoiceLoadingChange(listener: (loading: boolean) => void): () => void {
+  voiceLoadingListeners.add(listener);
+  listener(voiceLoading);
+  return () => voiceLoadingListeners.delete(listener);
+}
+
+function setVoiceLoading(loading: boolean) {
+  if (voiceLoading === loading) return;
+  voiceLoading = loading;
+  voiceLoadingListeners.forEach((listener) => {
+    try { listener(loading); } catch { /* listener error is not fatal */ }
+  });
+}
 
 /** Lets the 3D face animate its mouth while BMO is talking. */
 export function onSpeechChange(listener: (speaking: boolean) => void): () => void {
@@ -336,7 +362,7 @@ function notifySpeaking(speaking: boolean) {
   });
 }
 
-export function stopVoice() {
+function stopAudio() {
   if (current) {
     current.pause();
     current.src = '';
@@ -345,9 +371,14 @@ export function stopVoice() {
   notifySpeaking(false);
 }
 
-function playUrl(url: string): Promise<void> {
+export function stopVoice() {
+  stopAudio();
+  setVoiceLoading(false);
+}
+
+function playUrl(url: string, onStarted?: () => void): Promise<void> {
   return new Promise((resolve, reject) => {
-    stopVoice();
+    stopAudio();
     const audio = new Audio(url);
     current = audio;
     notifySpeaking(true);
@@ -359,10 +390,14 @@ function playUrl(url: string): Promise<void> {
     audio.onerror = () => {
       if (current === audio) current = null;
       notifySpeaking(false);
+      onStarted?.();
       reject(new Error('audio failed'));
     };
-    audio.play().catch((error) => {
+    audio.play().then(() => {
+      onStarted?.();
+    }).catch((error) => {
       notifySpeaking(false);
+      onStarted?.();
       reject(error);
     });
   });
@@ -423,22 +458,27 @@ function splitForSpeech(text: string, max = 450): string[] {
 
 async function speakChunk(clean: string, lang: VoiceLang, voiceId: string): Promise<void> {
   const key = `${voiceId}:${lang}:${hashText(clean)}`;
-  const cached = blobCache.get(key);
-  if (cached) {
+  setVoiceLoading(true);
+  try {
+    const cached = blobCache.get(key);
+    if (cached) {
+      try {
+        await playUrl(cached, () => setVoiceLoading(false));
+        return;
+      } catch {
+        blobCache.delete(key);
+      }
+    }
+    const url = await fishVoice(clean, voiceId);
+    if (!url) return; // Beemo only - never a fallback voice
+    blobCache.set(key, url);
     try {
-      await playUrl(cached);
-      return;
+      await playUrl(url, () => setVoiceLoading(false));
     } catch {
       blobCache.delete(key);
     }
-  }
-  const url = await fishVoice(clean, voiceId);
-  if (!url) return; // Beemo only - never a fallback voice
-  blobCache.set(key, url);
-  try {
-    await playUrl(url);
-  } catch {
-    blobCache.delete(key);
+  } finally {
+    setVoiceLoading(false);
   }
 }
 
@@ -458,18 +498,64 @@ export async function speakLine(id: VoiceLineId, lang: VoiceLang): Promise<void>
     Math.random() < 0.5
       ? [`/voice/${id}-${lang}-b.mp3`, `/voice/${id}-${lang}.mp3`]
       : [`/voice/${id}-${lang}.mp3`, `/voice/${id}-${lang}-b.mp3`];
-  for (const url of files) {
-    try {
-      const res = await fetch(url, { method: 'HEAD' });
-      if (res.ok) {
-        await playUrl(url);
-        return;
+  setVoiceLoading(true);
+  try {
+    for (const url of files) {
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        if (res.ok) {
+          await playUrl(url, () => setVoiceLoading(false));
+          return;
+        }
+      } catch {
+        /* try next */
       }
-    } catch {
-      /* try next */
     }
+    await speakText(VOICE_LINES[id][lang], lang);
+  } finally {
+    setVoiceLoading(false);
   }
-  await speakText(VOICE_LINES[id][lang], lang);
+}
+
+// The landing page TALK button uses only pre-saved MP3 takes, never live TTS.
+// The first click plays the radar welcome; later clicks rotate the saved takes.
+const LANDING_TALK_FILES: Record<VoiceLang, string[]> = {
+  en: ['/voice/talk-radar-en.mp3', '/voice/welcome-en.mp3', '/voice/welcome-en-b.mp3'],
+  ar: ['/voice/talk-radar-ar.mp3', '/voice/welcome-ar.mp3', '/voice/welcome-ar-b.mp3'],
+};
+let lastLandingTalk = '';
+
+export async function speakLandingTalk(lang: VoiceLang): Promise<void> {
+  const files = LANDING_TALK_FILES[lang] ?? LANDING_TALK_FILES.en;
+  let firstVisit = false;
+  try {
+    firstVisit = !localStorage.getItem('bmo-talk-seen');
+  } catch {
+    firstVisit = false;
+  }
+
+  let choices = files;
+  if (!firstVisit && files.length > 1) {
+    const remaining = files.filter((file) => file !== lastLandingTalk);
+    if (remaining.length) choices = remaining;
+  }
+  const url = firstVisit ? files[0] : choices[Math.floor(Math.random() * choices.length)];
+  lastLandingTalk = url;
+
+  setVoiceLoading(true);
+  try {
+    const res = await fetch(url, { method: 'HEAD' });
+    if (res.ok) {
+      await playUrl(url, () => setVoiceLoading(false));
+    } else {
+      await speakLine('welcome', lang);
+    }
+  } catch {
+    await speakLine('welcome', lang);
+  } finally {
+    setVoiceLoading(false);
+    try { localStorage.setItem('bmo-talk-seen', '1'); } catch { /* private mode */ }
+  }
 }
 
 // Real character catchphrase clips (pre-recorded series/game assets).
@@ -492,9 +578,12 @@ export async function playCharacterRealVoice(slug: string): Promise<void> {
   const url = REAL_CHAR_VOICE[slug];
   if (!url) return;
   stopVoice();
+  setVoiceLoading(true);
   try {
-    await playUrl(url);
+    await playUrl(url, () => setVoiceLoading(false));
   } catch {
     /* ignore playback errors (autoplay/gesture restrictions) */
+  } finally {
+    setVoiceLoading(false);
   }
 }

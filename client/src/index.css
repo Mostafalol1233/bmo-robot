@@ -2329,6 +2329,47 @@
   transform: translateY(1px);
 }
 
+.zip-bmo-actions button:disabled {
+  cursor: wait;
+}
+
+.zip-bmo-actions button.is-loading {
+  border-color: #7bf3cf;
+  color: #eafff9;
+}
+
+.bmo-action-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bmo-action-loading::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bmo-action-spin 0.7s linear infinite;
+}
+
+@keyframes bmo-action-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Small inline spinner used by wiki / episode / story voice buttons. */
+.bmo-inline-spinner {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bmo-action-spin 0.7s linear infinite;
+}
+
 /* Start ------------------------------------------------------------------ */
 .zip-bmo-start {
   position: absolute;

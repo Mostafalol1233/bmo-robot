@@ -10,7 +10,7 @@ import { getFsStrings, stripEmojis, getCharExtra } from '@/lib/fs-i18n';
 import { WIKI_CHARACTERS } from '@/lib/wiki-content';
 import { WIKI_EPISODES } from '@/lib/wiki-episodes';
 import type { WikiEpisode } from '@/lib/wiki-episodes';
-import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY } from '@/lib/bmo-voice';
+import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY, onVoiceLoadingChange } from '@/lib/bmo-voice';
 import { PREMIUM_GAMES } from '@/lib/premium-games';
 
 // Every playable screen is split into its own chunk. Opening the desktop no
@@ -404,6 +404,11 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   const [selectedCharacterInfo, setSelectedCharacterInfo] = useState<string | null>(null);
   const [selectedEpisode, setSelectedEpisode] = useState<WikiEpisode | null>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [voiceLoading, setVoiceLoading] = useState(false);
+
+  // Any voice button (Listen, Hear BMO, story, facts) shows a loading state
+  // while the audio is being fetched or generated, so it never looks broken.
+  useEffect(() => onVoiceLoadingChange(setVoiceLoading), []);
 
   // Close the retro BMO menu when tapping anywhere outside it.
   useEffect(() => {
@@ -1167,11 +1172,13 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             <button
               type="button"
               onClick={() => speakText(spoken, language === 'ar' ? 'ar' : 'en')}
-              className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] rounded-full px-5 py-2 min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
+              disabled={voiceLoading}
+              className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] disabled:opacity-80 disabled:cursor-wait rounded-full px-5 py-2 min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
               data-testid="episode-listen"
+              aria-busy={voiceLoading}
             >
-              <TbVolume size={18} />
-              <span>{language === 'ar' ? 'اسمع BMO' : 'Hear BMO'}</span>
+              {voiceLoading ? <span className="bmo-inline-spinner" aria-hidden="true" /> : <TbVolume size={18} />}
+              <span>{voiceLoading ? (language === 'ar' ? 'جاري التحميل...' : 'LOADING...') : (language === 'ar' ? 'اسمع BMO' : 'Hear BMO')}</span>
             </button>
           </div>
 
@@ -1293,12 +1300,14 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     </button>
                     <button
                       onClick={() => speakCharacter(wikiSlugFor(selectedCharacterInfo), language === 'ar' ? 'ar' : 'en', description)}
-                      className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] rounded-full px-5 py-2 transition-all min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
+                      disabled={voiceLoading}
+                      className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] disabled:opacity-80 disabled:cursor-wait rounded-full px-5 py-2 transition-all min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
                       data-testid="button-listen-character"
                       aria-label={fs['character.listen']}
+                      aria-busy={voiceLoading}
                     >
-                      <TbVolume size={18} />
-                      <span>{fs['character.listen']}</span>
+                      {voiceLoading ? <span className="bmo-inline-spinner" aria-hidden="true" /> : <TbVolume size={18} />}
+                      <span>{voiceLoading ? (language === 'ar' ? 'جاري التحميل...' : 'LOADING...') : fs['character.listen']}</span>
                     </button>
                     <button
                       onClick={() => stopVoice()}
@@ -1373,9 +1382,11 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           <button
                             type="button"
                             onClick={() => speakText(fact, language === 'ar' ? 'ar' : 'en')}
-                            className="flex items-start gap-2 w-full text-start text-[#223c27] font-bold text-sm leading-relaxed bg-white/60 hover:bg-white rounded-lg px-3 py-2 border border-transparent hover:border-[#3c5a37] transition-all min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
+                            disabled={voiceLoading}
+                            className="flex items-start gap-2 w-full text-start text-[#223c27] font-bold text-sm leading-relaxed bg-white/60 hover:bg-white disabled:opacity-80 disabled:cursor-wait rounded-lg px-3 py-2 border border-transparent hover:border-[#3c5a37] transition-all min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
+                            aria-busy={voiceLoading}
                           >
-                            <TbVolume size={16} className="text-[#8a6d1a] shrink-0 mt-0.5" />
+                            {voiceLoading ? <span className="bmo-inline-spinner text-[#8a6d1a] shrink-0 mt-0.5" aria-hidden="true" /> : <TbVolume size={16} className="text-[#8a6d1a] shrink-0 mt-0.5" />}
                             <span>{fact}</span>
                           </button>
                         </li>
@@ -2495,11 +2506,13 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                   <button
                     type="button"
                     onClick={() => speakStory(storyLang)}
-                    className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] rounded-full px-5 py-2 min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
+                    disabled={voiceLoading}
+                    className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] disabled:opacity-80 disabled:cursor-wait rounded-full px-5 py-2 min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
                     data-testid="button-play-story"
+                    aria-busy={voiceLoading}
                   >
-                    <TbVolume size={18} />
-                    <span>{fs['story.play']}</span>
+                    {voiceLoading ? <span className="bmo-inline-spinner" aria-hidden="true" /> : <TbVolume size={18} />}
+                    <span>{voiceLoading ? (language === 'ar' ? 'جاري التحميل...' : 'LOADING...') : fs['story.play']}</span>
                   </button>
                   <button
                     type="button"

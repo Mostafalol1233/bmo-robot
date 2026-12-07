@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { speakLine } from '@/lib/bmo-voice';
+import { speakLandingTalk, onVoiceLoadingChange, speakLine } from '@/lib/bmo-voice';
 import adventureBackground from '@assets/1_1757441992148.webp';
 import type { BMO3DStageHandle } from './BMO3DStage';
 
@@ -22,6 +22,8 @@ export default function BMO_LandingPageComponent({
   const stageRef = useRef<BMO3DStageHandle | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [voiceLoading, setVoiceLoading] = useState(false);
+  const [busyAction, setBusyAction] = useState<'wave' | 'talk' | 'sit' | null>(null);
   const [ready, setReady] = useState(false);
   const [stageEnabled, setStageEnabled] = useState(false);
   const [auto3D, setAuto3D] = useState(true);
@@ -62,19 +64,28 @@ export default function BMO_LandingPageComponent({
     return () => window.removeEventListener('bmo-speaking', onSpeaking);
   }, []);
 
+  // Show LOADING on the pressed action until the saved clip actually starts.
+  useEffect(() => onVoiceLoadingChange(setVoiceLoading), []);
+  useEffect(() => {
+    if (!voiceLoading) setBusyAction(null);
+  }, [voiceLoading]);
+
   const handleWave = useCallback(() => {
+    setBusyAction('wave');
     stageRef.current?.playClip('wave');
-    speakLine('bmoDance', lang);
+    void speakLine('bmoDance', lang);
   }, [lang]);
 
   const handleTalk = useCallback(() => {
+    setBusyAction('talk');
     stageRef.current?.playClip('talk');
-    speakLine('welcome', lang);
+    void speakLandingTalk(lang);
   }, [lang]);
 
   const handleSit = useCallback(() => {
+    setBusyAction('sit');
     stageRef.current?.playClip('sit');
-    speakLine('bmoSkate', lang);
+    void speakLine('bmoSkate', lang);
   }, [lang]);
 
   return (
@@ -153,14 +164,32 @@ export default function BMO_LandingPageComponent({
       </div>
 
       <div className="zip-bmo-actions" role="group" aria-label="BMO actions">
-        <button type="button" onClick={handleWave} data-testid="bmo-action-wave">
-          WAVE
+        <button
+          type="button"
+          onClick={handleWave}
+          disabled={busyAction !== null}
+          className={busyAction === 'wave' ? 'is-loading' : undefined}
+          data-testid="bmo-action-wave"
+        >
+          {busyAction === 'wave' ? <span className="bmo-action-loading">LOADING</span> : 'WAVE'}
         </button>
-        <button type="button" onClick={handleTalk} data-testid="bmo-action-talk">
-          TALK
+        <button
+          type="button"
+          onClick={handleTalk}
+          disabled={busyAction !== null}
+          className={busyAction === 'talk' ? 'is-loading' : undefined}
+          data-testid="bmo-action-talk"
+        >
+          {busyAction === 'talk' ? <span className="bmo-action-loading">LOADING</span> : 'TALK'}
         </button>
-        <button type="button" onClick={handleSit} data-testid="bmo-action-sit">
-          SIT
+        <button
+          type="button"
+          onClick={handleSit}
+          disabled={busyAction !== null}
+          className={busyAction === 'sit' ? 'is-loading' : undefined}
+          data-testid="bmo-action-sit"
+        >
+          {busyAction === 'sit' ? <span className="bmo-action-loading">LOADING</span> : 'SIT'}
         </button>
       </div>
 
