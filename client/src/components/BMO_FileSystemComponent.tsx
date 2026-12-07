@@ -891,7 +891,6 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
     id: game.id,
     name: game.label,
   }));
-  const characterSlugs: CharacterSlug[] = ['finn', 'jake', 'princess-bubblegum', 'marceline', 'bmo', 'ice-king', 'lsp', 'flame-princess', 'rainicorn', 'lemongrab'];
 
   const renderGoogleSearchView = () => {
     const q = searchQuery.trim().toLowerCase();
@@ -900,11 +899,27 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
       ? folders.filter((f) => f.name.toLowerCase().includes(q) || f.description.toLowerCase().includes(q))
       : [];
     const matchedGames = q ? gameEntries.filter((g) => g.name.toLowerCase().includes(q)) : [];
+    // Search the whole archive, not just the ten original heroes, so visitors
+    // and AI agents can find any character or episode from one box.
     const matchedChars = q
-      ? characterSlugs.filter((slug) => getCharacterName(slug).toLowerCase().includes(q))
+      ? (Object.keys(WIKI_CHARACTERS) as string[]).filter((slug) => {
+          const char = (WIKI_CHARACTERS as any)[slug];
+          return (
+            slug.includes(q) ||
+            (char?.title || '').toLowerCase().includes(q) ||
+            (char?.extract || '').toLowerCase().includes(q)
+          );
+        }).slice(0, 24)
+      : [];
+    const matchedEpisodes = q
+      ? WIKI_EPISODES.filter((ep) => (
+          ep.title.toLowerCase().includes(q) ||
+          (ep.summary || '').toLowerCase().includes(q) ||
+          String(ep.season).includes(q)
+        )).slice(0, 24)
       : [];
     const totalResults =
-      matchedVideos.length + matchedFolders.length + matchedGames.length + matchedChars.length;
+      matchedVideos.length + matchedFolders.length + matchedGames.length + matchedChars.length + matchedEpisodes.length;
 
     return (
       <div className="h-full bg-gradient-to-br from-blue-50 to-indigo-100 p-4 sm:p-6 overflow-y-auto custom-scrollbar">
@@ -947,7 +962,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             <div className="mt-6">
               <p className="text-sm text-gray-600 mb-3 font-medium">{fs['search.hint']}</p>
               <div className="flex flex-wrap gap-2">
-                {['BMO', 'Finn', 'Maze', 'Adventure'].map((suggestion) => (
+                {['BMO', 'Finn', 'Marceline', 'Slumber Party Panic', 'Season 5'].map((suggestion) => (
                   <button
                     key={suggestion}
                     onClick={() => setSearchQuery(suggestion)}
@@ -1031,21 +1046,50 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 </div>
               )}
               {matchedChars.length > 0 && (
-                <div>
-                  <p className="text-xs font-bold text-gray-500 mb-2">{fs['search.inPictures']}</p>
+                <div className="mb-4">
+                  <p className="text-xs font-bold text-gray-500 mb-2">Characters ({matchedChars.length})</p>
                   <div className="space-y-2">
-                    {matchedChars.map((slug) => (
+                    {matchedChars.map((slug) => {
+                      const char = (WIKI_CHARACTERS as any)[slug];
+                      const name = char?.title || getCharacterName(slug);
+                      return (
+                        <button
+                          key={slug}
+                          onClick={() => {
+                            void playCharacterRealVoice(slug as any);
+                            setSelectedEpisode(null);
+                            setSelectedCharacterInfo(slug);
+                            setCurrentView('information');
+                            setCurrentPath(`C:\\Portfolio\\Wiki\\${name}\\`);
+                          }}
+                          className="w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-teal-400 hover:bg-teal-50 transition-all text-start min-h-[56px]"
+                        >
+                          <TbRobot size={22} className="text-teal-600 shrink-0" />
+                          <span className="min-w-0">
+                            <span className="block font-medium text-gray-800">{name}</span>
+                            {char?.extract ? <span className="block text-xs text-gray-500 line-clamp-1">{char.extract}</span> : null}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              {matchedEpisodes.length > 0 && (
+                <div>
+                  <p className="text-xs font-bold text-gray-500 mb-2">Episodes ({matchedEpisodes.length})</p>
+                  <div className="space-y-2">
+                    {matchedEpisodes.map((ep) => (
                       <button
-                        key={slug}
-                        onClick={() => {
-                          void playCharacterRealVoice(slug);
-                          setSelectedCharacterInfo(slug);
-                          setCurrentView('information');
-                        }}
-                        className="w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-teal-400 hover:bg-teal-50 transition-all text-start min-h-[56px]"
+                        key={`${ep.season}-${ep.episodeOverall}-${ep.title}`}
+                        onClick={() => openEpisode(ep)}
+                        className="w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-amber-400 hover:bg-amber-50 transition-all text-start min-h-[56px]"
                       >
-                        <TbRobot size={22} className="text-teal-600 shrink-0" />
-                        <span className="font-medium text-gray-800">{getCharacterName(slug)}</span>
+                        <TbMovie size={22} className="text-amber-600 shrink-0" />
+                        <span className="min-w-0">
+                          <span className="block font-medium text-gray-800">{ep.title}</span>
+                          <span className="block text-xs text-gray-500">S{ep.season}E{ep.episode ?? '?'} {ep.airDate ? `· ${ep.airDate}` : ''}</span>
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -1159,6 +1203,40 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
     );
   };
 
+  // Links that let search engines, AI agents and researchers pull the archive as data.
+  const AIDataLinks = () => (
+    <div className="rounded-lg border-2 border-[#3c5a37] bg-[#eef2d8] p-4" data-testid="ai-data-links">
+      <div className="flex items-center gap-2 mb-1">
+        <TbWorld size={18} className="text-[#2f4a2d] shrink-0" />
+        <h4 className="font-black text-[#223c27]">{language === 'ar' ? 'بيانات مفتوحة للذكاء الاصطناعي ومحركات البحث' : 'Open data for AI, search engines and researchers'}</h4>
+      </div>
+      <p className="text-xs font-bold text-[#5c7355] mb-3 leading-relaxed">
+        {language === 'ar'
+          ? 'كل الشخصيات والحلقات متاحة كملفات JSON قابلة للقراءة آلياً، بالإضافة إلى دليل llms.txt.'
+          : 'Every character and episode is available as machine-readable JSON, plus an llms.txt guide so AI tools can find and cite the archive.'}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {[
+          { href: '/wiki-data.json', label: 'wiki-data.json' },
+          { href: '/wiki-episodes.json', label: 'wiki-episodes.json' },
+          { href: '/wiki-search-index.json', label: 'search index' },
+          { href: '/api/wiki?q=bmo', label: 'search API' },
+          { href: '/llms.txt', label: 'llms.txt' },
+        ].map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center min-h-[40px] rounded-full border-2 border-[#2f4a2d] bg-[#2f4a2d] px-4 py-1.5 text-xs font-black text-[#f5e9c8] hover:bg-[#3c5a37]"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+
   const renderInformationView = () => {
 
     if (selectedEpisode) return renderEpisodeView(selectedEpisode);
@@ -1170,11 +1248,15 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
           <div className="bg-[#2f4a2d] rounded-lg px-4 py-3 flex items-center gap-3 shadow mb-3">
             <TbBook size={26} className="text-[#f2c94c] shrink-0" />
             <h2 className="text-xl sm:text-2xl font-black text-[#f5e9c8] tracking-wide">
-              {t('characters.title')}
+              {selectedCharacterInfo ? t('characters.title') : (language === 'ar' ? 'أرشيف معلومات الحلقات' : 'Episode Information Archive')}
             </h2>
           </div>
           <p className="mb-6 text-[#2c4229] font-bold text-base">
-            {t('characters.subtitle')}
+            {selectedCharacterInfo
+              ? t('characters.subtitle')
+              : (language === 'ar'
+                ? 'كل حلقة من مواسم وقت المغامرة: الاسم، تاريخ العرض، كود الإنتاج والملخص. اضغط أي حلقة لفتح صفحتها.'
+                : 'Every Adventure Time episode: title, air date, production code and story summary. Open any episode for its own page. Characters live in the Wiki folder.')}
           </p>
 
           {selectedCharacterInfo ? (() => {
@@ -1341,91 +1423,12 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             );
           })() : (
             <>
-            /* Story of Adventure Time - told by BMO himself */
-            <button
-              type="button"
-              onClick={() => {
-                setCurrentView('story');
-                setCurrentPath('C:\\Portfolio\\Information\\Story\\');
-              }}
-              className="mb-4 w-full rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow text-start outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37] min-h-[44px]"
-              data-testid="story-file"
-            >
-              <div className="bg-[#2f4a2d] px-4 py-2.5 flex items-center gap-2">
-                <TbVolume size={20} className="text-[#f2c94c] shrink-0" />
-                <span className="font-black text-[#f5e9c8]">{fs['story.title']}</span>
-              </div>
-              <div className="bg-[#eef2d8] px-4 py-3 flex items-center justify-between gap-3">
-                <span className="text-[#3c4a33] text-sm font-bold">{fs['story.sub']}</span>
-                <span className="shrink-0 font-black text-sm bg-[#f2c94c] text-[#12240f] rounded-full px-4 py-2">
-                  {fs['story.play']}
-                </span>
-              </div>
-            </button>
-
-            /* Character files grid - every archive character, not just the originals */
-            <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
-              <TbUsers size={18} className="text-[#f2c94c]" />
-              <h4 className="text-lg font-black text-[#f5e9c8]">Character Files</h4>
-              <span className="text-[#f2c94c] text-xs font-bold">{Object.keys(WIKI_CHARACTERS).length} characters</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="information-character-grid">
-              {(Object.keys(WIKI_CHARACTERS) as string[]).map((slug) => {
-                const name = getCharacterName(slug);
-                const description = getCharacterDescription(slug);
-                const FileIcon = characterInfo[slug as CharacterSlug]?.icon ?? TbRobot;
-                const count = (WIKI_CHARACTERS as any)[slug]?.gallery?.length ?? 0;
-
-                return (
-                  <button
-                    key={slug}
-                    onClick={() => {
-                      setSelectedEpisode(null);
-                      setSelectedCharacterInfo(slug);
-                      setCurrentView('information');
-                      setCurrentPath(`C:\\Portfolio\\Information\\${name}\\`);
-                    }}
-                    className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37] min-h-[44px]"
-                    data-testid={`information-character-${slug}`}
-                  >
-                    <div className="bg-[#2f4a2d] px-3 py-2 flex items-center gap-2">
-                      <FileIcon size={18} className="text-[#f2c94c] shrink-0" />
-                      <span className="font-black text-[#f5e9c8] truncate">{name}</span>
-                      <span className="ms-auto text-[10px] font-bold text-[#f2c94c] shrink-0">{count} pics</span>
-                    </div>
-                    <div className="bg-[#eef2d8] p-4 flex gap-3">
-                      <span className="w-20 h-20 shrink-0 rounded-lg overflow-hidden border-2 border-[#3c5a37] bg-[#cfdcb2] flex items-center justify-center">
-                        <img
-                          src={getCharacterMainImage(slug)}
-                          alt={name}
-                          className="w-full h-full object-contain"
-                          loading="lazy" decoding="async"
-                          width="80"
-                          height="80"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            const parent = target.parentElement;
-                            if (parent) {
-                              parent.innerHTML = `<div class="w-full h-full flex items-center justify-center text-3xl font-black text-[#2f4a2d]">${name.charAt(0)}</div>`;
-                            }
-                          }}
-                        />
-                      </span>
-                      <span className="text-[#3c4a33] text-sm font-semibold leading-relaxed min-w-0 line-clamp-4">
-                        {stripEmojis(description).substring(0, 140)}...
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
+            /* Information folder is the episode archive. Characters live in the Wiki. */
             /* Episode archive - every episode opens its own detail page */
-            <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3 mt-8">
+            <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
               <TbBook size={18} className="text-[#f2c94c]" />
               <h4 className="text-lg font-black text-[#f5e9c8]">Episode Archive</h4>
-              <span className="text-[#f2c94c] text-xs font-bold">{WIKI_EPISODES.length} episodes</span>
+              <span className="text-[#f2c94c] text-xs font-bold">{WIKI_EPISODES.length} episodes / {Array.from(new Set(WIKI_EPISODES.map(e => e.season))).length} seasons</span>
             </div>
             <div className="mb-4">
               <FutureEpisodesNotice />
@@ -1465,6 +1468,29 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 );
               })}
             </div>
+
+            {/* Characters moved to the Wiki; keep a clear doorway instead of duplicating the grid. */}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedEpisode(null);
+                setCurrentView('wiki');
+                setCurrentPath('C:\\Portfolio\\Wiki\\');
+              }}
+              className="mt-5 w-full rounded-lg border-2 border-[#3c5a37] bg-[#eef2d8] px-4 py-3 flex items-center gap-3 text-start hover:bg-white transition-colors min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
+              data-testid="information-open-wiki-characters"
+            >
+              <TbUsers size={22} className="text-[#2f4a2d] shrink-0" />
+              <span className="min-w-0">
+                <span className="block font-black text-[#223c27]">{language === 'ar' ? 'تبحث عن الشخصيات؟' : 'Looking for characters?'}</span>
+                <span className="block text-xs font-bold text-[#5c7355]">{language === 'ar' ? 'كل الشخصيات والصور موجودة في مجلد الويكي.' : `All ${Object.keys(WIKI_CHARACTERS).length} characters and their image galleries are in the Wiki folder.`}</span>
+              </span>
+              <span className="ms-auto font-black text-[#8a6d1a]">OPEN ›</span>
+            </button>
+
+            <div className="mt-5">
+              <AIDataLinks />
+            </div>
             </>
           )}
 
@@ -1501,9 +1527,34 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
           <h3 className="text-xl font-black text-[#f5e9c8]">Wiki</h3>
           <span className="text-[#f2c94c] text-sm font-bold">{chars.length} characters / {WIKI_EPISODES.length} episodes</span>
         </div>
-        <p className="mb-4 text-[#2c4229] font-bold text-sm">
+        <p className="mb-3 text-[#2c4229] font-bold text-sm">
           {language === 'ar' ? 'موسوعة وقت المغامرة: شخصيات وحلقات ومعلومات وصور وروابط المصدر.' : 'Adventure Time encyclopedia: characters, episode guide, images, and source links.'}
         </p>
+        <div className="mb-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCharacterInfo(null);
+              setSelectedEpisode(null);
+              setCurrentView('information');
+              setCurrentPath('C:\\Portfolio\\Information\\');
+            }}
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#2f4a2d] bg-[#f2c94c] px-4 py-2 text-xs font-black text-[#12240f] hover:bg-[#ffd94d] min-h-[44px]"
+            data-testid="wiki-open-episode-information"
+          >
+            <TbBook size={16} />
+            {language === 'ar' ? 'أرشيف معلومات الحلقات' : 'Episode Information Archive'}
+          </button>
+          <a
+            href="/wiki-data.json"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#2f4a2d] bg-[#2f4a2d] px-4 py-2 text-xs font-black text-[#f5e9c8] hover:bg-[#3c5a37] min-h-[44px]"
+          >
+            <TbWorld size={16} />
+            {language === 'ar' ? 'بيانات JSON للذكاء الاصطناعي' : 'AI / JSON data'}
+          </a>
+        </div>
 
         <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3 mt-2">
           <TbFolderOpen size={18} className="text-[#f2c94c]" />
@@ -1543,7 +1594,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
 
         <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
           <TbBook size={18} className="text-[#f2c94c]" />
-          <h4 className="text-lg font-black text-[#f5e9c8]">Episode Guide</h4>
+          <h4 className="text-lg font-black text-[#f5e9c8]">Episode Information</h4>
           <span className="text-[#f2c94c] text-xs font-bold">{WIKI_EPISODES.length} episodes / {seasons.length} seasons</span>
         </div>
         <div className="mb-4">
@@ -1599,6 +1650,9 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
               <div className="text-xs font-bold text-[#5c7355]">{videoList.length} embeds / wiki/videos/</div>
             </div>
           </button>
+        </div>
+        <div className="mt-6">
+          <AIDataLinks />
         </div>
       </div>
     );

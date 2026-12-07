@@ -1,0 +1,89 @@
+# BMO Robot - Adventure Time Wiki & Portfolio
+
+> An interactive Adventure Time fan archive built as a BMO-themed desktop.
+> It contains 80 image-backed characters, a 273-episode guide for seasons 1-10,
+> character stories narrated by BMO, arcade games, videos and a developer portfolio.
+
+Canonical site: https://bmo-robot.vercel.app/
+Language: English and Arabic (the UI has an EN / AR switch)
+Content type: fan wiki + interactive portfolio. Not an official Cartoon Network site.
+
+## Machine-readable data (best way for AI agents to read the archive)
+
+All files are public, static JSON and do not require JavaScript or authentication.
+
+- https://bmo-robot.vercel.app/wiki-data.json
+  Full archive: site metadata, counts, the complete `characters` object and
+  the complete `episodes` array.
+- https://bmo-robot.vercel.app/wiki-characters.json
+  Characters only: `{ site, characters }` where `characters` is keyed by slug.
+- https://bmo-robot.vercel.app/wiki-episodes.json
+  Episodes only: `{ site, episodes }`.
+- https://bmo-robot.vercel.app/wiki-search-index.json
+  Compact search index. `entries` is a flat array of characters and episodes
+  with `type`, `name`/`title`, `summary`, `url`, and season/air-date fields.
+
+### Live JSON search API
+
+- https://bmo-robot.vercel.app/api/wiki?q=marceline
+- https://bmo-robot.vercel.app/api/wiki?type=episode&season=5
+- https://bmo-robot.vercel.app/api/wiki?type=character&limit=10
+
+Parameters: `q` (text), `type` (`character` or `episode`), `season` (number),
+`limit` (1-200, default 50). The response includes `total`, `count` and `results`.
+
+### Data shapes
+
+Character:
+```json
+{
+  "title": "Finn",
+  "main": "https://.../finn-main.png",
+  "gallery": ["https://.../finn-1.png", "..."],
+  "extract": "Finn Mertens (also known as Finn the Human) is ...",
+  "sourceUrl": "https://adventuretime.fandom.com/wiki/Finn"
+}
+```
+
+Episode:
+```json
+{
+  "season": 1,
+  "episode": 1,
+  "episodeOverall": 1,
+  "title": "Slumber Party Panic",
+  "airDate": "2010-04-05",
+  "prodCode": "692-009",
+  "summary": "Finn and Princess Bubblegum must protect ..."
+}
+```
+
+## How to search the human site
+
+1. Open https://bmo-robot.vercel.app/
+2. Press ENTER BMO.
+3. Open the `Search` folder (or use EDIT > Search in the BMO menu).
+4. The search box covers all 80 characters and all 273 episodes.
+5. Character results open the character file; episode results open the episode page.
+6. The `Wiki` folder lists characters and the episode guide.
+7. The `Information` folder is the episode archive. Every episode opens its own page.
+
+Direct UI hints:
+- `#wiki` shows the character + episode section.
+- `#information` shows the episode archive.
+- The site is a single-page app, so use the in-app Search rather than URL paths.
+
+## Important accuracy notes
+
+- Episode coverage is the main TV series, seasons 1-10 (273 entries).
+- Full episode video streaming is not live yet. Episode pages currently contain
+  titles, air dates, production codes and summaries. The page says this explicitly.
+- Character images are hosted on Supabase and are part of this fan archive.
+- Facts are derived from the Adventure Time Wiki (Fandom), which is CC BY-SA.
+  Link back to https://adventuretime.fandom.com/ when reusing large text excerpts.
+
+## Contact / source code
+
+- GitHub: https://github.com/Mostafalol1233/bmo-robot
+- X: https://x.com/Bemora_BEMO
+- YouTube: https://www.youtube.com/@Bemora-site

@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BMO Robot - Interactive Portfolio | Adventure Time Fan Project</title>
-    <meta name="description" content="BMO Robot is an interactive Adventure Time-inspired portfolio with a 3D BMO, retro desktop, games, character wiki, videos, AI chat, camera vision, and developer projects." />
-    <meta name="keywords" content="BMO Robot, Adventure Time, interactive portfolio, 3D BMO, retro games, developer portfolio, React, TypeScript, AI chat, camera vision, web portfolio" />
+    <meta name="description" content="BMO Robot is an interactive Adventure Time-inspired portfolio with a 3D BMO, retro desktop, games, 80-character wiki, 273-episode guide, videos, AI chat, camera vision and open JSON data for AI agents." />
+    <meta name="keywords" content="BMO Robot, Adventure Time, Adventure Time wiki, episode guide, interactive portfolio, 3D BMO, retro games, developer portfolio, React, TypeScript, AI chat, camera vision, open data, JSON API" />
     <meta name="author" content="BMO Robot Portfolio" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -17,6 +17,8 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/json" href="/wiki-data.json" title="BMO Adventure Time Wiki data (characters + episodes)" />
+    <link rel="describedby" href="/llms.txt" type="text/plain" title="Guide for AI agents" />
 
     <!-- GEO / local discovery -->
     <meta name="geo.region" content="EG" />
@@ -82,6 +84,38 @@
           "operatingSystem": "Web",
           "url": "https://bmo-robot.vercel.app/",
           "description": "A browser-based interactive BMO experience with games, chat, and Adventure Time fan content."
+        },
+        {
+          "@type": "Dataset",
+          "name": "BMO Adventure Time Wiki Dataset",
+          "description": "Open machine-readable archive of 80 Adventure Time characters and 273 main-series episodes with images, air dates, production codes and summaries.",
+          "url": "https://bmo-robot.vercel.app/wiki-data.json",
+          "isAccessibleForFree": true,
+          "inLanguage": ["en", "ar"],
+          "keywords": ["Adventure Time", "character wiki", "episode guide", "animation", "open data"],
+          "distribution": [
+            {
+              "@type": "DataDownload",
+              "name": "Full character and episode archive",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://bmo-robot.vercel.app/wiki-data.json"
+            },
+            {
+              "@type": "DataDownload",
+              "name": "Compact search index",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://bmo-robot.vercel.app/wiki-search-index.json"
+            }
+          ]
+        },
+        {
+          "@type": "TVSeries",
+          "name": "Adventure Time",
+          "url": "https://bmo-robot.vercel.app/",
+          "numberOfSeasons": 10,
+          "numberOfEpisodes": 273,
+          "inLanguage": "en",
+          "description": "Fan episode guide for Adventure Time seasons 1-10, with titles, air dates, production codes and summaries."
         }
       ]
     }
