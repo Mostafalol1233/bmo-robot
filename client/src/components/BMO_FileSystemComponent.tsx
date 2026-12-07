@@ -1,4 +1,4 @@
-import { TbAlertTriangle, TbArrowLeft, TbBlocks, TbBolt, TbBomb, TbBook, TbBrain, TbCalendar, TbCamera, TbCandy, TbChevronLeft, TbChevronRight, TbChevronUp, TbCircleDot, TbCloud, TbCoins, TbCompass, TbCrown, TbDeviceGamepad, TbDeviceGamepad2, TbDice, TbDog, TbFileCode, TbFileText, TbFlame, TbFolderOpen, TbGauge, TbGridDots, TbGuitarPick, TbHandStop, TbHeart, TbHome, TbLayoutGrid, TbMail, TbMaximize, TbMenu2, TbMessageCircle, TbMinimize, TbMoon, TbMovie, TbMusic, TbPackage, TbPalette, TbPhoto, TbPlayerPlayFilled, TbRainbow, TbRobot, TbSearch, TbSend, TbShield, TbShip, TbSnowflake, TbSpade, TbSparkles, TbStack2, TbStar, TbSwords, TbTarget, TbTool, TbTrash, TbUsers, TbVolume, TbWorld, TbX } from 'react-icons/tb';
+import { TbAlertTriangle, TbArrowLeft, TbBlocks, TbBolt, TbBomb, TbBook, TbBrain, TbCalendar, TbCamera, TbCandy, TbChevronLeft, TbChevronRight, TbChevronUp, TbCircleDot, TbCloud, TbCoins, TbCompass, TbCrown, TbDeviceGamepad, TbDeviceGamepad2, TbDice, TbDog, TbExternalLink, TbFileCode, TbFileText, TbFlame, TbFolderOpen, TbGauge, TbGridDots, TbGuitarPick, TbHandStop, TbHeart, TbHome, TbLayoutGrid, TbMail, TbMaximize, TbMenu2, TbMessageCircle, TbMinimize, TbMoon, TbMovie, TbMusic, TbPackage, TbPalette, TbPhoto, TbPlayerPlayFilled, TbRainbow, TbRobot, TbSearch, TbSend, TbShield, TbShip, TbSnowflake, TbSpade, TbSparkles, TbStack2, TbStar, TbSwords, TbTarget, TbTool, TbTrash, TbUsers, TbVolume, TbWorld, TbX } from 'react-icons/tb';
 import type { IconType } from 'react-icons';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import bmoWelcomeSound from '@assets/bmo (mp3cut.net)_1757268027014.mp3';
@@ -103,9 +103,9 @@ const KBH_ADVENTURE_TIME_GAMES: ArcadeEntry[] = [
   { id: 'ext-rumble-nightosphere', label: 'RUMBLE IN THE NIGHTOSPHERE', blurb: 'Space battle above Ooo', tag: 'SHOOTER', icon: TbShip, accent: 'border-indigo-400/60 from-indigo-500/25 to-indigo-950/50 text-indigo-200', thumb: '/games/kbh/rumble-nightosphere.webp', embedSlug: 'rumble-in-the-nightosphere', embedUrl: 'https://kdata1.com/2017/09/nightosphere/' },
   { id: 'ext-fnf-gunter', label: 'FNF VS GUNTER', blurb: 'Gunter takes the microphone', tag: 'RHYTHM', icon: TbMusic, accent: 'border-teal-400/60 from-teal-500/25 to-teal-950/50 text-teal-200', thumb: '/games/kbh/fnf-gunter.webp', embedSlug: 'friday-night-funkin-vs-gunter-the-penguin', embedUrl: 'https://fnf.run3.io/gunter-the-penguin/1/' },
   { id: 'ext-fnf-fionna', label: 'FNF VS FIONNA & CAKE', blurb: 'Fionna and Cake sing off', tag: 'RHYTHM', icon: TbGuitarPick, accent: 'border-rose-400/60 from-rose-500/25 to-rose-950/50 text-rose-200', thumb: '/games/kbh/fnf-fionna.webp', embedSlug: 'fnf-vs-fionna-and-cake', embedUrl: 'https://fnf.kdata1.com/fionna-and-cake/1/' },
-  { id: 'ext-fnf-pibby-finn-jake', label: 'FNF X PIBBY: FINN & JAKE', blurb: 'Corrupted Finn and Jake sing-off', tag: 'RHYTHM', icon: TbMusic, accent: 'border-lime-400/60 from-lime-500/25 to-lime-950/50 text-lime-200', embedSlug: 'friday-night-funkin-vs-corrupted-pibby-finn-jake' },
-  { id: 'ext-fnf-pibby-gumball-jake', label: 'FNF VS PIBBY GUMBALL & JAKE', blurb: 'Corrupted Gumball and Jake battle', tag: 'RHYTHM', icon: TbMusic, accent: 'border-sky-400/60 from-sky-500/25 to-sky-950/50 text-sky-200', embedSlug: 'fnf-vs-pibby-gumball-jake' },
-  { id: 'ext-fnf-pibby-cn-takeover', label: 'FNF X PIBBY: CN TAKEOVER', blurb: 'Finn and Jake in the CN Takeover', tag: 'RHYTHM', icon: TbMusic, accent: 'border-violet-400/60 from-violet-500/25 to-violet-950/50 text-violet-200', embedSlug: 'fnf-x-pibby-vs-finn-jake-cn-takeover' },
+  { id: 'ext-fnf-pibby-finn-jake', label: 'FNF X PIBBY: FINN & JAKE', blurb: 'Corrupted Finn and Jake sing-off', tag: 'RHYTHM', icon: TbMusic, accent: 'border-lime-400/60 from-lime-500/25 to-lime-950/50 text-lime-200', thumb: '/games/kbh/fnf-pibby-finn-jake.webp', embedSlug: 'friday-night-funkin-vs-corrupted-pibby-finn-jake' },
+  { id: 'ext-fnf-pibby-gumball-jake', label: 'FNF VS PIBBY GUMBALL & JAKE', blurb: 'Corrupted Gumball and Jake battle', tag: 'RHYTHM', icon: TbMusic, accent: 'border-sky-400/60 from-sky-500/25 to-sky-950/50 text-sky-200', thumb: '/games/kbh/fnf-pibby-gumball-jake.webp', embedSlug: 'fnf-vs-pibby-gumball-jake' },
+  { id: 'ext-fnf-pibby-cn-takeover', label: 'FNF X PIBBY: CN TAKEOVER', blurb: 'Finn and Jake in the CN Takeover', tag: 'RHYTHM', icon: TbMusic, accent: 'border-violet-400/60 from-violet-500/25 to-violet-950/50 text-violet-200', thumb: '/games/kbh/fnf-pibby-cn-takeover.webp', embedSlug: 'fnf-x-pibby-vs-finn-jake-cn-takeover' },
 ];
 
 // One consistent catalogue for every playable game, so the arcade reads as a
@@ -309,17 +309,16 @@ function KbhEmbedFrame({
       className="kbh-embed-frame mx-auto flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-4 border-[#2f4a2d] bg-black shadow-xl"
       data-testid="kbh-embed-frame"
     >
-      <div className="kbh-embed-stage relative w-full" style={{ paddingTop: '56.25%' }}>
+      <div className="kbh-embed-stage relative w-full" style={{ paddingTop: 'min(56.25%, 72svh)', minHeight: '280px' }}>
         {started ? (
           <iframe
             src={playUrl}
             title={title}
             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-            allow="autoplay; fullscreen; encrypted-media; microphone; gamepad"
+            allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer; clipboard-read; clipboard-write"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
             loading="eager"
-            scrolling="no"
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,#24543a_0%,#0b1d12_55%,#050d08_100%)] p-6 text-center">
@@ -349,6 +348,17 @@ function KbhEmbedFrame({
           {isFullscreen ? <TbMinimize size={14} /> : <TbMaximize size={14} />}
           {isFullscreen ? 'EXIT FULLSCREEN' : 'FULLSCREEN'}
         </button>
+        <a
+          href={playUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-[42px] items-center gap-2 rounded-full border-2 border-[#5eead4]/50 bg-[#0f3b38] px-4 text-[10px] font-black uppercase tracking-wider text-[#eafff5] transition-colors hover:bg-[#17554f] active:translate-y-[1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          data-testid="game-open-direct"
+        >
+          <TbExternalLink size={14} />
+          OPEN DIRECT
+        </a>
+        <span className="ml-auto text-[9px] font-bold uppercase tracking-wider text-[#98cf8d]/55">Tip: fullscreen or open direct works best on phones</span>
       </div>
     </div>
   );
