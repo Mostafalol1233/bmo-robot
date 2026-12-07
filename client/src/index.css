@@ -1425,9 +1425,20 @@
 }
 
 .bmo-desktop-menu-items button:hover,
+.bmo-desktop-menu-items button.bmo-menu-open,
 .bmo-desktop-close:hover {
   color: #8d352a;
   text-decoration: underline;
+}
+
+/* Open dropdowns must paint above the file contents below the bar. */
+.bmo-desktop-menubar {
+  z-index: 40;
+}
+
+.bmo-desktop-menu-items [role="menu"] button:hover,
+.bmo-desktop-menu-items [role="menu"] button:focus {
+  text-decoration: none;
 }
 
 .bmo-desktop-actions {

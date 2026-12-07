@@ -9,6 +9,7 @@ import { SiDiscord, SiWhatsapp, SiFacebook, SiYoutube, SiX, SiLinkedin } from 'r
 import { getFsStrings, stripEmojis, getCharExtra } from '@/lib/fs-i18n';
 import { WIKI_CHARACTERS } from '@/lib/wiki-content';
 import { WIKI_EPISODES } from '@/lib/wiki-episodes';
+import type { WikiEpisode } from '@/lib/wiki-episodes';
 import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY } from '@/lib/bmo-voice';
 import { PREMIUM_GAMES } from '@/lib/premium-games';
 
@@ -400,7 +401,20 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   // States for new sections
   const [searchQuery, setSearchQuery] = useState('');
   const [videoFilter, setVideoFilter] = useState('');
-  const [selectedCharacterInfo, setSelectedCharacterInfo] = useState<CharacterSlug | null>(null);
+  const [selectedCharacterInfo, setSelectedCharacterInfo] = useState<string | null>(null);
+  const [selectedEpisode, setSelectedEpisode] = useState<WikiEpisode | null>(null);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  // Close the retro BMO menu when tapping anywhere outside it.
+  useEffect(() => {
+    if (!openMenu) return;
+    const close = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target?.closest('[data-bmo-menu]')) setOpenMenu(null);
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [openMenu]);
 
   const [builtInGame, setBuiltInGame] = useState<BuiltInGameId | null>(null);
   const [selectedLocalGame, setSelectedLocalGame] = useState<string | null>(null);
@@ -408,7 +422,7 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   // The BMO voice stops whenever you open another file
   useEffect(() => {
     stopVoice();
-  }, [currentView, selectedCharacterInfo]);
+  }, [currentView, selectedCharacterInfo, selectedEpisode]);
 
   // Wiki slugs for the free Adventure Time Wiki portraits (English mode)
   const wikiSlugFor = (characterKey: string | null): string => {
@@ -601,6 +615,7 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
     // not on a character page left over from a previous visit.
     setSelectedCharacterInfo(null);
     setSelectedCharacter('');
+    setSelectedEpisode(null);
     // Smart Chat opens the real BMO chat (voice, camera, PDFs) when provided.
     if (folder.type === 'chat' && onSmartChat) {
       onSmartChat();
@@ -612,6 +627,24 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
     }
     setCurrentView(folder.type);
     setCurrentPath(`C:\\Portfolio\\${folder.name}\\`);
+  };
+
+  // Menu bar entries drive the same views as the desktop folders.
+  const openView = (view: ViewType, path?: string) => {
+    setOpenMenu(null);
+    setMobileMenuOpen(false);
+    setSelectedCharacterInfo(null);
+    setSelectedEpisode(null);
+    if (view === 'chat' && onSmartChat) {
+      onSmartChat();
+      return;
+    }
+    if (view === 'vision' || view === 'documents') {
+      window.dispatchEvent(new CustomEvent(`bmo-open-${view}`));
+      return;
+    }
+    setCurrentView(view);
+    setCurrentPath(path ?? `C:\\Portfolio\\${view}\\`);
   };
 
   const handleCharacterClick = (characterName: string) => {
@@ -641,6 +674,8 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   const handleBackClick = () => {
     setCurrentView('explorer');
     setCurrentPath('C:\\Portfolio\\');
+    setSelectedEpisode(null);
+    setSelectedCharacterInfo(null);
   };
 
   // "Up" walks one level out: character page -> its parent folder -> desktop.
@@ -1031,7 +1066,102 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
     );
   };
 
+  // Full-episode streaming is not live yet. This notice is reused everywhere
+  // so visitors know the archive will grow into a real episode player.
+  const FutureEpisodesNotice = () => (
+    <div
+      className="rounded-lg border-2 border-[#3c5a37] bg-[#f4f7e2] px-4 py-3 flex items-start gap-3"
+      data-testid="future-episodes-notice"
+    >
+      <TbPlayerPlayFilled size={20} className="text-[#8a6d1a] shrink-0 mt-0.5" />
+      <p className="text-[#223c27] text-sm font-bold leading-relaxed">
+        {language === 'ar'
+          ? 'قريباً: سيتم نشر الحلقات الكاملة وبثها مباشرة هنا. حالياً هذا الأرشيف يحتوي على أسماء الحلقات وتواريخ العرض والملخصات فقط.'
+          : 'Coming soon: the full episodes will be published and streamed live right here. For now this archive holds every episode title, air date, production code and summary.'}
+      </p>
+    </div>
+  );
+
+  const openEpisode = (ep: WikiEpisode) => {
+    setSelectedCharacterInfo(null);
+    setSelectedEpisode(ep);
+    setCurrentView('information');
+    setCurrentPath(`C:\\Portfolio\\Information\\Episodes\\S${ep.season}E${ep.episode ?? '?'}\\`);
+  };
+
+  const renderEpisodeView = (ep: WikiEpisode) => {
+    const title = ep.title || 'Untitled episode';
+    const spoken = `${title}. Season ${ep.season}, episode ${ep.episode ?? 'unknown'}. Aired ${ep.airDate || 'unknown date'}. ${ep.summary || ''}`;
+    return (
+      <div className="h-full overflow-y-auto custom-scrollbar p-4 sm:p-6">
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-[#2f4a2d] rounded-lg px-4 py-3 flex items-center gap-3 shadow mb-4">
+            <TbMovie size={24} className="text-[#f2c94c] shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[11px] font-black text-[#f2c94c] uppercase tracking-widest">
+                Season {ep.season} / Episode {ep.episode ?? '?'} / #{ep.episodeOverall ?? '?'}
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-[#f5e9c8] truncate">{title}</h2>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <button
+              type="button"
+              onClick={() => {
+                stopVoice();
+                setSelectedEpisode(null);
+                setCurrentView('information');
+                setCurrentPath('C:\\Portfolio\\Information\\');
+              }}
+              className="flex items-center gap-2 text-[#2f4a2d] font-bold rounded-full px-4 py-2 border-2 border-[#3c5a37] min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
+              data-testid="episode-back-to-archive"
+            >
+              <TbArrowLeft size={18} />
+              <span>{language === 'ar' ? 'رجوع للأرشيف' : 'Back to archive'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => speakText(spoken, language === 'ar' ? 'ar' : 'en')}
+              className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] rounded-full px-5 py-2 min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
+              data-testid="episode-listen"
+            >
+              <TbVolume size={18} />
+              <span>{language === 'ar' ? 'اسمع BMO' : 'Hear BMO'}</span>
+            </button>
+          </div>
+
+          <div className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow">
+            <div className="bg-[#e9efcf] p-4 sm:p-6">
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                {[
+                  { label: language === 'ar' ? 'تاريخ العرض' : 'Air date', value: ep.airDate || '—' },
+                  { label: language === 'ar' ? 'كود الإنتاج' : 'Production code', value: ep.prodCode || '—' },
+                  { label: language === 'ar' ? 'الموسم' : 'Season', value: String(ep.season) },
+                ].map((row) => (
+                  <div key={row.label} className="bg-[#2f4a2d] rounded-lg p-3 text-center">
+                    <dt className="text-[#f2c94c] text-[11px] font-bold mb-1">{row.label}</dt>
+                    <dd className="text-[#f5e9c8] font-black text-sm">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h3 className="text-lg font-black text-[#2f4a2d] mb-2">{language === 'ar' ? 'قصة الحلقة' : 'Episode story'}</h3>
+              <p className="text-[#223c27] leading-relaxed font-semibold whitespace-pre-line mb-5" data-testid="episode-summary">
+                {ep.summary || (language === 'ar' ? 'الملخص غير متوفر بعد.' : 'A summary is not available yet.')}
+              </p>
+
+              <FutureEpisodesNotice />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderInformationView = () => {
+
+    if (selectedEpisode) return renderEpisodeView(selectedEpisode);
 
     return (
       <div className="h-full overflow-y-auto custom-scrollbar p-4 sm:p-6">
@@ -1233,36 +1363,46 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
               </div>
             </button>
 
-            /* Character files grid */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Object.entries(characterInfo).map(([key]) => {
-                const characterSlug = key as CharacterSlug;
-                const name = getCharacterName(characterSlug);
-                const description = getCharacterDescription(characterSlug);
-                const FileIcon = characterInfo[characterSlug].icon;
+            /* Character files grid - every archive character, not just the originals */
+            <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
+              <TbUsers size={18} className="text-[#f2c94c]" />
+              <h4 className="text-lg font-black text-[#f5e9c8]">Character Files</h4>
+              <span className="text-[#f2c94c] text-xs font-bold">{Object.keys(WIKI_CHARACTERS).length} characters</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="information-character-grid">
+              {(Object.keys(WIKI_CHARACTERS) as string[]).map((slug) => {
+                const name = getCharacterName(slug);
+                const description = getCharacterDescription(slug);
+                const FileIcon = characterInfo[slug as CharacterSlug]?.icon ?? TbRobot;
+                const count = (WIKI_CHARACTERS as any)[slug]?.gallery?.length ?? 0;
 
                 return (
                   <button
-                    key={key}
-                    onClick={() => setSelectedCharacterInfo(characterSlug)}
+                    key={slug}
+                    onClick={() => {
+                      setSelectedEpisode(null);
+                      setSelectedCharacterInfo(slug);
+                      setCurrentView('information');
+                      setCurrentPath(`C:\\Portfolio\\Information\\${name}\\`);
+                    }}
                     className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37] min-h-[44px]"
-                    data-testid={`character-${key}`}
+                    data-testid={`information-character-${slug}`}
                   >
                     <div className="bg-[#2f4a2d] px-3 py-2 flex items-center gap-2">
                       <FileIcon size={18} className="text-[#f2c94c] shrink-0" />
                       <span className="font-black text-[#f5e9c8] truncate">{name}</span>
+                      <span className="ms-auto text-[10px] font-bold text-[#f2c94c] shrink-0">{count} pics</span>
                     </div>
                     <div className="bg-[#eef2d8] p-4 flex gap-3">
                       <span className="w-20 h-20 shrink-0 rounded-lg overflow-hidden border-2 border-[#3c5a37] bg-[#cfdcb2] flex items-center justify-center">
                         <img
-                          src={getCharacterMainImage(key)}
+                          src={getCharacterMainImage(slug)}
                           alt={name}
                           className="w-full h-full object-contain"
                           loading="lazy" decoding="async"
                           width="80"
                           height="80"
                           onError={(e) => {
-                            // Fallback to name initial if image fails
                             const target = e.target as HTMLImageElement;
                             target.style.display = 'none';
                             const parent = target.parentElement;
@@ -1272,11 +1412,56 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           }}
                         />
                       </span>
-                      <span className="text-[#3c4a33] text-sm font-semibold leading-relaxed min-w-0">
-                        {stripEmojis(description).substring(0, 110)}...
+                      <span className="text-[#3c4a33] text-sm font-semibold leading-relaxed min-w-0 line-clamp-4">
+                        {stripEmojis(description).substring(0, 140)}...
                       </span>
                     </div>
                   </button>
+                );
+              })}
+            </div>
+
+            /* Episode archive - every episode opens its own detail page */
+            <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3 mt-8">
+              <TbBook size={18} className="text-[#f2c94c]" />
+              <h4 className="text-lg font-black text-[#f5e9c8]">Episode Archive</h4>
+              <span className="text-[#f2c94c] text-xs font-bold">{WIKI_EPISODES.length} episodes</span>
+            </div>
+            <div className="mb-4">
+              <FutureEpisodesNotice />
+            </div>
+            <div className="space-y-3" data-testid="information-episode-archive">
+              {Array.from(new Set(WIKI_EPISODES.map(e => e.season))).sort((a,b)=>a-b).map((season) => {
+                const eps = WIKI_EPISODES.filter(e => e.season === season);
+                return (
+                  <details key={season} className="rounded-lg border-2 border-[#3c5a37] bg-[#eef2d8] overflow-hidden">
+                    <summary className="cursor-pointer px-4 py-3 font-black text-[#223c27] bg-[#dfe8c8] hover:bg-[#d2dfb3] min-h-[44px]">
+                      Season {season} <span className="text-[#5c7355] text-sm font-bold">({eps.length} episodes)</span>
+                    </summary>
+                    <div className="divide-y divide-[#c9d8ae]">
+                      {eps.map((ep) => (
+                        <button
+                          key={`${ep.season}-${ep.episodeOverall}-${ep.title}`}
+                          type="button"
+                          onClick={() => openEpisode(ep)}
+                          className="w-full text-start px-4 py-3 hover:bg-white/60 transition-colors min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3c5a37]"
+                          data-testid={`information-episode-${ep.season}-${ep.episode ?? ep.episodeOverall}`}
+                        >
+                          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}</span>
+                            <span className="font-black text-[#223c27]">{ep.title}</span>
+                            {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
+                            <span className="ms-auto text-[11px] font-black text-[#8a6d1a]">OPEN ›</span>
+                          </div>
+                          {ep.summary ? (
+                            <p className="mt-1 text-sm text-[#2c4229] leading-relaxed line-clamp-2">{ep.summary}</p>
+                          ) : (
+                            <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available yet.</p>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </details>
                 );
               })}
             </div>
@@ -1336,6 +1521,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 key={slug}
                 onClick={() => {
                   void playCharacterRealVoice(slug as any);
+                  setSelectedEpisode(null);
                   setSelectedCharacterInfo(slug as any);
                   setCurrentView('information');
                   setCurrentPath(`C:\\Portfolio\\Wiki\\${name}\\`);
@@ -1360,6 +1546,9 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
           <h4 className="text-lg font-black text-[#f5e9c8]">Episode Guide</h4>
           <span className="text-[#f2c94c] text-xs font-bold">{WIKI_EPISODES.length} episodes / {seasons.length} seasons</span>
         </div>
+        <div className="mb-4">
+          <FutureEpisodesNotice />
+        </div>
         <div className="space-y-4 mb-8">
           {seasons.map((season) => {
             const eps = WIKI_EPISODES.filter(e => e.season === season);
@@ -1370,14 +1559,21 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 </summary>
                 <div className="divide-y divide-[#c9d8ae]">
                   {eps.map((ep) => (
-                    <div key={`${ep.season}-${ep.episodeOverall}-${ep.title}`} className="px-4 py-3">
+                    <button
+                      key={`${ep.season}-${ep.episodeOverall}-${ep.title}`}
+                      type="button"
+                      onClick={() => openEpisode(ep)}
+                      className="w-full text-start px-4 py-3 hover:bg-white/60 transition-colors min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3c5a37]"
+                      data-testid={`wiki-episode-${ep.season}-${ep.episode ?? ep.episodeOverall}`}
+                    >
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}{ep.episodeOverall ? ` / #${ep.episodeOverall}` : ''}</span>
                         <span className="font-black text-[#223c27]">{ep.title}</span>
                         {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
+                        <span className="ms-auto text-[11px] font-black text-[#8a6d1a]">OPEN ›</span>
                       </div>
-                      {ep.summary ? <p className="mt-1 text-sm text-[#2c4229] leading-relaxed">{ep.summary}</p> : <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available in local data yet.</p>}
-                    </div>
+                      {ep.summary ? <p className="mt-1 text-sm text-[#2c4229] leading-relaxed line-clamp-2">{ep.summary}</p> : <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available in local data yet.</p>}
+                    </button>
                   ))}
                 </div>
               </details>
@@ -2315,6 +2511,63 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
     );
   }
 
+  // Retro BMO menu bar: every entry is real and opens an in-app view.
+  const menuGroups: {
+    label: string;
+    items: { label: string; action: () => void }[];
+  }[] = [
+    {
+      label: 'FILE',
+      items: [
+        { label: fs['folder.information'], action: () => openView('information', 'C:\\Portfolio\\Information\\') },
+        { label: 'Wiki Archive', action: () => openView('wiki', 'C:\\Portfolio\\Wiki\\') },
+        { label: fs['folder.videos'], action: () => openView('videos') },
+        { label: fs['desktop.closeExplorer'], action: () => {
+          const audio = new Audio(bmoCloseSound);
+          audio.volume = 0.3;
+          audio.play().catch(() => {});
+          onBack?.();
+        } },
+      ],
+    },
+    {
+      label: 'EDIT',
+      items: [
+        { label: fs['search.title'], action: () => openView('google-search') },
+        { label: fs['folder.chat'], action: () => openView('chat') },
+        { label: 'BMO Vision', action: () => openView('vision') },
+        { label: 'BMO Library', action: () => openView('documents') },
+      ],
+    },
+    {
+      label: 'VIEW',
+      items: [
+        { label: fs['folder.games'], action: () => openView('games') },
+        { label: fs['folder.music'], action: () => openView('music') },
+        { label: fs['folder.images'], action: () => openView('images') },
+        { label: fs['folder.videos'], action: () => openView('videos') },
+        { label: fs['folder.tools'], action: () => openView('tools') },
+      ],
+    },
+    {
+      label: 'WINDOW',
+      items: [
+        { label: 'Desktop', action: () => openView('explorer', 'C:\\Portfolio\\') },
+        { label: 'Wiki', action: () => openView('wiki', 'C:\\Portfolio\\Wiki\\') },
+        { label: fs['story.title'], action: () => openView('story', 'C:\\Portfolio\\Information\\Story\\') },
+        { label: fs['folder.contact'], action: () => openView('contact') },
+      ],
+    },
+    {
+      label: 'HELP',
+      items: [
+        { label: 'Meet BMO', action: () => openView('story', 'C:\\Portfolio\\Information\\Story\\') },
+        { label: 'Episode Archive', action: () => openView('information', 'C:\\Portfolio\\Information\\') },
+        { label: 'Wiki Characters', action: () => openView('wiki', 'C:\\Portfolio\\Wiki\\') },
+      ],
+    },
+  ];
+
   return (
     <>
        <div
@@ -2330,11 +2583,37 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
              <span>BMO</span>
           </div>
            <div className="bmo-desktop-menu-items" aria-label="Desktop menu">
-             <button type="button">FILE</button>
-             <button type="button">EDIT</button>
-             <button type="button">VIEW</button>
-             <button type="button">WINDOW</button>
-             <button type="button">HELP</button>
+             {menuGroups.map((group) => (
+               <div key={group.label} className="relative" data-bmo-menu>
+                 <button
+                   type="button"
+                   aria-haspopup="menu"
+                   aria-expanded={openMenu === group.label}
+                   onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
+                   className={openMenu === group.label ? 'bmo-menu-open' : undefined}
+                 >
+                   {group.label}
+                 </button>
+                 {openMenu === group.label && (
+                   <div
+                     role="menu"
+                     className="absolute start-0 top-full z-[60] mt-1 min-w-[210px] rounded-lg border-2 border-[#2f4a2d] bg-[#eef2d8] py-1 shadow-2xl"
+                   >
+                     {group.items.map((item) => (
+                       <button
+                         key={item.label}
+                         type="button"
+                         role="menuitem"
+                         onClick={item.action}
+                         className="block w-full px-4 py-2.5 text-start text-xs font-black text-[#223c27] hover:bg-[#f2c94c] focus:bg-[#f2c94c] outline-none min-h-[40px]"
+                       >
+                         {item.label}
+                       </button>
+                     ))}
+                   </div>
+                 )}
+               </div>
+             ))}
            </div>
            <div className="bmo-desktop-actions">
             <LanguageSwitcher />
