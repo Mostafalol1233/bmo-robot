@@ -2432,6 +2432,10 @@
     padding: 5.6rem 0.75rem 7.6rem;
   }
 
+  .zip-bmo-brand {
+    right: 5.6rem;
+  }
+
   .zip-bmo-brand-mark {
     font-size: 1.35rem;
   }
@@ -2441,15 +2445,27 @@
     letter-spacing: 0.16em;
   }
 
+  .zip-bmo-controls {
+    top: 0.7rem;
+    right: 0.7rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .zip-bmo-controls button {
+    padding: 0;
+  }
+
   .zip-bmo-instruction {
-    top: 4.6rem;
+    top: 5.3rem;
     padding: 0 1rem;
     font-size: 0.55rem;
   }
 
   .zip-bmo-brand-credit {
-    max-width: 240px;
+    max-width: none;
     font-size: 0.4rem;
+    line-height: 1.25;
   }
 
   .zip-bmo-stage {
@@ -2465,6 +2481,11 @@
   .zip-bmo-actions button {
     padding: 0 0.85rem;
     font-size: 0.6rem;
+  }
+
+  /* The install-app pill floats over this line on phones, so drop it. */
+  .zip-bmo-start-hint {
+    display: none;
   }
 }
 
@@ -2689,6 +2710,36 @@ body {
 }
 
 @media (max-width: 640px) {
+  /* The five menu words plus the language switcher need more width than a
+     phone has. Let the strip wrap instead of clipping AR / EXIT off-screen. */
+  .bmo-desktop-menubar {
+    flex-wrap: wrap;
+    gap: 0.28rem 0.5rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .bmo-desktop-brand {
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .bmo-desktop-menu-items {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.7rem;
+  }
+
+  .bmo-desktop-menu-items button {
+    min-height: 32px;
+    padding: 0 0.1rem;
+  }
+
+  .bmo-desktop-actions {
+    margin-inline-start: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
   /* Decorative loops in the arcade repaint every frame; skip them on phones. */
   .bmo-game-stage .animate-spin,
   .bmo-game-stage .animate-bounce {

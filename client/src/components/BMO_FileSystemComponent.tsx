@@ -2334,7 +2334,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 <img src="/games/bmo.jpg" alt="BMO" className="h-9 w-9 shrink-0 rounded-xl border-2 border-cyan-400/60 object-cover" decoding="async" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[10px] font-black uppercase tracking-[0.3em] text-cyan-300/80">BMO ARCADE CONSOLE</p>
-                  <p className="truncate text-sm font-bold text-white/80">Insert a cartridge and play</p>
+                  <p className="text-xs font-bold leading-snug text-white/80 sm:text-sm">Insert a cartridge and play</p>
                 </div>
                 <span className="hidden shrink-0 rounded-full border border-cyan-400/50 bg-black/60 px-3 py-1 text-[10px] font-black text-cyan-200 sm:inline-block">
                   {VISIBLE_ARCADE_GAMES.length} GAMES
@@ -2342,7 +2342,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
               </div>
               {/* Retro header with neon effect */}
               <div className="text-center mb-8">
-                <h1 className="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-400 to-yellow-400 animate-pulse font-mono tracking-wider">
+                <h1 className="mb-4 break-words bg-gradient-to-r from-cyan-400 via-pink-400 to-yellow-400 bg-clip-text font-mono text-2xl font-bold tracking-normal text-transparent animate-pulse sm:text-4xl sm:tracking-wider">
                   ◄ {fs['games.title']} ►
                 </h1>
                 <div className="flex justify-center items-center gap-4 mb-4">

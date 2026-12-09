@@ -271,10 +271,10 @@ export default function BMO_IntegratedPortfolio() {
             await prompt.userChoice.catch(() => undefined);
           }}
           data-testid="install-app"
-          className="fixed bottom-3 left-3 z-[70] flex min-h-[44px] items-center gap-2 rounded-full border-[3px] border-[#065f57] bg-[#2dd4bf] px-4 text-[11px] font-black uppercase tracking-wider text-[#06322b] shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300"
+          className="fixed bottom-3 left-3 z-[70] flex min-h-[44px] items-center gap-2 rounded-full border-[3px] border-[#065f57] bg-[#2dd4bf] px-4 text-[11px] font-black uppercase tracking-wider text-[#06322b] shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-300 max-[420px]:w-14 max-[420px]:justify-center max-[420px]:px-0"
         >
           <TbDownload size={16} />
-          INSTALL APP
+          <span className="max-[420px]:sr-only">INSTALL APP</span>
         </button>
       )}
 
