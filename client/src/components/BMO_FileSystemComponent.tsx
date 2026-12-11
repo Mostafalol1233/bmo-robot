@@ -11,7 +11,7 @@ import { WIKI_CHARACTERS } from '@/lib/wiki-content';
 import { WIKI_EPISODES } from '@/lib/wiki-episodes';
 import type { WikiEpisode } from '@/lib/wiki-episodes';
 import { getEpisodeImage } from '@/lib/wiki-episode-images';
-import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY, onVoiceLoadingChange } from '@/lib/bmo-voice';
+import { speakCharacter, speakText, speakStory, speakEpisode, stopVoice, playCharacterRealVoice, BMO_STORY, onVoiceLoadingChange } from '@/lib/bmo-voice';
 import { PREMIUM_GAMES } from '@/lib/premium-games';
 
 // Every playable screen is split into its own chunk. Opening the desktop no
@@ -1163,7 +1163,6 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
   const renderEpisodeView = (ep: WikiEpisode) => {
     const title = ep.title || 'Untitled episode';
     const image = getEpisodeImage(ep);
-    const spoken = `${title}. Season ${ep.season}, episode ${ep.episode ?? 'unknown'}. Aired ${ep.airDate || 'unknown date'}. ${ep.summary || ''}`;
     return (
       <div className="h-full overflow-y-auto custom-scrollbar p-4 sm:p-6">
         <div className="max-w-3xl mx-auto">
@@ -1194,7 +1193,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
             </button>
             <button
               type="button"
-              onClick={() => speakText(spoken, language === 'ar' ? 'ar' : 'en')}
+              onClick={() => speakEpisode(ep, language === 'ar' ? 'ar' : 'en')}
               disabled={voiceLoading}
               className="flex items-center gap-2 text-[#12240f] font-black text-sm bg-[#f2c94c] hover:bg-[#ffd94d] disabled:opacity-80 disabled:cursor-wait rounded-full px-5 py-2 min-h-[48px] outline-none focus-visible:ring-2 focus-visible:ring-[#8a6d1a]"
               data-testid="episode-listen"

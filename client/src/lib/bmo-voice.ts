@@ -7,6 +7,9 @@
 //
 // Only the public voice MODEL id lives here. The secret API key NEVER
 // touches the client - it stays in FISH_API_KEY on the server.
+import { getEpisodeAudio } from './wiki-episode-audio';
+import type { WikiEpisode } from './wiki-episodes';
+
 export const FISH_VOICE_ID = '94b4570683534e37993fdffbd47d084b';
 
 // Real public Fish Audio models for each friend, verified against
@@ -487,6 +490,31 @@ export async function speakText(text: string, lang: VoiceLang, voiceId: string =
   for (const chunk of splitForSpeech(text)) {
     await speakChunk(chunk, lang, voiceId);
   }
+}
+
+/**
+ * Narrate an episode. Uses the pre-generated studio file from
+ * /voice/episode/ when it exists (instant), otherwise generates live.
+ */
+export async function speakEpisode(
+  ep: Pick<WikiEpisode, 'season' | 'title' | 'episode' | 'airDate' | 'summary'>,
+  lang: VoiceLang,
+): Promise<void> {
+  const file = getEpisodeAudio(ep);
+  if (file) {
+    setVoiceLoading(true);
+    try {
+      await playUrl(file, () => setVoiceLoading(false));
+      return;
+    } catch {
+      /* fall through to live voice */
+    } finally {
+      setVoiceLoading(false);
+    }
+  }
+  const title = ep.title || 'Untitled episode';
+  const spoken = `${title}. Season ${ep.season}, episode ${ep.episode ?? 'unknown'}. Aired ${ep.airDate || 'unknown date'}. ${ep.summary || ''}`;
+  await speakText(spoken, lang);
 }
 
 /**

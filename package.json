@@ -10,6 +10,7 @@
     "build:client": "node scripts/export-wiki-data.mjs && vite build",
     "data:export": "node scripts/export-wiki-data.mjs",
     "gen:voices": "node scripts/gen-voices.mjs",
+    "gen:episode-voices": "node scripts/gen-episode-voices.mjs",
     "songs:add": "node scripts/add-song.mjs",
     "sync:lore": "node scripts/sync-lore.mjs",
     "start": "NODE_ENV=production node dist/index.js",
