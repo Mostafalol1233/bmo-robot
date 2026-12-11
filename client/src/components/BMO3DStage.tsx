@@ -194,6 +194,7 @@ export default function BMO3DStage({
       dispose: () => {
         cancelAnimationFrame(frame);
         window.removeEventListener('resize', applyCamera);
+        document.removeEventListener('visibilitychange', onVisibility);
         resizeObserver.disconnect();
         canvas.removeEventListener('pointerdown', onPointerDown);
         canvas.removeEventListener('pointermove', onPointerMove);
@@ -289,6 +290,19 @@ export default function BMO3DStage({
       renderer.render(scene, camera);
     };
     frame = requestAnimationFrame(animate);
+
+    // Stop rendering while the tab is in the background: no wasted CPU/GPU
+    // and no animation backlog when the user comes back.
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!frame && !disposed) {
+        clock.getDelta();
+        frame = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     loader.load(

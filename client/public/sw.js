@@ -6,7 +6,7 @@
  * API calls, cross-origin requests and range (audio/video) requests are never
  * cached so chat, vision and media streaming keep working normally.
  */
-const CACHE = 'bmo-shell-v3';
+const CACHE = 'bmo-shell-v4';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -16,6 +16,11 @@ const APP_SHELL = [
   '/icon-512.png',
   '/apple-touch-icon.png',
 ];
+
+// Large game/song assets are served by the HTTP cache instead, so one game or
+// song session cannot fill the service worker storage and slow the PWA down.
+const SKIP_PREFIXES = ['/songs/', '/licensed/'];
+const MAX_CACHED_BYTES = 2 * 1024 * 1024;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -43,6 +48,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  if (SKIP_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) return;
   if (request.headers.has('range')) return;
 
   if (request.mode === 'navigate') {
@@ -62,7 +68,8 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok && response.type === 'basic') {
+        const size = Number(response.headers.get('content-length') || 0);
+        if (response.ok && response.type === 'basic' && size <= MAX_CACHED_BYTES) {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
         }

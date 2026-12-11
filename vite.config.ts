@@ -43,6 +43,11 @@ export default defineConfig({
     port: PORT,
     strictPort: true,
     host: true,
+    watch: {
+      // Large media folders are served on demand; excluding them keeps the dev
+      // watcher from indexing ~1,100 files / 220 MB at startup.
+      ignored: ['**/public/voice/**', '**/public/songs/**', '**/public/licensed/**', '**/public/episodes/**'],
+    },
     hmr: {
       port: PORT,
       clientPort: PORT,

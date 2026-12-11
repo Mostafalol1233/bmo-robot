@@ -1,6 +1,7 @@
 // POST /api/voice - Vercel serverless twin of the Express route in
 // server/routes.ts (used in production; Express serves local dev).
 // Env: FISH_API_KEY (required for Fish Audio, never exposed to the client).
+import { getCachedVoice, setCachedVoice, voiceCacheKey } from '../shared/voice-cache';
 
 async function readBody(req: any) {
   let body: any = req.body;
@@ -35,6 +36,14 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'text is required' });
     }
     const clean = text.replace(/\s+/g, ' ').trim().slice(0, 800);
+    const resolvedVoice = voiceId || '94b4570683534e37993fdffbd47d084b';
+    const cacheKey = voiceCacheKey(clean, resolvedVoice);
+    const cached = await getCachedVoice(cacheKey);
+    if (cached) {
+      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Content-Length', cached.length.toString());
+      return res.status(200).send(cached);
+    }
 
     const fishRes = await fetch('https://api.fish.audio/v1/tts', {
       method: 'POST',
@@ -45,10 +54,10 @@ export default async function handler(req: any, res: any) {
       },
       body: JSON.stringify({
         text: clean,
-        reference_id: voiceId || '94b4570683534e37993fdffbd47d084b',
+        reference_id: resolvedVoice,
         format: 'mp3',
-        mp3_bitrate: 128,
-        latency: 'normal',
+        mp3_bitrate: 64,
+        latency: 'low',
       }),
     });
 
@@ -59,6 +68,11 @@ export default async function handler(req: any, res: any) {
     }
 
     const buf = Buffer.from(await fishRes.arrayBuffer());
+    if (!buf.length) {
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(502).json({ error: 'voice generation failed' });
+    }
+    setCachedVoice(cacheKey, buf);
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Content-Length', buf.length.toString());
     res.status(200).send(buf);

@@ -7,7 +7,6 @@
 //
 // Only the public voice MODEL id lives here. The secret API key NEVER
 // touches the client - it stays in FISH_API_KEY on the server.
-import { getEpisodeAudio } from './wiki-episode-audio';
 import type { WikiEpisode } from './wiki-episodes';
 
 export const FISH_VOICE_ID = '94b4570683534e37993fdffbd47d084b';
@@ -333,6 +332,7 @@ export async function playCatchphrase(id: CatchphraseId, lang: VoiceLang = 'en')
 }
 
 let current: HTMLAudioElement | null = null;
+let speechGeneration = 0;
 const blobCache = new Map<string, string>();
 const speechListeners = new Set<(speaking: boolean) => void>();
 const voiceLoadingListeners = new Set<(loading: boolean) => void>();
@@ -375,11 +375,12 @@ function stopAudio() {
 }
 
 export function stopVoice() {
+  speechGeneration += 1;
   stopAudio();
   setVoiceLoading(false);
 }
 
-function playUrl(url: string, onStarted?: () => void): Promise<void> {
+function playUrl(url: string, onStarted?: () => void): Promise<'ended' | 'stopped'> {
   return new Promise((resolve, reject) => {
     stopAudio();
     const audio = new Audio(url);
@@ -388,7 +389,14 @@ function playUrl(url: string, onStarted?: () => void): Promise<void> {
     audio.onended = () => {
       if (current === audio) current = null;
       notifySpeaking(false);
-      resolve();
+      resolve('ended');
+    };
+    // stopAudio() clears src, which fires "emptied". Resolve instead of
+    // leaving the caller waiting forever (this used to hang the speech loop).
+    audio.onemptied = () => {
+      if (current === audio) current = null;
+      notifySpeaking(false);
+      resolve('stopped');
     };
     audio.onerror = () => {
       if (current === audio) current = null;
@@ -415,6 +423,11 @@ async function fishVoice(text: string, voiceId: string = FISH_VOICE_ID): Promise
       ? '[angry]'
       : sum % 2 === 0 ? '[happy]' : '[soft tone]';
     const spoken = /\[[a-z ]+\]/i.test(text) ? text : `${mood} ${text}`;
+    const storageKey = voiceStorageKey(spoken, voiceId);
+
+    const stored = await readStoredVoice(storageKey);
+    if (stored) return stored;
+
     const res = await fetch('/api/voice', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -423,10 +436,59 @@ async function fishVoice(text: string, voiceId: string = FISH_VOICE_ID): Promise
     if (!res.ok) return null;
     const buf = await res.arrayBuffer();
     if (!buf.byteLength) return null;
-    const url = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
-    return url;
+    void storeVoice(storageKey, buf);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
   } catch {
     return null;
+  }
+}
+
+// Generated speech is kept in Cache Storage, so the same line is instant even
+// after a reload. The cache is trimmed so it cannot grow without limit.
+const VOICE_CACHE = 'bmo-fish-voice-v1';
+const VOICE_CACHE_LIMIT = 60;
+
+function voiceStorageKey(text: string, voiceId: string): string {
+  let a = 5381;
+  let b = 52711;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    a = ((a << 5) + a + code) | 0;
+    b = ((b << 5) + b + code * 31) | 0;
+  }
+  return `${voiceId}-${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}-${text.length}`;
+}
+
+function voiceCacheUrl(key: string): string {
+  return new URL(`/__bmo-voice/${key}.mp3`, location.origin).href;
+}
+
+async function readStoredVoice(key: string): Promise<string | null> {
+  if (typeof caches === 'undefined') return null;
+  try {
+    const cache = await caches.open(VOICE_CACHE);
+    const hit = await cache.match(voiceCacheUrl(key));
+    if (!hit) return null;
+    return URL.createObjectURL(await hit.blob());
+  } catch {
+    return null;
+  }
+}
+
+async function storeVoice(key: string, buffer: ArrayBuffer): Promise<void> {
+  if (typeof caches === 'undefined') return;
+  try {
+    const cache = await caches.open(VOICE_CACHE);
+    await cache.put(
+      voiceCacheUrl(key),
+      new Response(buffer, { headers: { 'Content-Type': 'audio/mpeg' } }),
+    );
+    const keys = await cache.keys();
+    for (let i = 0; i < keys.length - VOICE_CACHE_LIMIT; i += 1) {
+      await cache.delete(keys[i]);
+    }
+  } catch {
+    /* storage full or blocked - live playback still works */
   }
 }
 
@@ -454,41 +516,73 @@ function splitForSpeech(text: string, max = 450): string[] {
   }
   if (buffer) pieces.push(buffer);
 
-  return pieces.flatMap((piece) =>
+  const chunks = pieces.flatMap((piece) =>
     piece.length > max ? (piece.match(new RegExp(`.{1,${max}}`, 'g')) ?? [piece]) : [piece],
   );
+
+  // Long single replies start speaking after the first sentence instead of
+  // waiting for the whole 400+ character clip to be synthesised.
+  if (chunks.length === 1 && chunks[0].length > 220) {
+    const match = chunks[0].match(/^(.{30,200}?[.!?؟])\s+([\s\S]+)$/);
+    if (match) return [match[1], match[2]];
+  }
+  return chunks;
 }
 
-async function speakChunk(clean: string, lang: VoiceLang, voiceId: string): Promise<void> {
-  const key = `${voiceId}:${lang}:${hashText(clean)}`;
-  setVoiceLoading(true);
-  try {
-    const cached = blobCache.get(key);
-    if (cached) {
-      try {
-        await playUrl(cached, () => setVoiceLoading(false));
-        return;
-      } catch {
-        blobCache.delete(key);
-      }
-    }
-    const url = await fishVoice(clean, voiceId);
-    if (!url) return; // Beemo only - never a fallback voice
-    blobCache.set(key, url);
-    try {
-      await playUrl(url, () => setVoiceLoading(false));
-    } catch {
-      blobCache.delete(key);
-    }
-  } finally {
-    setVoiceLoading(false);
+const BLOB_CACHE_LIMIT = 40;
+
+function rememberBlob(key: string, url: string) {
+  blobCache.delete(key);
+  blobCache.set(key, url);
+  while (blobCache.size > BLOB_CACHE_LIMIT) {
+    const oldestKey = blobCache.keys().next().value as string | undefined;
+    if (!oldestKey) break;
+    const oldestUrl = blobCache.get(oldestKey);
+    // Never revoke the clip that is playing right now.
+    if (oldestUrl && current?.src === oldestUrl) break;
+    blobCache.delete(oldestKey);
+    if (oldestUrl) URL.revokeObjectURL(oldestUrl);
   }
+}
+
+async function chunkUrl(clean: string, lang: VoiceLang, voiceId: string): Promise<string | null> {
+  const key = `${voiceId}:${lang}:${hashText(clean)}`;
+  const cached = blobCache.get(key);
+  if (cached) return cached;
+  const url = await fishVoice(clean, voiceId);
+  if (url) rememberBlob(key, url);
+  return url;
 }
 
 /** Speak any text with the Beemo voice (or a friend's voice) - silent if unavailable. */
 export async function speakText(text: string, lang: VoiceLang, voiceId: string = FISH_VOICE_ID): Promise<void> {
-  for (const chunk of splitForSpeech(text)) {
-    await speakChunk(chunk, lang, voiceId);
+  const chunks = splitForSpeech(text);
+  if (!chunks.length) return;
+  const generation = ++speechGeneration;
+  setVoiceLoading(true);
+  try {
+    // Fetch chunk 2 while chunk 1 is already playing: long answers start sooner.
+    let pending = chunkUrl(chunks[0], lang, voiceId);
+    for (let i = 0; i < chunks.length; i += 1) {
+      const url = await pending;
+      pending = i + 1 < chunks.length
+        ? chunkUrl(chunks[i + 1], lang, voiceId)
+        : Promise.resolve(null);
+      if (generation !== speechGeneration) return;
+      if (!url) return; // Beemo only - never a fallback voice
+      let status: 'ended' | 'stopped' = 'ended';
+      try {
+        status = await playUrl(url, () => setVoiceLoading(false));
+      } catch {
+        blobCache.forEach((value, key) => {
+          if (value === url) blobCache.delete(key);
+        });
+        return;
+      }
+      if (status === 'stopped' || generation !== speechGeneration) return;
+    }
+  } finally {
+    setVoiceLoading(false);
   }
 }
 
@@ -500,6 +594,7 @@ export async function speakEpisode(
   ep: Pick<WikiEpisode, 'season' | 'title' | 'episode' | 'airDate' | 'summary'>,
   lang: VoiceLang,
 ): Promise<void> {
+  const { getEpisodeAudio } = await import('./wiki-episode-audio');
   const file = getEpisodeAudio(ep);
   if (file) {
     setVoiceLoading(true);

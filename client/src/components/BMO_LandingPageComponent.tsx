@@ -45,10 +45,16 @@ export default function BMO_LandingPageComponent({
   // the user can still tap to load 3D.
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection?.saveData);
-    const slow = /(^|-)2g/.test((navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType || '');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const saveData = Boolean(connection?.saveData);
+    const slow = /(^|-)2g/.test(connection?.effectiveType || '');
     const smallScreen = window.matchMedia('(max-width: 640px)').matches;
-    const shouldAuto = !(reduceMotion || saveData || slow || smallScreen);
+    // Low-RAM / low-core devices keep the lightweight landing page instead of
+    // spending hundreds of MB on a WebGL scene they cannot animate smoothly.
+    const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+    const cores = navigator.hardwareConcurrency ?? 8;
+    const weakDevice = deviceMemory <= 4 || cores <= 4;
+    const shouldAuto = !(reduceMotion || saveData || slow || smallScreen || weakDevice);
     setAuto3D(shouldAuto);
     if (!shouldAuto) return;
 

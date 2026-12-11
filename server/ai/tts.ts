@@ -1,4 +1,6 @@
 // Fish Audio TTS with BMO's cloned voice. Secret key stays server-side.
+import { getCachedVoice, setCachedVoice, voiceCacheKey } from '../../shared/voice-cache';
+
 export const FISH_VOICE_ID = '94b4570683534e37993fdffbd47d084b';
 
 export interface FishOptions {
@@ -14,6 +16,11 @@ export async function fishTts(text: string, options: FishOptions = {}): Promise<
   const clean = text.replace(/\s+/g, ' ').trim().slice(0, options.maxChars ?? 500);
   if (!clean) return null;
 
+  const voiceId = options.voiceId || process.env.FISH_VOICE_ID || FISH_VOICE_ID;
+  const cacheKey = voiceCacheKey(clean, voiceId);
+  const cached = await getCachedVoice(cacheKey);
+  if (cached) return cached;
+
   try {
     const response = await fetch('https://api.fish.audio/v1/tts', {
       method: 'POST',
@@ -24,9 +31,10 @@ export async function fishTts(text: string, options: FishOptions = {}): Promise<
       },
       body: JSON.stringify({
         text: clean,
-        reference_id: options.voiceId || process.env.FISH_VOICE_ID || FISH_VOICE_ID,
+        reference_id: voiceId,
         format: 'mp3',
-        mp3_bitrate: 128,
+        // 64 kbps is plenty for speech and downloads twice as fast as 128.
+        mp3_bitrate: 64,
         latency: options.latency ?? 'low',
         temperature: 0.75,
         top_p: 0.75,
@@ -38,7 +46,9 @@ export async function fishTts(text: string, options: FishOptions = {}): Promise<
       return null;
     }
     const buffer = Buffer.from(await response.arrayBuffer());
-    return buffer.byteLength ? buffer : null;
+    if (!buffer.byteLength) return null;
+    setCachedVoice(cacheKey, buffer);
+    return buffer;
   } catch (error) {
     console.error('[Fish TTS] error:', (error as Error)?.message ?? error);
     return null;

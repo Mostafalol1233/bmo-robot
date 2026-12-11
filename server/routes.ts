@@ -2,7 +2,7 @@ import type { Express, Request, Response } from 'express';
 import { createServer, type Server } from 'http';
 import { askBmo, brainStatus, hasVisionProvider, type BmoAskOptions } from './ai/brain';
 import { FALLBACK_REPLIES, normalizeLanguage, stripEmoji } from './ai/persona';
-import { fishTts, isVoiceConfigured, ttsDataUrl } from './ai/tts';
+import { fishTts, isVoiceConfigured } from './ai/tts';
 import { isValidImage, toTurns } from './ai/messages';
 import { documentContext, listDocuments, removeDocument, saveDocument } from './ai/documents';
 import { loreContext, searchLore } from './ai/lore';
@@ -231,9 +231,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       context: context || undefined,
     });
     const reply = stripEmoji(answer.reply) || FALLBACK_REPLIES[language];
+    // The client speaks the reply through bmo-voice.ts (and the camera panel
+    // only shows text), so generating audio here was wasted latency and memory.
     res.json({
       reply,
-      audioUrl: reply.length <= 500 && isVoiceConfigured() ? await ttsDataUrl(reply) : undefined,
       provider: answer.provider,
       model: answer.model,
       language,
