@@ -10,6 +10,7 @@ import { getFsStrings, stripEmojis, getCharExtra } from '@/lib/fs-i18n';
 import { WIKI_CHARACTERS } from '@/lib/wiki-content';
 import { WIKI_EPISODES } from '@/lib/wiki-episodes';
 import type { WikiEpisode } from '@/lib/wiki-episodes';
+import { getEpisodeImage } from '@/lib/wiki-episode-images';
 import { speakCharacter, speakText, speakStory, stopVoice, playCharacterRealVoice, BMO_STORY, onVoiceLoadingChange } from '@/lib/bmo-voice';
 import { PREMIUM_GAMES } from '@/lib/premium-games';
 
@@ -351,6 +352,27 @@ function KbhEmbedFrame({
         </button>
       </div>
     </div>
+  );
+}
+
+function EpisodeThumb({ ep }: { ep: WikiEpisode }) {
+  const image = getEpisodeImage(ep);
+  if (!image) {
+    return (
+      <div
+        className="aspect-video w-20 shrink-0 rounded border-2 border-[#3c5a37] bg-[#cfdcb2] sm:w-28"
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <img
+      src={image}
+      alt=""
+      className="aspect-video w-20 shrink-0 rounded border-2 border-[#3c5a37] bg-[#cfdcb2] object-cover sm:w-28"
+      loading="lazy"
+      decoding="async"
+    />
   );
 }
 
@@ -1140,6 +1162,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
 
   const renderEpisodeView = (ep: WikiEpisode) => {
     const title = ep.title || 'Untitled episode';
+    const image = getEpisodeImage(ep);
     const spoken = `${title}. Season ${ep.season}, episode ${ep.episode ?? 'unknown'}. Aired ${ep.airDate || 'unknown date'}. ${ep.summary || ''}`;
     return (
       <div className="h-full overflow-y-auto custom-scrollbar p-4 sm:p-6">
@@ -1184,6 +1207,29 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
 
           <div className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow">
             <div className="bg-[#e9efcf] p-4 sm:p-6">
+              {image ? (
+                <figure className="mb-5">
+                  <img
+                    src={image}
+                    alt={`${title} episode still`}
+                    className="aspect-video w-full rounded-lg border-2 border-[#3c5a37] bg-[#cfdcb2] object-cover"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <figcaption className="mt-1 text-[10px] font-bold text-[#5c7355]">
+                    Episode image via{' '}
+                    <a
+                      href="https://www.tvmaze.com/shows/82/adventure-time"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline"
+                    >
+                      TVMaze
+                    </a>{' '}
+                    / Adventure Time Wiki
+                  </figcaption>
+                </figure>
+              ) : null}
               <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
                 {[
                   { label: language === 'ar' ? 'تاريخ العرض' : 'Air date', value: ep.airDate || '—' },
@@ -1461,17 +1507,22 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           className="w-full text-start px-4 py-3 hover:bg-white/60 transition-colors min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3c5a37]"
                           data-testid={`information-episode-${ep.season}-${ep.episode ?? ep.episodeOverall}`}
                         >
-                          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}</span>
-                            <span className="font-black text-[#223c27]">{ep.title}</span>
-                            {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
-                            <span className="ms-auto text-[11px] font-black text-[#8a6d1a]">OPEN ›</span>
+                          <div className="flex items-start gap-3">
+                            <EpisodeThumb ep={ep} />
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}</span>
+                                <span className="font-black text-[#223c27]">{ep.title}</span>
+                                {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
+                                <span className="ms-auto text-[11px] font-black text-[#8a6d1a]">OPEN ›</span>
+                              </div>
+                              {ep.summary ? (
+                                <p className="mt-1 text-sm text-[#2c4229] leading-relaxed line-clamp-2">{ep.summary}</p>
+                              ) : (
+                                <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available yet.</p>
+                              )}
+                            </div>
                           </div>
-                          {ep.summary ? (
-                            <p className="mt-1 text-sm text-[#2c4229] leading-relaxed line-clamp-2">{ep.summary}</p>
-                          ) : (
-                            <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available yet.</p>
-                          )}
                         </button>
                       ))}
                     </div>
@@ -1628,13 +1679,18 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       className="w-full text-start px-4 py-3 hover:bg-white/60 transition-colors min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3c5a37]"
                       data-testid={`wiki-episode-${ep.season}-${ep.episode ?? ep.episodeOverall}`}
                     >
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}{ep.episodeOverall ? ` / #${ep.episodeOverall}` : ''}</span>
-                        <span className="font-black text-[#223c27]">{ep.title}</span>
-                        {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
-                        <span className="ms-auto text-[11px] font-black text-[#8a6d1a]">OPEN ›</span>
+                      <div className="flex items-start gap-3">
+                        <EpisodeThumb ep={ep} />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <span className="text-[11px] font-black text-[#5c7355]">S{ep.season}E{ep.episode ?? '?'}{ep.episodeOverall ? ` / #${ep.episodeOverall}` : ''}</span>
+                            <span className="font-black text-[#223c27]">{ep.title}</span>
+                            {ep.airDate ? <span className="text-[11px] font-bold text-[#6b7f63]">{ep.airDate}</span> : null}
+                            <span className="ms-auto text-[11px] font-black text-[#8a6d1a]">OPEN ›</span>
+                          </div>
+                          {ep.summary ? <p className="mt-1 text-sm text-[#2c4229] leading-relaxed line-clamp-2">{ep.summary}</p> : <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available in local data yet.</p>}
+                        </div>
                       </div>
-                      {ep.summary ? <p className="mt-1 text-sm text-[#2c4229] leading-relaxed line-clamp-2">{ep.summary}</p> : <p className="mt-1 text-xs text-[#6b7f63] italic">Summary not available in local data yet.</p>}
                     </button>
                   ))}
                 </div>
