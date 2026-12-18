@@ -4,7 +4,7 @@
 > It contains 80 image-backed characters, a 273-episode guide for seasons 1-10,
 > character stories narrated by BMO, arcade games, videos and a developer portfolio.
 
-Canonical site: https://bmo-robot.vercel.app/
+Canonical site: https://bmo.iammo.dev/
 Language: English and Arabic (the UI has an EN / AR switch)
 Content type: fan wiki + interactive portfolio. Not an official Cartoon Network site.
 
@@ -12,22 +12,22 @@ Content type: fan wiki + interactive portfolio. Not an official Cartoon Network 
 
 All files are public, static JSON and do not require JavaScript or authentication.
 
-- https://bmo-robot.vercel.app/wiki-data.json
+- https://bmo.iammo.dev/wiki-data.json
   Full archive: site metadata, counts, the complete `characters` object and
   the complete `episodes` array.
-- https://bmo-robot.vercel.app/wiki-characters.json
+- https://bmo.iammo.dev/wiki-characters.json
   Characters only: `{ site, characters }` where `characters` is keyed by slug.
-- https://bmo-robot.vercel.app/wiki-episodes.json
+- https://bmo.iammo.dev/wiki-episodes.json
   Episodes only: `{ site, episodes }`.
-- https://bmo-robot.vercel.app/wiki-search-index.json
+- https://bmo.iammo.dev/wiki-search-index.json
   Compact search index. `entries` is a flat array of characters and episodes
   with `type`, `name`/`title`, `summary`, `url`, and season/air-date fields.
 
 ### Live JSON search API
 
-- https://bmo-robot.vercel.app/api/wiki?q=marceline
-- https://bmo-robot.vercel.app/api/wiki?type=episode&season=5
-- https://bmo-robot.vercel.app/api/wiki?type=character&limit=10
+- https://bmo.iammo.dev/api/wiki?q=marceline
+- https://bmo.iammo.dev/api/wiki?type=episode&season=5
+- https://bmo.iammo.dev/api/wiki?type=character&limit=10
 
 Parameters: `q` (text), `type` (`character` or `episode`), `season` (number),
 `limit` (1-200, default 50). The response includes `total`, `count` and `results`.
@@ -60,7 +60,7 @@ Episode:
 
 ## How to search the human site
 
-1. Open https://bmo-robot.vercel.app/
+1. Open https://bmo.iammo.dev/
 2. Press ENTER BMO.
 3. Open the `Search` folder (or use EDIT > Search in the BMO menu).
 4. The search box covers all 80 characters and all 273 episodes.

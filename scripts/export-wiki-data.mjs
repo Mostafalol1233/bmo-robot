@@ -40,7 +40,7 @@ const episodesWithImages = episodes.map((ep) => ({
 // --- Output -----------------------------------------------------------------
 const site = {
   name: 'BMO Robot - Adventure Time Wiki',
-  url: 'https://bmo-robot.vercel.app/',
+  url: 'https://bmo.iammo.dev/',
   description:
     'Adventure Time fan archive with 80 image-backed characters and a full episode guide for seasons 1-10.',
   language: ['en', 'ar'],

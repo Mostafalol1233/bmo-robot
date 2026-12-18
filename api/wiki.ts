@@ -9,7 +9,7 @@ let cachedIndex: any = null;
 
 async function loadIndex(req: any) {
   if (cachedIndex) return cachedIndex;
-  const host = req.headers['x-forwarded-host'] || req.headers.host || 'bmo-robot.vercel.app';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'bmo.iammo.dev';
   const proto = (req.headers['x-forwarded-proto'] as string) || 'https';
   const response = await fetch(`${proto}://${host}/wiki-search-index.json`);
   if (!response.ok) throw new Error(`index unavailable (${response.status})`);

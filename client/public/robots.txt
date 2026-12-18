@@ -43,10 +43,10 @@ User-agent: cohere-ai
 Allow: /
 
 # Machine-readable archive
-# https://bmo-robot.vercel.app/wiki-data.json
-# https://bmo-robot.vercel.app/wiki-characters.json
-# https://bmo-robot.vercel.app/wiki-episodes.json
-# https://bmo-robot.vercel.app/wiki-search-index.json
-# https://bmo-robot.vercel.app/llms.txt
+# https://bmo.iammo.dev/wiki-data.json
+# https://bmo.iammo.dev/wiki-characters.json
+# https://bmo.iammo.dev/wiki-episodes.json
+# https://bmo.iammo.dev/wiki-search-index.json
+# https://bmo.iammo.dev/llms.txt
 
-Sitemap: https://bmo-robot.vercel.app/sitemap.xml
+Sitemap: https://bmo.iammo.dev/sitemap.xml
