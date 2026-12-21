@@ -1,9 +1,11 @@
 // BMO Brain: one provider layer for chat, camera vision, PDFs and lore.
 // Free-first fallback chain (override with BMO_PROVIDER_ORDER):
-//   1. Google Gemini (Flash-Lite free tier, ~500 req/day, has vision)
-//   2. Groq (1,000 req/day, very fast, text only on free models)
-//   3. OpenRouter :free models (50 req/day, best model variety, has vision)
-//   4. OpenAI (only if you add a paid key)
+//   1. AMD Token Lab (set TOKENLAB_API_KEY; OpenAI-compatible, text + vision)
+//   2. Pollinations (keyless text, works with no setup)
+//   3. Google Gemini (Flash-Lite free tier, has vision)
+//   4. Groq (very fast, text only on free models)
+//   5. OpenRouter :free models (model variety, has vision)
+//   6. OpenAI (only if you add a paid key)
 // Keys are read from .env on the SERVER. Never expose them to the client.
 import dns from 'node:dns';
 import OpenAI from 'openai';
@@ -23,7 +25,9 @@ try {
   // Older runtimes without the option can keep the default order.
 }
 
-export type ProviderName = 'pollinations' | 'gemini' | 'groq' | 'openrouter' | 'openai';
+export type ProviderName = 'tokenlab' | 'pollinations' | 'gemini' | 'groq' | 'openrouter' | 'openai';
+
+const PROVIDER_NAMES: ProviderName[] = ['tokenlab', 'pollinations', 'gemini', 'groq', 'openrouter', 'openai'];
 
 interface ProviderConfig {
   name: ProviderName;
@@ -34,11 +38,23 @@ interface ProviderConfig {
 }
 
 // Pollinations needs no API key at all, so BMO works out of the box.
-// Camera/vision still needs one of the optional free keys below.
-const DEFAULT_ORDER: ProviderName[] = ['pollinations', 'gemini', 'groq', 'openrouter', 'openai'];
+// Token Lab jumps ahead when TOKENLAB_API_KEY is configured (it is faster
+// and also gives camera vision). Camera needs a keyed vision provider.
+const DEFAULT_ORDER: ProviderName[] = ['tokenlab', 'pollinations', 'gemini', 'groq', 'openrouter', 'openai'];
 
 function configFor(name: ProviderName): ProviderConfig | null {
   switch (name) {
+    case 'tokenlab': {
+      const key = process.env.TOKENLAB_API_KEY;
+      if (!key) return null;
+      return {
+        name,
+        apiKey: key,
+        baseURL: process.env.TOKENLAB_BASE_URL || 'https://api.tokenlab.amd.com/v1',
+        textModel: process.env.TOKENLAB_TEXT_MODEL || 'DeepSeek-V4-Flash',
+        visionModel: process.env.TOKENLAB_VISION_MODEL || 'MiniCPM-V-4.7-35B-A3B',
+      };
+    }
     case 'pollinations': {
       if (process.env.BMO_DISABLE_POLLINATIONS === 'true') return null;
       return {
@@ -98,7 +114,7 @@ function orderedConfigs(): ProviderConfig[] {
   const order = (process.env.BMO_PROVIDER_ORDER || '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
-    .filter((s): s is ProviderName => ['gemini', 'groq', 'openrouter', 'openai'].includes(s));
+    .filter((s): s is ProviderName => (PROVIDER_NAMES as string[]).includes(s));
   const names = order.length ? order : DEFAULT_ORDER;
   return names.map(configFor).filter((c): c is ProviderConfig => Boolean(c));
 }
@@ -116,6 +132,8 @@ function clientFor(config: ProviderConfig): OpenAI {
     apiKey: config.apiKey,
     baseURL: config.baseURL,
     defaultHeaders: headers,
+    timeout: 25000,
+    maxRetries: 0,
   } as any);
   clientCache.set(config.name, created);
   return created;

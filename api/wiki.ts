@@ -42,7 +42,7 @@ export default async function handler(req: any, res: any) {
       : 50;
 
     let results = Array.isArray(index.entries) ? index.entries : [];
-    if (type === 'character' || type === 'episode') {
+    if (type === 'character' || type === 'episode' || type === 'location') {
       results = results.filter((entry: any) => entry.type === type);
     }
     if (Number.isFinite(season)) {
@@ -67,6 +67,7 @@ export default async function handler(req: any, res: any) {
       machineReadable: {
         fullArchive: '/wiki-data.json',
         characters: '/wiki-characters.json',
+        locations: '/wiki-locations.json',
         episodes: '/wiki-episodes.json',
         searchIndex: '/wiki-search-index.json',
         guide: '/llms.txt',

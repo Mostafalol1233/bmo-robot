@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { onSpeechChange, speakText, stopVoice } from '@/lib/bmo-voice';
 import type { ChatTurn } from '@/lib/bmo-chat';
+import { AI_UNAVAILABLE_STATUS, aiUnavailableMessage } from '@/lib/ai-unavailable';
 import BMOVisionPanel from './BMOVisionPanel';
 import BMODocumentUpload from './BMODocumentUpload';
 import bmoCloseSound from '@assets/bmo (mp3cut.net)(1)_1757268053074.mp3';
@@ -23,6 +24,7 @@ interface ChatResponse {
   provider?: string;
   model?: string;
   language?: string;
+  unavailable?: boolean;
 }
 
 interface SendPayload {
@@ -119,19 +121,22 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
       return response.json();
     },
     onSuccess: (data) => {
-      setProvider(data.provider || '');
+      const unavailable = Boolean(data.unavailable) || !data.reply?.trim();
+      setProvider(unavailable ? 'unavailable' : (data.provider || ''));
+      const reply = unavailable && !data.reply?.trim() ? aiUnavailableMessage(language) : data.reply;
       setMessages((previous) => [...previous, {
         id: `${Date.now()}-bmo`,
-        text: data.reply,
+        text: reply,
         sender: 'bmo',
         timestamp: new Date(),
       }]);
-      void speakText(data.reply, voiceLang);
+      if (!unavailable) void speakText(reply, voiceLang);
     },
     onError: () => {
+      setProvider('unavailable');
       setMessages((previous) => [...previous, {
         id: `${Date.now()}-err`,
-        text: 'Oh no! Something went wrong with my circuits. Try asking me again!',
+        text: aiUnavailableMessage(language),
         sender: 'bmo',
         timestamp: new Date(),
       }]);
@@ -215,7 +220,13 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
               <div className="flex items-center gap-2 mt-1">
                 <div className={`w-2 h-2 rounded-full ${isPlayingAudio ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}`} />
                 <span className="text-xs text-muted-foreground">
-                  {isPlayingAudio ? 'BMO is talking...' : provider ? `Brain: ${provider}` : 'Ready to chat'}
+                  {isPlayingAudio
+                    ? 'BMO is talking...'
+                    : provider === 'unavailable'
+                      ? AI_UNAVAILABLE_STATUS
+                      : provider
+                        ? `Brain: ${provider}`
+                        : 'Ready to chat'}
                 </span>
               </div>
             </div>

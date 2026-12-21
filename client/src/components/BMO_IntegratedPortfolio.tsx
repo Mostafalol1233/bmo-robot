@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useRef, useEffect } from 'react';
-import { TbDownload } from 'react-icons/tb';
+import { TbDownload, TbHome, TbMessageCircle, TbPlayerPlayFilled } from 'react-icons/tb';
 import BMO_LandingPageComponent from './BMO_LandingPageComponent';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -7,19 +7,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 // Heavy screens load on demand so the 3D landing paints with a small bundle.
 const BMO_FileSystemComponent = lazy(() => import('./BMO_FileSystemComponent'));
 const ChatInterface = lazy(() => import('./ChatInterface'));
-const VideoPlayerModalComponent = lazy(() => import('./VideoPlayerModalComponent'));
 
 
 type AppSection = 'landing' | 'filesystem' | 'chat' | 'videos';
-
-interface VideoItem {
-  id: string;
-  title: string;
-  url: string;
-  youtubeUrl?: string;
-  thumbnail?: string;
-  duration?: string;
-}
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -33,9 +23,7 @@ export default function BMO_IntegratedPortfolio() {
   const [isScreenZooming, setIsScreenZooming] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
-  const [videosOpen, setVideosOpen] = useState(false);
   const [chatMounted, setChatMounted] = useState(false);
-  const [videosMounted, setVideosMounted] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const bmoRef = useRef<HTMLDivElement>(null);
 
@@ -54,31 +42,6 @@ export default function BMO_IntegratedPortfolio() {
       window.removeEventListener('appinstalled', onInstalled);
     };
   }, []);
-
-  // Sample videos for the video player
-  const sampleVideos: VideoItem[] = [
-    {
-      id: '1',
-      title: 'BMO\'s Adventure Demo',
-      url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-      youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-      duration: '3:32'
-    },
-    {
-      id: '2', 
-      title: 'Coding Tutorial #1',
-      url: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
-      youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
-      duration: '10:15'
-    },
-    {
-      id: '3',
-      title: 'Project Showcase',
-      url: 'https://www.youtube.com/watch?v=9bZkp7q19f0',
-      youtubeUrl: 'https://www.youtube.com/watch?v=9bZkp7q19f0',
-      duration: '5:45'
-    }
-  ];
 
   // Navigation functions
   const handleStartBMO = () => {
@@ -105,15 +68,6 @@ export default function BMO_IntegratedPortfolio() {
 
   const handleCloseChat = () => {
     setChatOpen(false);
-  };
-
-  const handleOpenVideos = () => {
-    setVideosMounted(true);
-    setVideosOpen(true);
-  };
-
-  const handleCloseVideos = () => {
-    setVideosOpen(false);
   };
 
   // Render current section
@@ -180,7 +134,7 @@ export default function BMO_IntegratedPortfolio() {
                         className="w-12 h-12 bg-red-500 rounded-full border-4 border-red-700 shadow-lg transform hover:scale-110 active:scale-95 transition-all duration-200"
                         data-testid="button-home"
                       >
-                        <i className="fas fa-home text-white text-sm"></i>
+                        <TbHome size={18} className="mx-auto text-white" />
                       </button>
                     </div>
                     
@@ -196,20 +150,20 @@ export default function BMO_IntegratedPortfolio() {
                         data-testid="button-chat-integrated"
                       >
                         <div className="w-8 h-8 bg-blue-500 border-3 border-blue-700 shadow-md mx-auto flex items-center justify-center" style={{clipPath: 'polygon(50% 15%, 15% 85%, 85% 85%)'}}>
-                          <i className="fas fa-comment text-white text-xs"></i>
+                          <TbMessageCircle size={14} className="text-white" />
                         </div>
                         <span className="block mt-1 pixel-text text-xs text-black">CHAT</span>
                       </button>
                       
                       <button 
-                        onClick={handleOpenVideos}
+                        onClick={handleBackToLanding}
                         className="text-center transform hover:scale-110 transition-transform"
                         data-testid="button-videos-integrated"
                       >
                         <div className="w-8 h-6 bg-green-500 border-3 border-green-700 rounded-sm shadow-md flex items-center justify-center">
-                          <i className="fas fa-play text-white text-xs"></i>
+                          <TbPlayerPlayFilled size={12} className="text-white" />
                         </div>
-                        <span className="block mt-1 pixel-text text-xs text-black">VIDEOS</span>
+                        <span className="block mt-1 pixel-text text-xs text-black">3D BMO</span>
                       </button>
                       
                       <div className="text-center opacity-60">
@@ -288,17 +242,6 @@ export default function BMO_IntegratedPortfolio() {
         </Suspense>
       )}
       
-      {/* Video Player Modal */}
-      {videosMounted && (
-        <Suspense fallback={null}>
-          <VideoPlayerModalComponent
-            isOpen={videosOpen}
-            onClose={handleCloseVideos}
-            videos={sampleVideos}
-            initialVideoIndex={0}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

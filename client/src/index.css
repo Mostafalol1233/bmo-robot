@@ -2170,6 +2170,51 @@
   pointer-events: none;
 }
 
+.zip-bmo-highlights {
+  position: absolute;
+  top: 4.4rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(123, 243, 207, 0.35);
+  border-radius: 0.85rem;
+  background: rgba(4, 28, 25, 0.55);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.zip-bmo-highlights div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.zip-bmo-highlights strong {
+  min-width: 2.3rem;
+  color: #7bf3cf;
+  font: 900 0.82rem/1 'Exo', 'Trebuchet MS', sans-serif;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.zip-bmo-highlights span {
+  color: rgba(234, 255, 248, 0.85);
+  font: 700 0.6rem/1.1 'Exo', 'Trebuchet MS', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .zip-bmo-highlights {
+    display: none;
+  }
+}
+
 /* Stage ------------------------------------------------------------------ */
 .zip-bmo-stage {
   position: relative;
@@ -2544,15 +2589,17 @@
 }
 
 /* The Arcade keeps its own dark neon skin instead of the flat BMP skin ---- */
-.bmo-view-stage .bmo-arcade-dark {
+.bmo-game-stage .bmo-arcade-dark {
   color: #eafff8;
   background:
-    radial-gradient(circle at 18% 8%, rgba(45, 212, 191, 0.22), transparent 42%),
-    radial-gradient(circle at 82% 92%, rgba(236, 72, 153, 0.2), transparent 44%),
+    radial-gradient(circle at 18% 8%, rgba(45, 212, 191, 0.2), transparent 42%),
+    radial-gradient(circle at 82% 92%, rgba(236, 72, 153, 0.18), transparent 44%),
+    linear-gradient(180deg, rgba(7, 20, 38, 0.58) 0%, rgba(16, 9, 32, 0.78) 100%),
+    url('/games-bg.webp') center / cover no-repeat,
     linear-gradient(155deg, #0b1b33 0%, #1a1033 52%, #2a0f24 100%) !important;
 }
 
-.bmo-view-stage .bmo-arcade-dark [class*="bg-gradient"] {
+.bmo-game-stage .bmo-arcade-dark [class*="bg-gradient"] {
   background-color: transparent !important;
   background-image: linear-gradient(
     to bottom right,
@@ -2560,21 +2607,21 @@
   ) !important;
 }
 
-.bmo-view-stage .bmo-arcade-dark [class*="bg-black"] {
+.bmo-game-stage .bmo-arcade-dark [class*="bg-black"] {
   background: rgba(0, 0, 0, 0.5) !important;
 }
 
-.bmo-view-stage .bmo-arcade-dark [class*="text-transparent"] {
+.bmo-game-stage .bmo-arcade-dark [class*="text-transparent"] {
   color: transparent !important;
   background-image: linear-gradient(to right, #67e8f9, #f472b6, #fde047) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
 
-.bmo-view-stage .bmo-arcade-dark h1,
-.bmo-view-stage .bmo-arcade-dark h2,
-.bmo-view-stage .bmo-arcade-dark h3,
-.bmo-view-stage .bmo-arcade-dark h4 {
+.bmo-game-stage .bmo-arcade-dark h1,
+.bmo-game-stage .bmo-arcade-dark h2,
+.bmo-game-stage .bmo-arcade-dark h3,
+.bmo-game-stage .bmo-arcade-dark h4 {
   color: inherit;
 }
 
@@ -2582,6 +2629,57 @@
 /* ------------------------------------------------------------------ */
 /* Arcade stage: games keep their own dark palette, never the paper skin. */
 /* ------------------------------------------------------------------ */
+/* Arcade cabinet backdrop: the Ooo tree fort at night under a soft vignette. */
+.bmo-arcade-shell {
+  background: #071a1e;
+  isolation: isolate;
+}
+
+.bmo-arcade-bg {
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 29, 37, 0.58) 0%, rgba(8, 46, 46, 0.32) 38%, rgba(5, 27, 24, 0.78) 100%),
+    url('/games-bg.webp') center / cover no-repeat,
+    linear-gradient(160deg, #0f3f4a 0%, #082327 60%, #06171b 100%);
+}
+
+.bmo-arcade-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(253, 224, 71, 0.9), transparent 60%),
+    radial-gradient(1.5px 1.5px at 28% 9%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(2px 2px at 46% 21%, rgba(125, 211, 252, 0.85), transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 12%, rgba(253, 224, 71, 0.8), transparent 60%),
+    radial-gradient(2px 2px at 78% 24%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 91% 14%, rgba(94, 234, 212, 0.85), transparent 60%);
+  animation: bmo-arcade-twinkle 4.8s ease-in-out infinite alternate;
+}
+
+.bmo-arcade-vignette {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(3, 17, 17, 0.62) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px);
+}
+
+.bmo-arcade-shell > .relative {
+  z-index: 1;
+}
+
+@keyframes bmo-arcade-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmo-arcade-bg::after {
+    animation: none;
+  }
+}
+
 .bmo-game-stage {
   min-height: 100%;
   color: #eafff5;

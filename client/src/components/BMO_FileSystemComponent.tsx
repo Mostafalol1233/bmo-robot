@@ -8,6 +8,7 @@ import { SiDiscord, SiWhatsapp, SiFacebook, SiYoutube, SiX, SiLinkedin } from 'r
 
 import { getFsStrings, stripEmojis, getCharExtra } from '@/lib/fs-i18n';
 import { WIKI_CHARACTERS } from '@/lib/wiki-content';
+import { WIKI_LOCATIONS } from '@/lib/wiki-locations';
 import { WIKI_EPISODES } from '@/lib/wiki-episodes';
 import type { WikiEpisode } from '@/lib/wiki-episodes';
 import { getEpisodeImage } from '@/lib/wiki-episode-images';
@@ -323,7 +324,10 @@ function KbhEmbedFrame({
             scrolling="no"
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,#24543a_0%,#0b1d12_55%,#050d08_100%)] p-6 text-center">
+          <div
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center"
+            style={{ background: "linear-gradient(180deg, rgba(5, 16, 19, 0.52) 0%, rgba(5, 13, 8, 0.8) 100%), url('/games-bg.webp') center / cover no-repeat" }}
+          >
             <p className="text-[11px] font-black uppercase tracking-[0.35em] text-[#98cf8d]/80">BMO ARCADE</p>
             <p className="max-w-md font-['Press_Start_2P'] text-[13px] leading-7 text-[#e7ffd9] sm:text-[16px]">{title}</p>
             <button
@@ -418,12 +422,13 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   const [chatInput, setChatInput] = useState('');
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const [selectedVideo, setSelectedVideo] = useState<{id: string, title: string, url: string, thumbnail: string, youtubeUrl?: string} | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<{id: string, title: string, youtubeId?: string, url?: string, thumbnail: string, duration?: string, tag?: string, description?: string} | null>(null);
 
   // States for new sections
   const [searchQuery, setSearchQuery] = useState('');
   const [videoFilter, setVideoFilter] = useState('');
   const [selectedCharacterInfo, setSelectedCharacterInfo] = useState<string | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
   const [selectedEpisode, setSelectedEpisode] = useState<WikiEpisode | null>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [voiceLoading, setVoiceLoading] = useState(false);
@@ -449,7 +454,7 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
   // The BMO voice stops whenever you open another file
   useEffect(() => {
     stopVoice();
-  }, [currentView, selectedCharacterInfo, selectedEpisode]);
+  }, [currentView, selectedCharacterInfo, selectedEpisode, selectedLocation]);
 
   // Wiki slugs for the free Adventure Time Wiki portraits (English mode)
   const wikiSlugFor = (characterKey: string | null): string => {
@@ -489,54 +494,68 @@ export default function BMO_FileSystemComponent({ onBack, onSmartChat }: BMO_Fil
     }
   };
 
-  // Video list - YouTube embeds (no external links shown, BMO system style)
+  // Video list - YouTube embeds (no external links shown, BMO system style).
+  // Thumbnails are real video stills stored locally in /public/videos/.
   const videoList = [
     {
       id: '1',
       title: 'French Fries Marslen Song',
       youtubeId: 'A1eUITFLvrA',
-      thumbnail: '/games/marceline.jpg',
-      duration: '0:44'
+      thumbnail: '/videos/A1eUITFLvrA.webp',
+      duration: '0:44',
+      tag: 'MUSIC',
+      description: 'A short, silly BMO-style song about French fries on Mars.'
     },
     {
       id: '2',
       title: 'BMO Emotional Scene',
       youtubeId: '920D9DjKgCo',
-      thumbnail: '/games/bmo.jpg',
-      duration: '0:33'
+      thumbnail: '/videos/920D9DjKgCo.webp',
+      duration: '0:33',
+      tag: 'SCENE',
+      description: 'A heartfelt BMO moment from Adventure Time.'
     },
     {
       id: '3',
       title: "BMO Wasn't Just a Robot",
       youtubeId: 'Ql7tURnDdzk',
-      thumbnail: '/games/bmo.jpg',
-      duration: '0:39'
+      thumbnail: '/videos/Ql7tURnDdzk.webp',
+      duration: '0:39',
+      tag: 'STORY',
+      description: 'Why BMO is so much more than a game console to Finn and Jake.'
     },
     {
       id: '4',
       title: "BMO's Dying - Shocking Ending",
       youtubeId: 'puFy652XCl8',
-      thumbnail: '/games/bmo.jpg',
-      duration: '0:48'
+      thumbnail: '/videos/puFy652XCl8.webp',
+      duration: '0:48',
+      tag: 'ENDING',
+      description: "A dramatic look at BMO's emotional final story."
     },
     {
       id: '5',
       title: 'Mo Is So Humble',
       youtubeId: 'wjwNBUB_iXk',
-      thumbnail: '/games/bmo.jpg',
-      duration: '1:08'
+      thumbnail: '/videos/wjwNBUB_iXk.webp',
+      duration: '1:08',
+      tag: 'STORY',
+      description: "A warm clip about Mo and BMO's family."
     },
     {
       id: '6',
       title: 'Adventure Time Theme Song',
       youtubeId: 'cvDxko2Zm0Q',
-      thumbnail: '/games/finn.png',
-      duration: '0:29'
+      thumbnail: '/videos/cvDxko2Zm0Q.webp',
+      duration: '0:29',
+      tag: 'MUSIC',
+      description: 'The classic Adventure Time theme song.'
     },
   ];
 
   // Handle video click - opens YouTube embed inside BMO window (no external link)
-  const handleVideoClick = (video: {id: string, title: string, youtubeId: string, thumbnail: string, duration: string}) => {
+  const handleVideoClick = (video: {id: string, title: string, youtubeId: string, thumbnail: string, duration: string, tag?: string, description?: string}) => {
+    stopVoice();
     setSelectedVideo(video as any);
     setIsVideoModalOpen(true);
   };
@@ -938,6 +957,16 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
           );
         }).slice(0, 24)
       : [];
+    const matchedLocations = q
+      ? (Object.keys(WIKI_LOCATIONS) as string[]).filter((slug) => {
+          const place = (WIKI_LOCATIONS as any)[slug];
+          return (
+            slug.includes(q) ||
+            (place?.title || '').toLowerCase().includes(q) ||
+            (place?.extract || '').toLowerCase().includes(q)
+          );
+        }).slice(0, 24)
+      : [];
     const matchedEpisodes = q
       ? WIKI_EPISODES.filter((ep) => (
           ep.title.toLowerCase().includes(q) ||
@@ -946,7 +975,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
         )).slice(0, 24)
       : [];
     const totalResults =
-      matchedVideos.length + matchedFolders.length + matchedGames.length + matchedChars.length + matchedEpisodes.length;
+      matchedVideos.length + matchedFolders.length + matchedGames.length + matchedChars.length + matchedLocations.length + matchedEpisodes.length;
 
     return (
       <div className="h-full bg-gradient-to-br from-blue-50 to-indigo-100 p-4 sm:p-6 overflow-y-auto custom-scrollbar">
@@ -1085,6 +1114,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           onClick={() => {
                             void playCharacterRealVoice(slug as any);
                             setSelectedEpisode(null);
+                            setSelectedLocation(null);
                             setSelectedCharacterInfo(slug);
                             setCurrentView('information');
                             setCurrentPath(`C:\\Portfolio\\Wiki\\${name}\\`);
@@ -1095,6 +1125,36 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                           <span className="min-w-0">
                             <span className="block font-medium text-gray-800">{name}</span>
                             {char?.extract ? <span className="block text-xs text-gray-500 line-clamp-1">{char.extract}</span> : null}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              {matchedLocations.length > 0 && (
+                <div className="mb-4">
+                  <p className="text-xs font-bold text-gray-500 mb-2">Locations ({matchedLocations.length})</p>
+                  <div className="space-y-2">
+                    {matchedLocations.map((slug) => {
+                      const place = (WIKI_LOCATIONS as any)[slug];
+                      return (
+                        <button
+                          key={slug}
+                          onClick={() => {
+                            setSelectedCharacterInfo(null);
+                            setSelectedEpisode(null);
+                            setSelectedLocation(slug);
+                            setCurrentView('wiki');
+                            setCurrentPath(`C:\\Portfolio\\Wiki\\${place.title}\\`);
+                          }}
+                          className="w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-emerald-400 hover:bg-emerald-50 transition-all text-start min-h-[56px]"
+                          data-testid={`search-location-${slug}`}
+                        >
+                          <img src={place.image} alt="" className="h-11 w-11 rounded-lg object-cover shrink-0" loading="lazy" width={44} height={44} />
+                          <span className="min-w-0">
+                            <span className="block font-medium text-gray-800">{place.title}</span>
+                            <span className="block text-xs text-gray-500 line-clamp-1">{place.extract}</span>
                           </span>
                         </button>
                       );
@@ -1270,6 +1330,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
       <div className="flex flex-wrap gap-2">
         {[
           { href: '/wiki-data.json', label: 'wiki-data.json' },
+          { href: '/wiki-locations.json', label: 'wiki-locations.json' },
           { href: '/wiki-episodes.json', label: 'wiki-episodes.json' },
           { href: '/wiki-search-index.json', label: 'search index' },
           { href: '/api/wiki?q=bmo', label: 'search API' },
@@ -1388,9 +1449,22 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       <h3 className="text-3xl sm:text-4xl font-black text-[#223c27] tracking-wide">
                         {name}
                       </h3>
-                      <p className="mt-1 text-[#3c5a37] font-bold text-sm">
-                        {extra.species} · {extra.home}
-                      </p>
+                      {(extra.species || extra.home) && (
+                        <p className="mt-1 text-[#3c5a37] font-bold text-sm">
+                          {[extra.species, extra.home].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
+                      {wiki?.sourceUrl && (
+                        <a
+                          href={wiki.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-2 inline-flex items-center gap-2 rounded-full border-2 border-[#3c5a37] bg-white px-3 py-1.5 text-xs font-black text-[#2f4a2d] hover:bg-[#f2c94c] min-h-[36px]"
+                        >
+                          <TbWorld size={14} />
+                          {language === 'ar' ? 'المصدر: ويكي المغامرات' : 'Adventure Time Wiki'}
+                        </a>
+                      )}
                     </div>
                   </div>
 
@@ -1404,7 +1478,8 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     </div>
                   </div>
 
-                  {/* File stats */}
+                  {/* File stats - only for the curated hero profiles */}
+                  {(extra.species || extra.home || extra.ability) && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
                     {[
                       { label: fs['character.species'], value: extra.species },
@@ -1417,7 +1492,9 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       </div>
                     ))}
                   </div>
+                  )}
                   {/* File facts - tap any line to hear BMO say it */}
+                  {extra.facts.length > 0 && (
                   <div className="mt-4 bg-[#f4f7e2] border-2 border-[#3c5a37] rounded-lg p-5">
                     <h4 className="text-[#2f4a2d] font-black mb-1 text-center">{fs['character.facts']}</h4>
                     <p className="text-center text-xs font-bold text-[#5c7355] mb-3">{fs['character.tapFact']}</p>
@@ -1438,6 +1515,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       ))}
                     </ul>
                   </div>
+                  )}
 
                   {/* File pictures - tap to preview */}
                   <div className="mt-5">
@@ -1580,13 +1658,73 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
       'lemongrab': '/games/lemongrab.png',
     };
     const chars = Object.keys(WIKI_CHARACTERS) as string[];
+    const locations = Object.keys(WIKI_LOCATIONS) as string[];
     const seasons = Array.from(new Set(WIKI_EPISODES.map(e => e.season))).sort((a,b)=>a-b);
+
+    if (selectedLocation && (WIKI_LOCATIONS as any)[selectedLocation]) {
+      const place = (WIKI_LOCATIONS as any)[selectedLocation];
+      return (
+        <div className="p-4 h-full bg-white overflow-y-auto custom-scrollbar">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-[#2f4a2d] rounded-lg px-4 py-3 flex items-center gap-3 mb-4">
+              <TbCompass size={22} className="text-[#f2c94c]" />
+              <h3 className="text-xl font-black text-[#f5e9c8] truncate">{place.title}</h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedLocation(null)}
+              className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[#3c5a37] bg-[#f2c94c] px-4 py-2 text-xs font-black text-[#12240f] min-h-[44px]"
+              data-testid="location-back"
+            >
+              <TbArrowLeft size={16} />
+              {language === 'ar' ? 'العودة إلى الويكي' : 'Back to Wiki'}
+            </button>
+            <div className="overflow-hidden rounded-lg border-2 border-[#3c5a37] bg-[#e9efcf] shadow-lg">
+              <div className="bg-[#cfdcb2] p-4 flex items-center justify-center">
+                <img
+                  src={place.image}
+                  alt={place.title}
+                  className="max-h-80 w-auto max-w-full rounded-lg object-contain shadow"
+                  width={640}
+                  height={480}
+                />
+              </div>
+              <div className="p-5">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => speakText(place.extract, language === 'ar' ? 'ar' : 'en')}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-[#2f4a2d] bg-[#2f4a2d] px-4 py-2 text-xs font-black text-[#f5e9c8] min-h-[44px]"
+                  >
+                    <TbVolume size={16} />
+                    {language === 'ar' ? 'استمع' : 'Listen'}
+                  </button>
+                  <a
+                    href={place.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-[#2f4a2d] bg-white px-4 py-2 text-xs font-black text-[#2f4a2d] min-h-[44px]"
+                  >
+                    <TbWorld size={16} />
+                    {language === 'ar' ? 'المصدر' : 'Adventure Time Wiki'}
+                  </a>
+                </div>
+                <p className="whitespace-pre-line text-[#223c27] font-semibold leading-relaxed">
+                  {place.extract}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="p-4 h-full bg-white overflow-y-auto custom-scrollbar">
         <div className="bg-[#2f4a2d] rounded-lg px-4 py-3 flex items-center gap-3 mb-4">
           <TbFolderOpen size={22} className="text-[#f2c94c]" />
           <h3 className="text-xl font-black text-[#f5e9c8]">Wiki</h3>
-          <span className="text-[#f2c94c] text-sm font-bold">{chars.length} characters / {WIKI_EPISODES.length} episodes</span>
+          <span className="text-[#f2c94c] text-sm font-bold">{chars.length} characters / {locations.length} locations / {WIKI_EPISODES.length} episodes</span>
         </div>
         <p className="mb-3 text-[#2c4229] font-bold text-sm">
           {language === 'ar' ? 'موسوعة وقت المغامرة: شخصيات وحلقات ومعلومات وصور وروابط المصدر.' : 'Adventure Time encyclopedia: characters, episode guide, images, and source links.'}
@@ -1634,6 +1772,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 onClick={() => {
                   void playCharacterRealVoice(slug as any);
                   setSelectedEpisode(null);
+                  setSelectedLocation(null);
                   setSelectedCharacterInfo(slug as any);
                   setCurrentView('information');
                   setCurrentPath(`C:\\Portfolio\\Wiki\\${name}\\`);
@@ -1647,6 +1786,34 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                 <div className="px-3 py-2">
                   <div className="font-black text-[#223c27] truncate">{name}</div>
                   <div className="text-xs font-bold text-[#5c7355]">{count} images / source wiki</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="bg-[#2f4a2d] rounded-lg px-4 py-2 flex items-center gap-3 mb-3">
+          <TbCompass size={18} className="text-[#f2c94c]" />
+          <h4 className="text-lg font-black text-[#f5e9c8]">Locations of Ooo</h4>
+          <span className="text-[#f2c94c] text-xs font-bold">{locations.length}</span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+          {locations.map((slug) => {
+            const place = (WIKI_LOCATIONS as any)[slug];
+            return (
+              <button
+                key={slug}
+                type="button"
+                onClick={() => setSelectedLocation(slug)}
+                className="rounded-lg overflow-hidden border-2 border-[#3c5a37] shadow hover:shadow-lg transition-all text-start bg-[#eef2d8] hover:bg-white min-h-[44px] outline-none focus-visible:ring-2 focus-visible:ring-[#3c5a37]"
+                data-testid={`wiki-location-${slug}`}
+              >
+                <div className="aspect-[4/3] bg-[#cfdcb2] overflow-hidden">
+                  <img src={place.image} alt={place.title} className="w-full h-full object-cover" loading="lazy" decoding="async" width={320} height={240} />
+                </div>
+                <div className="px-3 py-2">
+                  <div className="font-black text-[#223c27] truncate">{place.title}</div>
+                  <div className="text-xs font-bold text-[#5c7355] line-clamp-2">{place.extract}</div>
                 </div>
               </button>
             );
@@ -1840,7 +2007,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-3 top-3 rounded-full border border-[#f4c542]/70 bg-[#0b2a26]/90 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#f4c542]">
-                      {language === 'ar' ? 'اختيار بيمو' : 'BMO PICK'}
+                      {(featuredVideo as any).tag || (language === 'ar' ? 'المختار' : 'BMO PICK')}
                     </span>
                     <span className="absolute bottom-3 right-3 rounded bg-[#0b2a26]/90 px-2 py-1 text-xs font-black text-[#f5e9c8]">
                       {featuredVideo.duration}
@@ -1859,7 +2026,7 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     <div className="text-xs font-bold text-[#4d6648]">
                       {fs['videos.channel']} · {fs['videos.onDevice']}
                     </div>
-                    <p className="text-sm font-bold leading-relaxed text-[#3f5a3b]">{fs['library.bmo']}</p>
+                    <p className="text-sm font-bold leading-relaxed text-[#3f5a3b]">{(featuredVideo as any).description || fs['library.bmo']}</p>
                     <button
                       type="button"
                       onClick={() => handleVideoClick(featuredVideo)}
@@ -1910,14 +2077,22 @@ type CharacterSlug = 'finn' | 'jake' | 'princess-bubblegum' | 'marceline' | 'bmo
                     <span className="absolute bottom-2 right-2 rounded bg-[#0b2a26]/90 px-2 py-0.5 text-xs font-black text-[#f5e9c8]">
                       {video.duration}
                     </span>
+                    {video.tag ? (
+                      <span className="absolute right-2 top-2 rounded bg-[#f4c542] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#0b2a26]">
+                        {video.tag}
+                      </span>
+                    ) : null}
                     <span className="absolute inset-0 flex items-center justify-center bg-[#0b2a26]/0 transition-colors group-hover:bg-[#0b2a26]/35">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#f4c542] bg-[#0f3b38] text-[#f4c542] opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#f4c542] bg-[#0f3b38] text-[#f4c542] opacity-90 shadow-lg transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                         <TbPlayerPlayFilled size={22} />
                       </span>
                     </span>
                   </button>
                   <div className="p-3">
                     <div className="text-sm font-black leading-snug text-[#223c27] line-clamp-2">{video.title}</div>
+                    {video.description ? (
+                      <p className="mt-1 text-xs font-bold leading-relaxed text-[#4d6648] line-clamp-2">{video.description}</p>
+                    ) : null}
                     <div className="mt-1 text-[11px] font-bold text-[#4d6648]">
                       {fs['videos.channel']} · {video.duration}
                     </div>

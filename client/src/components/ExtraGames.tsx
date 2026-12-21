@@ -130,22 +130,9 @@ function MushroomToken() {
 
 function Shell({ title, children, onBack }: GameProps & { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative min-h-[420px] overflow-hidden p-4 text-[#f4ffe8]">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 18% 0%, rgba(45, 212, 191, 0.22), transparent 38%), radial-gradient(circle at 82% 100%, rgba(244, 114, 182, 0.18), transparent 42%), linear-gradient(160deg, #103b3a 0%, #082327 58%, #06171b 100%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.9) 1px, transparent 1px)',
-          backgroundSize: '18px 18px',
-        }}
-      />
+    <div className="bmo-arcade-shell relative min-h-[420px] overflow-hidden p-4 text-[#f4ffe8]">
+      <div className="bmo-arcade-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="bmo-arcade-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative">
         <div className="mb-4 flex items-center justify-between gap-2">
           <button

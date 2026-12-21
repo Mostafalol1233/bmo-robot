@@ -2,12 +2,12 @@
   "site": {
     "name": "BMO Robot - Adventure Time Wiki",
     "url": "https://bmo.iammo.dev/",
-    "description": "Adventure Time fan archive with 80 image-backed characters and a full episode guide for seasons 1-10.",
+    "description": "Adventure Time fan archive with 126 image-backed characters, 21 locations of Ooo and a full 273-episode guide for seasons 1-10.",
     "language": [
       "en",
       "ar"
     ],
-    "license": "Fan project. Character and episode facts sourced from the Adventure Time Wiki (CC BY-SA)."
+    "license": "Fan project. Character, location and episode facts sourced from the Adventure Time Wiki (CC BY-SA)."
   },
   "episodes": [
     {

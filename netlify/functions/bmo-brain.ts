@@ -1,7 +1,7 @@
 import type { Handler } from '@netlify/functions';
 import { askBmo, brainStatus, hasVisionProvider } from '../../server/ai/brain';
-import { FALLBACK_REPLIES, normalizeLanguage, stripEmoji } from '../../server/ai/persona';
-import { isVoiceConfigured, ttsDataUrl } from '../../server/ai/tts';
+import { normalizeLanguage, resolveReply, UNAVAILABLE_REPLIES } from '../../server/ai/persona';
+import { isVoiceConfigured } from '../../server/ai/tts';
 import { isValidImage, toTurns } from '../../server/ai/messages';
 import { listDocuments, removeDocument, saveDocument } from '../../server/ai/documents';
 import { searchLore } from '../../server/ai/lore';
@@ -95,19 +95,18 @@ export const handler: Handler = async (event) => {
         image: canSee ? body.image : undefined,
         context: context || undefined,
       });
-      const text = stripEmoji(answer.reply) || FALLBACK_REPLIES[language];
-      return reply(200, {
-        reply: text,
-        audioUrl: text.length <= 500 && isVoiceConfigured() ? await ttsDataUrl(text) : undefined,
-        provider: answer.provider,
-        model: answer.model,
-        language,
-      });
+      const resolved = resolveReply(answer, language);
+      return reply(200, { ...resolved });
     }
 
     return reply(404, { error: 'Unknown BMO endpoint' });
   } catch (error) {
     console.error('[BMO Netlify] error:', error);
-    return reply(500, { reply: 'Mathematical! My circuits need a quick restart.' });
+    return reply(500, {
+      reply: UNAVAILABLE_REPLIES.en,
+      unavailable: true,
+      provider: 'unavailable',
+      model: 'none',
+    });
   }
 };

@@ -1,7 +1,7 @@
 import type { Express, Request, Response } from 'express';
 import { createServer, type Server } from 'http';
 import { askBmo, brainStatus, hasVisionProvider, type BmoAskOptions } from './ai/brain';
-import { FALLBACK_REPLIES, normalizeLanguage, stripEmoji } from './ai/persona';
+import { normalizeLanguage, resolveReply } from './ai/persona';
 import { fishTts, isVoiceConfigured } from './ai/tts';
 import { isValidImage, toTurns } from './ai/messages';
 import { documentContext, listDocuments, removeDocument, saveDocument } from './ai/documents';
@@ -26,7 +26,7 @@ async function loadWikiIndex() {
 function searchWikiIndex(index: any, q: string, type: string, season: number, limit: number) {
   const lower = q.toLowerCase();
   let rows = Array.isArray(index.entries) ? index.entries : [];
-  if (type === 'character' || type === 'episode') rows = rows.filter((row: any) => row.type === type);
+  if (type === 'character' || type === 'episode' || type === 'location') rows = rows.filter((row: any) => row.type === type);
   if (Number.isFinite(season)) rows = rows.filter((row: any) => row.season === season);
   if (lower) {
     rows = rows.filter((row: any) =>
@@ -77,25 +77,27 @@ async function handleChat(req: Request, res: Response) {
     };
 
     const answer = await askBmo(options);
-    let reply = stripEmoji(answer.reply);
-    if (!reply) reply = FALLBACK_REPLIES[language];
+    const resolved = resolveReply(answer, language);
 
     // The client speaks every reply through bmo-voice.ts (same Fish voice,
     // sentence-chunked), so generating audio here would duplicate the TTS call.
-    const audioUrl: string | undefined = undefined;
-
     res.json({
-      reply,
-      audioUrl,
-      provider: answer.provider,
-      model: answer.model,
+      reply: resolved.reply,
+      unavailable: resolved.unavailable,
+      provider: resolved.provider,
+      model: resolved.model,
       language,
     });
   } catch (error) {
     console.error('[BMO Brain] chat error:', error);
+    const language = normalizeLanguage(req.body?.language);
+    const resolved = resolveReply({ reply: '', provider: 'none' }, language);
     res.status(500).json({
-      error: "Oh no! Something went wrong with my circuits!",
-      reply: "Mathematical! Something went wrong, but I'm still here to help! Try asking me again!",
+      reply: resolved.reply,
+      unavailable: true,
+      provider: 'unavailable',
+      model: 'none',
+      language,
     });
   }
 }
@@ -124,6 +126,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         machineReadable: {
           fullArchive: '/wiki-data.json',
           characters: '/wiki-characters.json',
+          locations: '/wiki-locations.json',
           episodes: '/wiki-episodes.json',
           searchIndex: '/wiki-search-index.json',
           guide: '/llms.txt',
@@ -230,13 +233,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       image: canSee ? body.image : undefined,
       context: context || undefined,
     });
-    const reply = stripEmoji(answer.reply) || FALLBACK_REPLIES[language];
+    const resolved = resolveReply(answer, language);
     // The client speaks the reply through bmo-voice.ts (and the camera panel
     // only shows text), so generating audio here was wasted latency and memory.
     res.json({
-      reply,
-      provider: answer.provider,
-      model: answer.model,
+      reply: resolved.reply,
+      unavailable: resolved.unavailable,
+      provider: resolved.provider,
+      model: resolved.model,
       language,
     });
   });

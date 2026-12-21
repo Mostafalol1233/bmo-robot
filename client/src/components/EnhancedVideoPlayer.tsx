@@ -12,6 +12,8 @@ interface VideoItem {
   youtubeUrl?: string;
   thumbnail?: string;
   duration?: string;
+  tag?: string;
+  description?: string;
 }
 
 interface EnhancedVideoPlayerProps {
@@ -286,7 +288,7 @@ export default function EnhancedVideoPlayer({
                   aria-label={`Play ${video.title}`}
                 >
                   {video.thumbnail ? (
-                    <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover" />
+                    <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover" width={640} height={360} />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-teal-900 to-cyan-950" />
                   )}
@@ -294,6 +296,20 @@ export default function EnhancedVideoPlayer({
                     <div className="w-20 h-20 rounded-full bg-teal-600/90 text-white flex items-center justify-center ring-4 ring-white/40 group-hover:scale-105 transition-transform">
                       <TbPlayerPlayFilled size={36} />
                     </div>
+                  </div>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent p-4 text-left">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {video.tag ? (
+                        <span className="rounded bg-teal-400 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-teal-950">{video.tag}</span>
+                      ) : null}
+                      {video.duration ? (
+                        <span className="rounded bg-black/70 px-2 py-0.5 text-[10px] font-black text-white">{video.duration}</span>
+                      ) : null}
+                    </div>
+                    <p className="mt-1.5 text-white text-lg font-black leading-tight">{video.title}</p>
+                    {video.description ? (
+                      <p className="mt-0.5 text-white/75 text-sm font-semibold leading-snug line-clamp-2">{video.description}</p>
+                    ) : null}
                   </div>
                 </button>
               )

@@ -6,7 +6,7 @@ must be served over HTTPS before wrapping, e.g. the Vercel deploy.
 
 ## Option 1: PWABuilder (no local Android tooling)
 
-1. Deploy the latest `main` branch to Vercel so https://bmo-robot.vercel.app serves it.
+1. Deploy the latest `main` branch to Vercel so https://bmo.iammo.dev serves it.
 2. Open https://www.pwabuilder.com and enter the site URL.
 3. Choose **Android** -> **Generate package**.
 4. Download the `.apk` (for testing) or `.aab` (for Google Play).
@@ -18,7 +18,7 @@ Requirements: Node.js 18+, JDK 17, Android SDK build tools.
 
 ```bash
 npm i -g @bubblewrap/cli
-bubblewrap init --manifest https://bmo-robot.vercel.app/manifest.webmanifest
+bubblewrap init --manifest https://bmo.iammo.dev/manifest.webmanifest
 bubblewrap build
 ```
 

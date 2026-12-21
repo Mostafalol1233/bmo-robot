@@ -125,6 +125,14 @@ export default function BMO_LandingPageComponent({
         </button>
       </div>
 
+      <aside className="zip-bmo-highlights" aria-label="What is inside BMO">
+        <div><strong>24+</strong><span>Playable games</span></div>
+        <div><strong>126</strong><span>Characters</span></div>
+        <div><strong>21</strong><span>Locations</span></div>
+        <div><strong>273</strong><span>Episodes</span></div>
+        <div><strong>AI</strong><span>Chat &amp; vision</span></div>
+      </aside>
+
       <div className="zip-bmo-instruction">
         <em>{isDragging ? 'ALGEBRAIC!' : 'DRAG TO SPIN · CLICK BMO TO ENTER'}</em>
       </div>
@@ -169,7 +177,7 @@ export default function BMO_LandingPageComponent({
                 width={512}
                 height={512}
                 decoding="async"
-                fetchPriority="high"
+                {...{ fetchpriority: 'high' }}
               />
               <div className="bmo-3d-loading bmo-3d-loading--tap">
                 <span className="bmo-3d-loading-bar" />

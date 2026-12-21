@@ -77,3 +77,33 @@ export const FALLBACK_REPLIES: Record<BmoLanguage, string> = {
   de: 'Mathematisch! Meine Denkschaltungen hatten einen kleinen Schluckauf. Frag mich noch einmal, Freund!',
   ja: 'マテマティカル！思考回路がちょっとしゃっくりしたよ。もう一度聞いてね、友達！',
 };
+
+/** Shown when no AI provider is reachable: clear, friendly, not an error page. */
+export const UNAVAILABLE_REPLIES: Record<BmoLanguage, string> = {
+  en: 'My AI brain is unavailable right now, friend. You can still play games, explore the wiki, and hear my voice, but chat and camera answers need the AI connection. Please try again in a little while!',
+  ar: 'عقلي الذكي غير متاح الآن يا صديقي. ما زال بإمكانك لعب الألعاب واستكشاف الويكي والاستماع إلى صوتي، لكن الدردشة وإجابات الكاميرا تحتاج إلى اتصال الذكاء الاصطناعي. حاول مرة أخرى بعد قليل!',
+  es: 'Mi cerebro de IA no está disponible ahora mismo, amigo. Aún puedes jugar, explorar la wiki y escuchar mi voz, pero el chat y la cámara necesitan la conexión de IA. ¡Inténtalo de nuevo en un ratito!',
+  fr: "Mon cerveau d'IA n'est pas disponible pour le moment, mon ami. Tu peux toujours jouer, explorer le wiki et écouter ma voix, mais le chat et la caméra ont besoin de la connexion IA. Réessaie dans un petit moment !",
+  de: 'Mein KI-Gehirn ist gerade nicht verfügbar, Freund. Du kannst trotzdem spielen, das Wiki erkunden und meine Stimme hören, aber Chat und Kamera brauchen die KI-Verbindung. Versuch es gleich noch einmal!',
+  ja: '今はAIの脳みそが使えないんだ、友だち。ゲームやウィキ、ボクの声はまだ楽しめるけど、チャットとカメラの答えにはAIの接続が必要なんだ。少ししてからもう一度試してね！',
+};
+
+/**
+ * Turn a raw BMO brain answer into the reply sent to the browser.
+ * When no provider answered, returns an explicit "AI unavailable" message
+ * instead of a blank reply so the UI can say exactly what is going on.
+ */
+export function resolveReply(
+  answer: { reply?: string; provider?: string; model?: string },
+  language: BmoLanguage,
+): { reply: string; unavailable: boolean; provider: string; model: string; language: BmoLanguage } {
+  const clean = stripEmoji(typeof answer.reply === 'string' ? answer.reply : '');
+  const unavailable = !clean || !answer.provider || answer.provider === 'none';
+  return {
+    reply: unavailable ? (UNAVAILABLE_REPLIES[language] ?? UNAVAILABLE_REPLIES.en) : clean,
+    unavailable,
+    provider: unavailable ? 'unavailable' : (answer.provider as string),
+    model: unavailable ? 'none' : (answer.model || ''),
+    language,
+  };
+}

@@ -1,8 +1,7 @@
 // POST /api/chat - Vercel handler. Shares the BMO Brain with Express/Netlify.
 import type { IncomingMessage, ServerResponse } from 'http';
 import { askBmo } from '../server/ai/brain.js';
-import { FALLBACK_REPLIES, normalizeLanguage, stripEmoji } from '../server/ai/persona.js';
-import { isVoiceConfigured, ttsDataUrl } from '../server/ai/tts.js';
+import { normalizeLanguage, resolveReply } from '../server/ai/persona.js';
 import { isValidImage, toTurns } from '../server/ai/messages.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -41,17 +40,27 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       image: isValidImage(body.image) ? body.image : undefined,
       context: typeof body.context === 'string' ? body.context : undefined,
     });
-    const reply = stripEmoji(answer.reply) || FALLBACK_REPLIES[language];
-    let audioUrl: string | undefined;
-    if (reply.length <= 500 && isVoiceConfigured()) {
-      try { audioUrl = await ttsDataUrl(reply); } catch (e) { console.error('[BMO] chat tts error:', e); }
-    }
+    const resolved = resolveReply(answer, language);
 
     res.setHeader('Content-Type', 'application/json');
-    res.end(JSON.stringify({ reply, audioUrl, provider: answer.provider, model: answer.model, language }));
+    res.end(JSON.stringify({
+      reply: resolved.reply,
+      unavailable: resolved.unavailable,
+      provider: resolved.provider,
+      model: resolved.model,
+      language,
+    }));
   } catch (error: any) {
     console.error('[BMO] Vercel chat error:', error);
     res.statusCode = 500;
-    res.end(JSON.stringify({ reply: 'Mathematical! My circuits need a quick restart. Try again!' }));
+    res.setHeader('Content-Type', 'application/json');
+    const resolved = resolveReply({ reply: '', provider: 'none' }, normalizeLanguage((req as any)?.body?.language));
+    res.end(JSON.stringify({
+      reply: resolved.reply,
+      unavailable: true,
+      provider: 'unavailable',
+      model: 'none',
+      language: resolved.language,
+    }));
   }
 }

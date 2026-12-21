@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { analyzeImage } from '@/lib/bmo-vision';
+import { aiUnavailableMessage } from '@/lib/ai-unavailable';
 
 interface BMOVisionPanelProps {
   language: string;
@@ -81,9 +82,10 @@ export default function BMOVisionPanel({ language, onResult, onClose }: BMOVisio
         }),
       });
       const data = await response.json();
-      onResult(data.reply || 'Beemo could not see that very well. Try again?', image);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      onResult(data.reply || aiUnavailableMessage(language), image);
     } catch {
-      onResult('Oh no! My camera circuits got confused. Try again, friend!', '');
+      onResult(aiUnavailableMessage(language), '');
     } finally {
       setLoading(false);
       setPhase('');

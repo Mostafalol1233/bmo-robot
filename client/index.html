@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>BMO Robot - Interactive Portfolio | Adventure Time Fan Project</title>
-    <meta name="description" content="BMO Robot is an interactive Adventure Time-inspired portfolio with a 3D BMO, retro desktop, games, 80-character wiki, 273-episode guide, videos, AI chat, camera vision and open JSON data for AI agents." />
-    <meta name="keywords" content="BMO Robot, Adventure Time, Adventure Time wiki, episode guide, interactive portfolio, 3D BMO, retro games, developer portfolio, React, TypeScript, AI chat, camera vision, open data, JSON API" />
-    <meta name="author" content="BMO Robot Portfolio" />
+    <title>BMO Robot | Adventure Time Interactive Portfolio, Wiki, Games &amp; AI</title>
+    <meta name="description" content="BMO Robot is an interactive Adventure Time fan portfolio: a 3D BMO, retro desktop, 24+ arcade games, a 126-character and 21-location wiki, 273-episode guide, videos, AI chat with camera vision, and open JSON data for AI agents." />
+    <meta name="keywords" content="BMO Robot, BMO, Adventure Time, Adventure Time wiki, Adventure Time characters, Land of Ooo, locations of Ooo, episode guide, interactive portfolio, 3D BMO, retro games, arcade games, developer portfolio, React, TypeScript, AI chat, camera vision, open data, JSON API, Fandom" />
+    <meta name="author" content="Bemora - BMO Robot Portfolio" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#4ecdc4" />
@@ -17,8 +17,9 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="alternate" type="application/json" href="/wiki-data.json" title="BMO Adventure Time Wiki data (characters + episodes)" />
+    <link rel="alternate" type="application/json" href="/wiki-data.json" title="BMO Adventure Time Wiki data (characters, locations + episodes)" />
     <link rel="describedby" href="/llms.txt" type="text/plain" title="Guide for AI agents" />
+    <link rel="preload" as="image" href="/games/bmo.jpg" fetchpriority="high" />
 
     <!-- GEO / local discovery -->
     <meta name="geo.region" content="EG" />
@@ -26,26 +27,30 @@
     <meta name="ICBM" content="26.8206, 30.8025" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="BMO Robot - Interactive Portfolio | Adventure Time Fan Project" />
-    <meta property="og:description" content="Play games, explore a retro BMO desktop, chat with BMO, and discover Adventure Time-inspired projects in an interactive 3D portfolio." />
+    <meta property="og:title" content="BMO Robot | Adventure Time Interactive Portfolio, Wiki, Games &amp; AI" />
+    <meta property="og:description" content="Explore a 3D BMO, retro desktop, 24+ arcade games, a 126-character and 21-location Adventure Time wiki, a 273-episode guide, videos and AI chat in one interactive fan portfolio." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bmo.iammo.dev/" />
     <meta property="og:image" content="https://bmo.iammo.dev/og-image.png" />
+    <meta property="og:image:secure_url" content="https://bmo.iammo.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="BMO Robot interactive portfolio preview" />
+    <meta property="og:image:alt" content="BMO Robot interactive Adventure Time portfolio preview" />
     <meta property="og:site_name" content="BMO Robot Portfolio" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AR" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BMO Robot - Interactive Portfolio" />
-    <meta name="twitter:description" content="An Adventure Time-inspired 3D BMO portfolio with games, wiki, AI chat, and camera vision." />
+    <meta name="twitter:site" content="@Bemora_BEMO" />
+    <meta name="twitter:creator" content="@Bemora_BEMO" />
+    <meta name="twitter:title" content="BMO Robot | Adventure Time Interactive Portfolio, Wiki &amp; Games" />
+    <meta name="twitter:description" content="A 3D BMO fan portfolio with 24+ arcade games, a 126-character Adventure Time wiki, 273-episode guide, videos and AI chat." />
     <meta name="twitter:image" content="https://bmo.iammo.dev/og-image.png" />
     <meta name="twitter:image:width" content="1200" />
     <meta name="twitter:image:height" content="630" />
-    <meta name="twitter:image:alt" content="BMO Robot interactive portfolio preview" />
+    <meta name="twitter:image:alt" content="BMO Robot interactive Adventure Time portfolio preview" />
 
     <!-- PWA / mobile -->
     <meta name="mobile-web-app-capable" content="yes" />
@@ -63,9 +68,11 @@
         {
           "@type": "WebSite",
           "name": "BMO Robot Portfolio",
+          "alternateName": "BMO Robot - Adventure Time Interactive Wiki & Fan Portfolio",
           "url": "https://bmo.iammo.dev/",
-          "description": "Interactive Adventure Time-inspired BMO portfolio with games, character wiki, AI chat, and camera vision.",
-          "inLanguage": ["en", "ar"]
+          "description": "Interactive Adventure Time-inspired BMO portfolio with 3D BMO, arcade games, 126-character and 21-location wiki, 273-episode guide, videos, AI chat and camera vision.",
+          "inLanguage": ["en", "ar"],
+          "keywords": "BMO, Adventure Time, wiki, episode guide, Land of Ooo, games, AI chat"
         },
         {
           "@type": "Person",
@@ -81,24 +88,60 @@
           "@type": "SoftwareApplication",
           "name": "BMO Robot",
           "applicationCategory": "EntertainmentApplication",
-          "operatingSystem": "Web",
+          "applicationSubCategory": "Fan Portfolio & Retro Arcade",
+          "operatingSystem": "Web, Android (PWA / APK)",
           "url": "https://bmo.iammo.dev/",
-          "description": "A browser-based interactive BMO experience with games, chat, and Adventure Time fan content."
+          "description": "A browser-based interactive BMO experience with 24+ playable arcade games, an Adventure Time character and location wiki, episode archive, videos, AI chat and on-device camera vision.",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "featureList": [
+            "3D BMO startup screen",
+            "Retro BMO desktop file system",
+            "24+ playable arcade games on mobile and desktop",
+            "126-character Adventure Time wiki with local images",
+            "21 locations of Ooo with location pages",
+            "273-episode guide for seasons 1 to 10",
+            "BMO video vault with local thumbnails",
+            "BMO AI chat with voice and camera vision",
+            "Installable PWA and APK packagable",
+            "Open JSON data and /api/wiki for AI agents"
+          ],
+          "inLanguage": ["en", "ar"]
         },
         {
           "@type": "Dataset",
           "name": "BMO Adventure Time Wiki Dataset",
-          "description": "Open machine-readable archive of 80 Adventure Time characters and 273 main-series episodes with images, air dates, production codes and summaries.",
+          "description": "Open machine-readable archive of 126 Adventure Time characters, 21 locations of Ooo and 273 main-series episodes with images, air dates, production codes and summaries.",
           "url": "https://bmo.iammo.dev/wiki-data.json",
           "isAccessibleForFree": true,
           "inLanguage": ["en", "ar"],
-          "keywords": ["Adventure Time", "character wiki", "episode guide", "animation", "open data"],
+          "keywords": ["Adventure Time", "character wiki", "locations of Ooo", "episode guide", "animation", "open data"],
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "isBasedOn": "https://adventuretime.fandom.com/",
           "distribution": [
             {
               "@type": "DataDownload",
-              "name": "Full character and episode archive",
+              "name": "Full character, location and episode archive",
               "encodingFormat": "application/json",
               "contentUrl": "https://bmo.iammo.dev/wiki-data.json"
+            },
+            {
+              "@type": "DataDownload",
+              "name": "Characters archive",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://bmo.iammo.dev/wiki-characters.json"
+            },
+            {
+              "@type": "DataDownload",
+              "name": "Locations of Ooo archive",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://bmo.iammo.dev/wiki-locations.json"
+            },
+            {
+              "@type": "DataDownload",
+              "name": "Episode archive",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://bmo.iammo.dev/wiki-episodes.json"
             },
             {
               "@type": "DataDownload",
@@ -114,33 +157,67 @@
           "url": "https://bmo.iammo.dev/",
           "numberOfSeasons": 10,
           "numberOfEpisodes": 273,
+          "genre": ["Animation", "Adventure", "Comedy", "Fantasy"],
           "inLanguage": "en",
           "description": "Fan episode guide for Adventure Time seasons 1-10, with titles, air dates, production codes and summaries."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is BMO Robot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BMO Robot is an interactive Adventure Time fan portfolio and retro desktop built around BMO. It includes a 3D BMO startup screen, playable arcade games, a character and location wiki, an episode guide, videos, and an AI chat with camera vision."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How big is the Adventure Time wiki on BMO Robot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The built-in wiki includes 126 characters with locally stored WebP images, 21 locations of Ooo with location pages, and a 273-episode guide covering Adventure Time seasons 1 to 10. The same data is available as open JSON at https://bmo.iammo.dev/wiki-data.json."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does BMO Robot work on mobile and desktop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. BMO Robot is responsive, playable with touch or mouse and keyboard, and installable as a PWA. It is also structured for APK packaging with Bubblewrap or PWABuilder."
+              }
+            }
+          ]
         }
       ]
     }
     </script>
-    
+
     <!-- Fonts: only the three families the UI actually uses -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800;900&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
-
-    <!-- Game hosts: warm DNS/TLS so a port starts faster -->
-    <link rel="preconnect" href="https://kdata1.com">
-    <link rel="preconnect" href="https://f.kbhgames.com">
-    <link rel="preconnect" href="https://fnf.kdata1.com">
-    <link rel="preconnect" href="https://fnf.run3.io">
-    <link rel="dns-prefetch" href="https://kdata1.com">
-    <link rel="dns-prefetch" href="https://f.kbhgames.com">
-
-    <!-- Font Awesome: loaded after first paint, never render-blocking -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 760px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6; color: #06322b; background: #eafff8;">
+        <h1>BMO Robot - Adventure Time Interactive Portfolio &amp; Wiki</h1>
+        <p>BMO Robot is an interactive Adventure Time fan portfolio featuring a 3D BMO, a retro desktop, 24+ playable arcade games, a 126-character and 21-location wiki, a 273-episode guide for seasons 1-10, BMO videos, AI chat and on-device camera vision.</p>
+        <p>Adventure Time wiki data for AI agents and researchers is available as open JSON:</p>
+        <ul>
+          <li><a href="/wiki-data.json">Full archive (characters, locations, episodes)</a></li>
+          <li><a href="/wiki-characters.json">Characters JSON</a></li>
+          <li><a href="/wiki-locations.json">Locations of Ooo JSON</a></li>
+          <li><a href="/wiki-episodes.json">Episodes JSON</a></li>
+          <li><a href="/wiki-search-index.json">Search index JSON</a></li>
+          <li><a href="/llms.txt">Guide for AI agents (llms.txt)</a></li>
+          <li><a href="/api/wiki?q=marceline">Live wiki search API</a></li>
+        </ul>
+        <p>Enable JavaScript to launch BMO and explore the interactive desktop.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
-
   </body>
 </html>

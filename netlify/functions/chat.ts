@@ -1,7 +1,6 @@
 import type { Handler } from '@netlify/functions';
 import { askBmo } from '../../server/ai/brain';
-import { FALLBACK_REPLIES, normalizeLanguage, stripEmoji } from '../../server/ai/persona';
-import { isVoiceConfigured, ttsDataUrl } from '../../server/ai/tts';
+import { normalizeLanguage, resolveReply, UNAVAILABLE_REPLIES } from '../../server/ai/persona';
 import { isValidImage, toTurns } from '../../server/ai/messages';
 
 const headers = {
@@ -36,21 +35,30 @@ export const handler: Handler = async (event) => {
       image: isValidImage(body.image) ? body.image : undefined,
       context: typeof body.context === 'string' ? body.context : undefined,
     });
-    const reply = stripEmoji(answer.reply) || FALLBACK_REPLIES[language];
-    const audioUrl =
-      reply.length <= 500 && isVoiceConfigured() ? await ttsDataUrl(reply) : undefined;
+    const resolved = resolveReply(answer, language);
 
     return {
       statusCode: 200,
       headers,
-      body: JSON.stringify({ reply, audioUrl, provider: answer.provider, model: answer.model, language }),
+      body: JSON.stringify({
+        reply: resolved.reply,
+        unavailable: resolved.unavailable,
+        provider: resolved.provider,
+        model: resolved.model,
+        language,
+      }),
     };
   } catch (error) {
     console.error('[BMO] Netlify chat error:', error);
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ reply: 'Mathematical! My circuits need a quick restart. Try again!' }),
+      body: JSON.stringify({
+        reply: UNAVAILABLE_REPLIES.en,
+        unavailable: true,
+        provider: 'unavailable',
+        model: 'none',
+      }),
     };
   }
 };
