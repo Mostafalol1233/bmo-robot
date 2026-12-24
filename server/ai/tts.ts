@@ -1,5 +1,5 @@
 // Fish Audio TTS with BMO's cloned voice. Secret key stays server-side.
-import { getCachedVoice, setCachedVoice, voiceCacheKey } from '../../shared/voice-cache';
+import { getCachedVoice, setCachedVoice, voiceCacheKey } from '../../shared/voice-cache.js';
 
 export const FISH_VOICE_ID = '94b4570683534e37993fdffbd47d084b';
 

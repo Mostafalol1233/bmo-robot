@@ -1,7 +1,7 @@
 // POST /api/voice - Vercel serverless twin of the Express route in
 // server/routes.ts (used in production; Express serves local dev).
 // Env: FISH_API_KEY (required for Fish Audio, never exposed to the client).
-import { getCachedVoice, setCachedVoice, voiceCacheKey } from '../shared/voice-cache';
+import { getCachedVoice, setCachedVoice, voiceCacheKey } from '../shared/voice-cache.js';
 
 async function readBody(req: any) {
   let body: any = req.body;
