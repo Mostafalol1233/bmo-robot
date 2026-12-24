@@ -3,8 +3,9 @@ import { askBmo, brainStatus, hasVisionProvider } from '../../server/ai/brain';
 import { normalizeLanguage, resolveReply, UNAVAILABLE_REPLIES } from '../../server/ai/persona';
 import { isVoiceConfigured } from '../../server/ai/tts';
 import { isValidImage, toTurns } from '../../server/ai/messages';
-import { listDocuments, removeDocument, saveDocument } from '../../server/ai/documents';
+import { isDocumentStorageError, listDocuments, removeDocument, saveDocument } from '../../server/ai/documents';
 import { searchLore } from '../../server/ai/lore';
+import { isDocumentPayloadTooLarge } from '../../shared/document-limits';
 
 const headers = {
   'Access-Control-Allow-Origin': '*',
@@ -50,13 +51,18 @@ export const handler: Handler = async (event) => {
         if (typeof body.base64 !== 'string' || !body.base64) {
           return reply(400, { error: 'File data is required' });
         }
+        if (isDocumentPayloadTooLarge(body.base64)) {
+          return reply(413, { error: 'Documents must be 3 MB or smaller.' });
+        }
         const saved = await saveDocument({
           name: typeof body.name === 'string' ? body.name : 'document',
           type: typeof body.type === 'string' ? body.type : 'application/octet-stream',
           base64: body.base64,
           owner: typeof body.owner === 'string' ? body.owner : 'public',
         });
-        return saved ? reply(200, saved) : reply(503, { error: 'Could not read that document' });
+        return saved
+          ? reply(200, saved)
+          : reply(422, { error: 'Could not read that document. Try a text-based PDF or a text file.' });
       }
     }
 
@@ -102,6 +108,9 @@ export const handler: Handler = async (event) => {
     return reply(404, { error: 'Unknown BMO endpoint' });
   } catch (error) {
     console.error('[BMO Netlify] error:', error);
+    if (isDocumentStorageError(error)) {
+      return reply(503, { error: 'Document storage is unavailable. Please try again later.' });
+    }
     return reply(500, {
       reply: UNAVAILABLE_REPLIES.en,
       unavailable: true,

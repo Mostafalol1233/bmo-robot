@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MAX_DOCUMENT_BYTES } from '@shared/document-limits';
 
 interface DocSummary {
   id: string;
@@ -33,6 +34,10 @@ export default function BMODocumentUpload({ onUploaded, onClose }: BMODocumentUp
   useEffect(() => { void load(); }, []);
 
   const upload = async (file: File) => {
+    if (file.size > MAX_DOCUMENT_BYTES) {
+      setStatus('Choose a document that is 3 MB or smaller.');
+      return;
+    }
     setLoading(true);
     setStatus(`Reading ${file.name}...`);
     try {

@@ -1,5 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { listDocuments, removeDocument, saveDocument } from '../../server/ai/documents.js';
+import { isDocumentStorageError, listDocuments, removeDocument, saveDocument } from '../../server/ai/documents.js';
+import { isDocumentPayloadTooLarge } from '../../shared/document-limits.js';
+
+export const config = { api: { bodyParser: { sizeLimit: '5mb' } } };
 
 async function readJson(req: IncomingMessage): Promise<any> {
   const body: any = (req as any).body;
@@ -25,6 +28,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         res.statusCode = 400;
         return res.end(JSON.stringify({ error: 'File data is required' }));
       }
+      if (isDocumentPayloadTooLarge(body.base64)) {
+        res.statusCode = 413;
+        return res.end(JSON.stringify({ error: 'Documents must be 3 MB or smaller.' }));
+      }
       const saved = await saveDocument({
         name: typeof body.name === 'string' ? body.name : 'document',
         type: typeof body.type === 'string' ? body.type : 'application/octet-stream',
@@ -32,8 +39,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         owner: typeof body.owner === 'string' ? body.owner : 'public',
       });
       if (!saved) {
-        res.statusCode = 503;
-        return res.end(JSON.stringify({ error: 'Could not read that document' }));
+        res.statusCode = 422;
+        return res.end(JSON.stringify({ error: 'Could not read that document. Try a text-based PDF or a text file.' }));
       }
       return res.end(JSON.stringify(saved));
     }
@@ -52,6 +59,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     res.end(JSON.stringify({ error: 'method not allowed' }));
   } catch (error) {
     console.error('[BMO] documents error:', error);
+    if (isDocumentStorageError(error)) {
+      res.statusCode = 503;
+      return res.end(JSON.stringify({ error: 'Document storage is unavailable. Please try again later.' }));
+    }
     res.statusCode = 500;
     res.end(JSON.stringify({ error: 'Could not process that document' }));
   }

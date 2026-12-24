@@ -1,11 +1,34 @@
-// PDF / text document assistant. Works locally out of the box and also syncs
-// to Supabase when the migration + service key are configured.
+// PDF / text document assistant. Development uses local files; serverless
+// deployments use Supabase because their packaged filesystem is not persistent.
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
-import { deleteRows, insertRows, keywordFilter, selectRows, storeConfigured } from './store.js';
+import { deleteRowsStrict, insertRowsStrict, keywordFilter, selectRowsStrict, storeConfigured } from './store.js';
+import { MAX_DOCUMENT_BYTES } from '../../shared/document-limits.js';
 
 const DATA_DIR = new URL('../data/documents/', import.meta.url);
 const INDEX_FILE = new URL('index.json', DATA_DIR);
+const SERVERLESS_RUNTIME = Boolean(process.env.VERCEL || process.env.NETLIFY);
+
+export class DocumentStorageError extends Error {
+  readonly code = 'DOCUMENT_STORAGE_UNAVAILABLE';
+
+  constructor(message = 'Document storage is unavailable') {
+    super(message);
+    this.name = 'DocumentStorageError';
+  }
+}
+
+export function isDocumentStorageError(error: unknown): error is DocumentStorageError {
+  return error instanceof DocumentStorageError ||
+    (typeof error === 'object' && error !== null && 'code' in error &&
+      (error as { code?: unknown }).code === 'DOCUMENT_STORAGE_UNAVAILABLE');
+}
+
+function requireCloudStore(): void {
+  if (!storeConfigured()) {
+    throw new DocumentStorageError('Cloud document storage is not configured for this deployment');
+  }
+}
 
 interface DocIndexEntry {
   id: string;
@@ -86,7 +109,7 @@ export async function saveDocument(input: {
 }): Promise<{ id: string; name: string; pages: number; chunks: number } | null> {
   const match = input.base64.match(/^data:[^;]+;base64,([\s\S]*)$/);
   const buffer = Buffer.from(match ? match[1] : input.base64, 'base64');
-  if (!buffer.byteLength) return null;
+  if (!buffer.byteLength || buffer.byteLength > MAX_DOCUMENT_BYTES) return null;
 
   const extracted = await extractText(buffer, input.type);
   if (!extracted.text.trim()) return null;
@@ -103,19 +126,25 @@ export async function saveDocument(input: {
     created_at: new Date().toISOString(),
   };
 
-  // Local store always works, with zero setup.
-  await mkdir(DATA_DIR, { recursive: true });
-  await writeFile(new URL(`${id}.json`, DATA_DIR), JSON.stringify({ ...entry, chunks }, null, 2), 'utf8');
-  const index = await readIndex();
-  await writeIndex([entry, ...index.filter((item) => item.id !== id)]);
-
-  // Optional cloud copy for multi-device / multi-user deployments.
-  if (storeConfigured()) {
-    await insertRows('documents', [entry]).catch(() => null);
-    await insertRows(
-      'document_chunks',
-      chunks.map((chunk) => ({ document_id: id, content: chunk.content, page: chunk.page, chunk_index: chunk.index })),
-    ).catch(() => null);
+  if (SERVERLESS_RUNTIME) {
+    requireCloudStore();
+    try {
+      await insertRowsStrict('documents', [entry]);
+      await insertRowsStrict(
+        'document_chunks',
+        chunks.map((chunk) => ({ document_id: id, content: chunk.content, page: chunk.page, chunk_index: chunk.index })),
+      );
+    } catch (error) {
+      // Avoid leaving a visible document without its searchable content.
+      await deleteRowsStrict('document_chunks', `document_id=eq.${id}`).catch(() => undefined);
+      await deleteRowsStrict('documents', `id=eq.${id}`).catch(() => undefined);
+      throw new DocumentStorageError(`Could not save the document to cloud storage: ${(error as Error)?.message ?? error}`);
+    }
+  } else {
+    await mkdir(DATA_DIR, { recursive: true });
+    await writeFile(new URL(`${id}.json`, DATA_DIR), JSON.stringify({ ...entry, chunks }, null, 2), 'utf8');
+    const index = await readIndex();
+    await writeIndex([entry, ...index.filter((item) => item.id !== id)]);
   }
 
   return { id, name: entry.name, pages: entry.page_count, chunks: chunks.length };
@@ -135,7 +164,8 @@ function rankChunks(chunks: Chunk[], question: string, limit: number): Chunk[] {
 export async function documentContext(documentId: string, question: string): Promise<string> {
   if (!/^[0-9a-f-]{36}$/i.test(documentId)) return '';
 
-  if (storeConfigured()) {
+  if (SERVERLESS_RUNTIME) {
+    requireCloudStore();
     const params: Record<string, string> = {
       select: 'content,page,chunk_index',
       document_id: `eq.${documentId}`,
@@ -146,13 +176,13 @@ export async function documentContext(documentId: string, question: string): Pro
       const [key, value] = keyword.split('=');
       params[key] = value;
     }
-    const rows = await selectRows('document_chunks', params);
-    if (rows.length) {
-      return rows
-        .map((row) => `[Page ${row.page ?? '?'}] ${row.content}`)
-        .join('\n\n')
-        .slice(0, 12000);
-    }
+    const rows = await selectRowsStrict('document_chunks', params).catch((error) => {
+      throw new DocumentStorageError(`Could not read document context from cloud storage: ${(error as Error)?.message ?? error}`);
+    });
+    return rows
+      .map((row) => `[Page ${row.page ?? '?'}] ${row.content}`)
+      .join('\n\n')
+      .slice(0, 12000);
   }
 
   try {
@@ -165,15 +195,18 @@ export async function documentContext(documentId: string, question: string): Pro
 }
 
 export async function listDocuments(owner = 'public'): Promise<any[]> {
-  if (storeConfigured()) {
-    const rows = await selectRows('documents', {
+  if (SERVERLESS_RUNTIME) {
+    requireCloudStore();
+    return selectRowsStrict('documents', {
       select: 'id,name,page_count,chunk_count,created_at',
       owner: `eq.${owner}`,
       order: 'created_at.desc',
       limit: '50',
+    }).catch((error) => {
+      throw new DocumentStorageError(`Could not list documents from cloud storage: ${(error as Error)?.message ?? error}`);
     });
-    if (rows.length) return rows;
   }
+
   const index = await readIndex();
   return index
     .filter((entry) => entry.owner === owner)
@@ -183,6 +216,18 @@ export async function listDocuments(owner = 'public'): Promise<any[]> {
 
 export async function removeDocument(id: string): Promise<boolean> {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return false;
+
+  if (SERVERLESS_RUNTIME) {
+    requireCloudStore();
+    try {
+      await deleteRowsStrict('document_chunks', `document_id=eq.${id}`);
+      await deleteRowsStrict('documents', `id=eq.${id}`);
+      return true;
+    } catch (error) {
+      throw new DocumentStorageError(`Could not remove the document from cloud storage: ${(error as Error)?.message ?? error}`);
+    }
+  }
+
   let ok = false;
   try {
     await unlink(new URL(`${id}.json`, DATA_DIR));
@@ -191,9 +236,5 @@ export async function removeDocument(id: string): Promise<boolean> {
     ok = false;
   }
   await writeIndex((await readIndex()).filter((entry) => entry.id !== id));
-  if (storeConfigured()) {
-    await deleteRows('document_chunks', `document_id=eq.${id}`).catch(() => null);
-    await deleteRows('documents', `id=eq.${id}`).catch(() => null);
-  }
   return ok;
 }

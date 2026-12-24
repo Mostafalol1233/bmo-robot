@@ -3,6 +3,8 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import { askBmo } from '../server/ai/brain.js';
 import { normalizeLanguage, resolveReply } from '../server/ai/persona.js';
 import { isValidImage, toTurns } from '../server/ai/messages.js';
+import { documentContext, isDocumentStorageError } from '../server/ai/documents.js';
+import { loreContext } from '../server/ai/lore.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== 'POST') {
@@ -34,11 +36,23 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       if (message) history.push({ role: 'user', content: message });
     }
 
+    let context = typeof body.context === 'string' ? body.context.trim() : '';
+    if (!context && typeof body.documentId === 'string') {
+      context = await documentContext(body.documentId, message);
+    }
+    if (!context) {
+      try {
+        context = await loreContext(message || 'Adventure Time characters and episodes');
+      } catch {
+        // Lore is optional; BMO can still answer without the reference cache.
+      }
+    }
+
     const answer = await askBmo({
       messages: history,
       language,
       image: isValidImage(body.image) ? body.image : undefined,
-      context: typeof body.context === 'string' ? body.context : undefined,
+      context: context || undefined,
     });
     const resolved = resolveReply(answer, language);
 
@@ -52,6 +66,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }));
   } catch (error: any) {
     console.error('[BMO] Vercel chat error:', error);
+    if (isDocumentStorageError(error)) {
+      res.statusCode = 503;
+      return res.end(JSON.stringify({ error: 'Document storage is unavailable. Please try again later.' }));
+    }
     res.statusCode = 500;
     res.setHeader('Content-Type', 'application/json');
     const resolved = resolveReply({ reply: '', provider: 'none' }, normalizeLanguage((req as any)?.body?.language));
