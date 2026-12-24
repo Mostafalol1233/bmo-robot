@@ -25,6 +25,9 @@ export function isDocumentStorageError(error: unknown): error is DocumentStorage
 }
 
 function requireCloudStore(): void {
+  if (process.env.BMO_DOCUMENT_STORAGE_ENABLED !== 'true') {
+    throw new DocumentStorageError('Cloud document storage is disabled until its access policy is configured');
+  }
   if (!storeConfigured()) {
     throw new DocumentStorageError('Cloud document storage is not configured for this deployment');
   }
